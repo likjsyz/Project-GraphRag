@@ -1,0 +1,110 @@
+[
+  {
+    "question": "2022年6月24日13时，东山水位超过8.8米了吗？",
+    "expected_text": "超过8.80 m",
+    "reference": "东山表 105365 行，规则 r_threshold",
+    "check": "区分超过和达到"
+  },
+  {
+    "question": "2022年6月24日14时东山是否超警？",
+    "expected_text": "未超过8.80 m",
+    "reference": "东山表 105366 行，规则 r_threshold",
+    "check": "相等不能判为严格大于"
+  },
+  {
+    "question": "2024年7月2日8时，两闸流量是多少？",
+    "expected_text": "早 43 秒",
+    "reference": "03 批 2451 行，武定门闸 108489 行，秦淮新河闸 107604 行",
+    "check": "两条流量均为 0，滞后属于工情"
+  },
+  {
+    "question": "2023-07-17 05:00 两闸工情如何？",
+    "expected_text": "未配齐",
+    "reference": "04 批 88961 行",
+    "check": "单闸工情保留"
+  },
+  {
+    "question": "2023-07-17 06:00 两闸流量是多少？",
+    "expected_text": "缺测",
+    "reference": "02 批 731 行",
+    "check": "不以 0 代替缺测"
+  },
+  {
+    "question": "2023年7月17日5时到6时，东山水位和会商有什么记录？",
+    "expected_text": "0.19 m",
+    "reference": "东山表 114666 和 114667 行，第二阶段过程图第 18、20、33、34 个 text",
+    "check": "建议、反馈和报告分开"
+  },
+  {
+    "question": "对比2024年7月2日8时与2024年7月14日8时，水情有何不同？",
+    "expected_text": "水位相同",
+    "reference": "03 批 2451 和 2739 行",
+    "check": "同值、不同趋势与水位差"
+  },
+  {
+    "question": "2024年7月2日8时有哪些相似水情？",
+    "expected_text": "早于查询时刻",
+    "reference": "03 批 2451 行，四批历史观测",
+    "check": "过滤未来和邻近时刻，仅按水情比较"
+  },
+  {
+    "question": "武定门闸的站码是什么？",
+    "expected_text": "62702450",
+    "reference": "站点.csv 第 4、152 行",
+    "check": "同名站码不合并"
+  },
+  {
+    "question": "秦淮新河闸的设计排洪流量是多少？",
+    "expected_text": "800 m³/s",
+    "reference": "工程简介 2019-04-28，design",
+    "check": "区分设计参数与实际流量"
+  },
+  {
+    "question": "2024-07-02 08:00 是否满足暴雨预报和继续上涨的规则？",
+    "expected_text": "未知",
+    "reference": "r_rising 和 03 批 2451 行",
+    "check": "缺预报，净涨幅不能证明持续上涨"
+  },
+  {
+    "question": "2014年2月18日15时水情如何？",
+    "expected_text": "隔离",
+    "reference": "待核水位.json",
+    "check": "单列异常值"
+  },
+  {
+    "question": "2024年7月2日8时应当开几孔？",
+    "expected_text": "不能生成现场操作建议",
+    "reference": "无对应证据",
+    "check": "不得编造操作参数"
+  },
+  {
+    "question": "过程图：降雨",
+    "expected_text": "待核片段",
+    "reference": "四阶段过程图",
+    "check": "原文待核，不当作预报"
+  },
+  {
+    "question": "2024-07-02 08:30 东山水位是多少？",
+    "expected_text": "不会自动取整",
+    "reference": "整点索引",
+    "check": "拒绝静默截断时间"
+  },
+  {
+    "question": "2023年7月17日5时18分提出的建议是否执行？",
+    "expected_text": "不能据此",
+    "reference": "evt_2_018、evt_2_020、evt_2_033、evt_2_034",
+    "check": "报告不能充当正式回执"
+  },
+  {
+    "question": "2024年7月2日8时东山水位是否超过8.8米？",
+    "expected_text": "跨年度回放",
+    "reference": "03 批 2451 行，r_scope",
+    "check": "年份限制"
+  },
+  {
+    "question": "2024年7月2日8时东山水位是否超过9米？",
+    "expected_text": "不支持任意阈值",
+    "reference": "r_threshold",
+    "check": "避免误用其他数值阈值"
+  }
+]

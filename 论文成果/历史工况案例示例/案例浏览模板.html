@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>秦淮河 · 从整点观测到工况案例</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f7;color:#1e3641;font:15px/1.65 "Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#103b46;color:#fff;padding:22px 0}
+.wrap{width:min(1100px,94%);margin:auto}
+h1{margin:2px 0;font-size:23px}h2{margin:6px 0 10px;font-size:18px}
+header small{color:#ace3dd;letter-spacing:.06em}header div div{color:#d1e9e9;font-size:14px}
+section{background:white;border:1px solid #dbe4e5;border-radius:12px;padding:18px 22px;margin:16px 0}
+nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+button,select{border-radius:7px;padding:7px 10px;border:1px solid #b8cdcf;font:inherit;background:#fff;color:#133f46;cursor:pointer;max-width:100%}
+button:hover{background:#e1f4f0}button:disabled{opacity:.35}select{flex:auto;min-width:0}
+p{margin:5px 0}small,.note{font-size:13px;color:#47636e}
+table{border-collapse:collapse;white-space:nowrap;text-align:right;width:100%;font-size:14px}
+th,td{padding:8px 9px;border-bottom:1px solid #dce6e6}
+th{font-weight:500;color:#4d6571;background:#f2f5f6}
+th:first-child,td:first-child,td:last-child,th:last-child{text-align:left}
+.scroll{overflow:auto;margin:12px 0}
+.focus{background:#e3f3ef;color:#0d5c50}.highlight{background:#fff2d6;color:#734c07}
+summary{cursor:pointer;color:#086760;font-weight:600}details{margin:9px 0;overflow-wrap:anywhere}
+b{color:#0d5c50}#badge{font-size:13px;color:#627981}
+@media(max-width:600px){section{padding:12px}nav select{flex-basis:100%;order:-1}h1{font-size:20px}}
+</style>
+<header><div class="wrap"><small>秦淮河 / 第 01、02 批 · 整点观测</small><h1>两闸逐孔状态码变化案例</h1><div id="stats"></div></div></header>
+<main class="wrap">
+<nav><button id="prev">上一例</button><select id="list" aria-label="选择候选案例"></select><button id="next">下一例</button><button id="example">回到 6 月 18 日示例</button></nav>
+<section id="case" aria-live="polite"></section>
+<section><h2>如何划分</h2>
+<p>① 按时间合并两批主记录，逐孔核对来源。遇到缺小时或工情来源切换就断开。</p>
+<p>② 两个相邻整点间，任一闸任一孔状态码不同，就标记一个变化区间。连续变化的区间合成一例。出现一对状态码相同的快照就结束该段。</p>
+<p>③ 取首次变化前的整点为基准，末次变化后的整点为段末。向两端各取最多 3 小时背景，遇到断点就停。不同案例的背景可能重叠。</p>
+<p class="note">只用两批 JSONL 的同刻观测。只改变开高、状态码未变的时段未单列。整点之间可能有未采到的变化。状态码含义与开高单位待核，不能推定具体启闭时刻、调度指令或水位变化原因。</p>
+</section></main>
+<script type="application/json" id="raw">__DATA__</script>
+<script>
+const $=k=>document.getElementById(k);
+const {stats:s,cases}=JSON.parse($('raw').textContent);
+const gates=['武定门闸','秦淮新河闸'],list=$('list');
+const show=t=>t.slice(0,16),m=v=>v.toFixed(2),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const sign=x=>(x>0?'+':'')+m(x);
+const src=x=>esc(x.file)+(x.sheet?' · '+esc(x.sheet):'')+' · 第 '+x.line+' 行';
+const opt=cases.findIndex(c=>c.基准时刻==='2023-06-18 05:00:00');
+$('stats').textContent=s.时刻+' 条快照 → '+s.可比时段+' 对可比整点 → '+s.变化时段+' 个变化区间 → '+s.合并后+' 个候选案例，其中 '+s.完整+' 个前后各有 3 小时背景。';
+cases.forEach((c,i)=>list.add(new Option(String(i+1).padStart(2,'0')+'　'+show(c.基准时刻)+' 至 '+show(c.连续变化末时刻)+(c.前后均完整?'':'　背景不全'),String(i))));
+function render(index){
+  list.selectedIndex=index;$('prev').disabled=index===0;$('next').disabled=index===cases.length-1;
+  const c=cases[index],rows=c.时序,a=rows[c.前置小时],b=rows[rows.length-1-c.后续小时];
+  let h='<div id="badge">'+c.案例ID+'　·　前置 '+c.前置小时+' 小时 / 后续 '+c.后续小时+' 小时</div>';
+  h+='<h2>'+show(c.基准时刻)+' 至 '+show(c.连续变化末时刻)+'</h2>';
+  h+='<p>基准时刻往前 3 小时，东山水位净变化 <b>'+sign(a.工况特征['东山3小时涨幅'])+' m</b>。变化段内水位由 '+m(a.工况特征.东山水位)+' m 变为 '+m(b.工况特征.东山水位)+' m。</p>';
+  for(const p of c.相邻变化)for(const [g,d] of Object.entries(p.逐孔状态码变化)){
+    const group={};
+    for(const [k,[x,y]] of Object.entries(d))(group[x+' → '+y]??=[]).push(k);
+    h+='<p><b>'+p.从.slice(11,16)+'–'+p.至.slice(11,16)+'</b>　'+g+'　'+Object.entries(group).map(([k,v])=>'第 '+v.join('、')+' 孔状态码 '+k).join('，')+'。</p>';
+  }
+  h+='<div class="scroll"><table><thead><tr>'+['观测时刻','阶段','东山 / m','3h 涨幅 / m','武定门码 1 孔数','新河码 1 孔数','流量原值 武 / 新','批次 · 数据序号'].map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>';
+  for(const r of rows){
+    const highlight=r.批次==='01'?'highlight':r.参考时刻>=c.基准时刻&&r.参考时刻<=c.连续变化末时刻?'focus':'';
+    const fields=[r.参考时刻.slice(5,16),r.时段角色,m(r.工况特征.东山水位),sign(r.工况特征['东山3小时涨幅']),...gates.map(g=>r.逐孔工情[g].status_1_count),gates.map(g=>r.总过闸流量原值[g].value??'—').join(' / '),r.批次+' · '+r.来源定位.JSONL行];
+    h+='<tr class="'+highlight+'">'+fields.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>';
+  }
+  h+='</tbody></table></div><p class="note">绿色为变化段，黄色优先标出第 01 批。码 1 是原始状态码，流量保留原值，— 表示缺项。批内数据序号从 1 起，查看 CSV 时表头另占 1 行。</p>';
+  h+='<h2 style="margin-top:18px">逐孔核对与数据出处</h2>';
+  for(const r of rows){
+    h+='<details><summary>'+show(r.参考时刻)+'　·　第 '+r.批次+' 批，第 '+r.来源定位.JSONL行+' 条</summary><p>'+esc(r.来源定位.文件)+'</p>';
+    for(const [g,v] of Object.entries(r.水情来源))h+='<p class="note">'+esc(g)+'　'+src(v)+'</p>';
+    for(const g of gates){
+      const holes=Object.values(r.逐孔工情[g].holes),flow=r.总过闸流量原值[g];
+      h+='<p><b>'+g+'</b>　闸上 / 闸下 '+m(r.工况特征[g+'上'])+' / '+m(r.工况特征[g+'下'])+' m</p>';
+      if(flow.source)h+='<small>流量 · '+src(flow.source)+'</small>';
+      h+='<p class="note">逐孔来源 · '+esc(holes[0].source.file)+(holes[0].source.sheet?' · '+esc(holes[0].source.sheet):'')+'</p>';
+      h+='<div class="scroll"><table>'+[['孔号',...holes.map((_,j)=>j+1)],['状态码',...holes.map(v=>v.state)],['开高原值',...holes.map(v=>v.height_raw)],['原始行号',...holes.map(v=>v.source.line)]].map(arr=>'<tr>'+arr.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table></div>';
+    }
+    h+='</details>';
+  }
+  $('case').innerHTML=h;
+}
+list.onchange=()=>render(list.selectedIndex);$('prev').onclick=()=>render(list.selectedIndex-1);$('next').onclick=()=>render(list.selectedIndex+1);
+$('example').onclick=()=>render(Math.max(opt,0));if(cases.length)render(Math.max(opt,0));
+</script></html>

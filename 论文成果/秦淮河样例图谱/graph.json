@@ -1,0 +1,325 @@
+{
+  "title": "秦淮河调度知识图谱样例",
+  "nodes": [
+    {
+      "id": "src_plan",
+      "type": "来源",
+      "label": "02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+      "properties": {
+        "path": "data/秦淮河相关数据/02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "locator": "PDF 第6页 · （一）常规调度 · 1. 入江枢纽工程调度 · （2）洪水期排洪",
+        "excerpt": "当东山水位超过警戒水位（8.8m），武定门闸和秦淮新河闸视情开闸排水，武定门闸优先开启，控制东山水位不超过警戒水位"
+      }
+    },
+    {
+      "id": "src_stations",
+      "type": "来源",
+      "label": "站点.csv",
+      "properties": {
+        "path": "data/秦淮河相关数据/站点+水雨情/站点.csv",
+        "locator": "按站点编码 STCD 定位，各站点的原始行号见对应来源关系。"
+      }
+    },
+    {
+      "id": "east",
+      "type": "工程与站点",
+      "label": "东山站",
+      "properties": {
+        "station_code": "62702350",
+        "source_name": "东山",
+        "river": "秦淮河",
+        "datum": "吴淞"
+      }
+    },
+    {
+      "id": "wuding",
+      "type": "工程与站点",
+      "label": "武定门闸",
+      "properties": {
+        "station_code": "62702451",
+        "source_name": "武定门闸",
+        "river": "秦淮河",
+        "datum": "吴淞"
+      }
+    },
+    {
+      "id": "newriver",
+      "type": "工程与站点",
+      "label": "秦淮新河闸",
+      "properties": {
+        "station_code": "62702400",
+        "source_name": "秦淮新河闸",
+        "river": "秦淮新河",
+        "datum": "吴淞"
+      }
+    },
+    {
+      "id": "rule",
+      "type": "调度规则",
+      "label": "洪水期排洪规则",
+      "properties": {
+        "scope": "洪水期",
+        "version": "2022 年度防御预案",
+        "excerpt": "当东山水位超过警戒水位（8.8m），武定门闸和秦淮新河闸视情开闸排水，武定门闸优先开启，控制东山水位不超过警戒水位",
+        "objective": "控制东山水位不超过警戒水位",
+        "scope_limit": "样例仅入图本款第一分支。"
+      }
+    },
+    {
+      "id": "condition",
+      "type": "规则条件",
+      "label": "东山水位 > 8.8 m",
+      "properties": {
+        "metric": "水位",
+        "operator": ">",
+        "threshold_m": 8.8
+      }
+    },
+    {
+      "id": "act_wuding",
+      "type": "规则动作",
+      "label": "武定门闸视情排水",
+      "properties": {
+        "action": "开闸排水",
+        "qualifier": "视情",
+        "meaning": "条款规定的动作，实际执行需另有证据。"
+      }
+    },
+    {
+      "id": "act_newriver",
+      "type": "规则动作",
+      "label": "秦淮新河闸视情排水",
+      "properties": {
+        "action": "开闸排水",
+        "qualifier": "视情",
+        "meaning": "条款规定的动作，实际执行需另有证据。"
+      }
+    },
+    {
+      "id": "obs_east",
+      "type": "监测记录",
+      "label": "东山站实测 8.94 m",
+      "properties": {
+        "station_code": "62702350",
+        "observed_at": "2020-06-17 08:00:00",
+        "level_m": 8.94
+      }
+    },
+    {
+      "id": "src_obs_east",
+      "type": "来源",
+      "label": "河道水情.csv",
+      "properties": {
+        "path": "data/秦淮河相关数据/站点+水雨情/河道水情.csv",
+        "locator": "CSV 第233476行 · STCD=62702350 · TM=2020-06-17 08:00:00",
+        "raw_fields": {
+          "STCD": "62702350",
+          "TM": "2020-06-17 08:00:00",
+          "Z": "8.940"
+        }
+      }
+    },
+    {
+      "id": "obs_wuding",
+      "type": "监测记录",
+      "label": "武定门闸闸上／闸下水位",
+      "properties": {
+        "station_code": "62702451",
+        "observed_at": "2020-06-17 08:00:00",
+        "upstream_m": 8.37,
+        "downstream_m": 8.36
+      }
+    },
+    {
+      "id": "src_obs_wuding",
+      "type": "来源",
+      "label": "武定门闸历史水情.csv",
+      "properties": {
+        "path": "data/秦淮河相关数据/武定门闸历史水情.csv",
+        "locator": "CSV 第450306行 · STCD=62702451 · TM=2020/06/17 08:00:00",
+        "raw_fields": {
+          "STCD": "62702451",
+          "TM": "2020/06/17 08:00:00",
+          "UPZ": "8.37",
+          "DWZ": "8.36"
+        }
+      }
+    },
+    {
+      "id": "obs_newriver",
+      "type": "监测记录",
+      "label": "秦淮新河闸闸上／闸下水位",
+      "properties": {
+        "station_code": "62702400",
+        "observed_at": "2020-06-17 08:00:00",
+        "upstream_m": 7.41,
+        "downstream_m": 7.38
+      }
+    },
+    {
+      "id": "src_obs_newriver",
+      "type": "来源",
+      "label": "秦淮新河闸历史水情.csv",
+      "properties": {
+        "path": "data/秦淮河相关数据/秦淮新河闸历史水情.csv",
+        "locator": "CSV 第450319行 · STCD=62702400 · TM=2020/06/17 08:00:00",
+        "raw_fields": {
+          "STCD": "62702400",
+          "TM": "2020/06/17 08:00:00",
+          "UPZ": "7.41",
+          "DWZ": "7.38"
+        }
+      }
+    },
+    {
+      "id": "replay",
+      "type": "回放核验",
+      "label": "历史水位阈值回放",
+      "properties": {
+        "observed_at": "2020-06-17 08:00:00",
+        "comparison": "8.94 m > 8.8 m",
+        "threshold_met": true,
+        "conclusion": "该样本超过阈值。",
+        "unverified": "2020年实际适用规程、当时调度工况、两闸启闭及先后顺序。",
+        "comparison_scope": "使用2022年度预案阈值对2020年实测值作离线回放。"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "east",
+      "predicate": "站点资料来源",
+      "target": "src_stations",
+      "properties": {
+        "line": 151,
+        "station_code": "62702350"
+      }
+    },
+    {
+      "source": "wuding",
+      "predicate": "站点资料来源",
+      "target": "src_stations",
+      "properties": {
+        "line": 4,
+        "station_code": "62702451"
+      }
+    },
+    {
+      "source": "newriver",
+      "predicate": "站点资料来源",
+      "target": "src_stations",
+      "properties": {
+        "line": 222,
+        "station_code": "62702400"
+      }
+    },
+    {
+      "source": "rule",
+      "predicate": "规则原文来源",
+      "target": "src_plan",
+      "properties": {}
+    },
+    {
+      "source": "rule",
+      "predicate": "包含触发条件",
+      "target": "condition",
+      "properties": {}
+    },
+    {
+      "source": "condition",
+      "predicate": "监测对象",
+      "target": "east",
+      "properties": {}
+    },
+    {
+      "source": "rule",
+      "predicate": "规定动作",
+      "target": "act_wuding",
+      "properties": {}
+    },
+    {
+      "source": "act_wuding",
+      "predicate": "作用对象",
+      "target": "wuding",
+      "properties": {}
+    },
+    {
+      "source": "rule",
+      "predicate": "规定动作",
+      "target": "act_newriver",
+      "properties": {}
+    },
+    {
+      "source": "act_newriver",
+      "predicate": "作用对象",
+      "target": "newriver",
+      "properties": {}
+    },
+    {
+      "source": "act_wuding",
+      "predicate": "规则要求优先于",
+      "target": "act_newriver",
+      "properties": {}
+    },
+    {
+      "source": "obs_east",
+      "predicate": "监测对象",
+      "target": "east",
+      "properties": {}
+    },
+    {
+      "source": "obs_east",
+      "predicate": "监测数据来源",
+      "target": "src_obs_east",
+      "properties": {}
+    },
+    {
+      "source": "obs_wuding",
+      "predicate": "监测对象",
+      "target": "wuding",
+      "properties": {}
+    },
+    {
+      "source": "obs_wuding",
+      "predicate": "监测数据来源",
+      "target": "src_obs_wuding",
+      "properties": {}
+    },
+    {
+      "source": "obs_newriver",
+      "predicate": "监测对象",
+      "target": "newriver",
+      "properties": {}
+    },
+    {
+      "source": "obs_newriver",
+      "predicate": "监测数据来源",
+      "target": "src_obs_newriver",
+      "properties": {}
+    },
+    {
+      "source": "replay",
+      "predicate": "检验条件",
+      "target": "condition",
+      "properties": {}
+    },
+    {
+      "source": "replay",
+      "predicate": "采用实测证据",
+      "target": "obs_east",
+      "properties": {}
+    },
+    {
+      "source": "replay",
+      "predicate": "同时间水情参考",
+      "target": "obs_wuding",
+      "properties": {}
+    },
+    {
+      "source": "replay",
+      "predicate": "同时间水情参考",
+      "target": "obs_newriver",
+      "properties": {}
+    }
+  ]
+}

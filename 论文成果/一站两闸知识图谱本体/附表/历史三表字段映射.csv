@@ -1,0 +1,117 @@
+﻿文件编号,列次,原字段,处理,本体路径或计算口径,说明
+02,1,condition_id,主键,Snapshot IRI,保留 C 前缀，同批唯一。
+02,2,segment_id,直接,Snapshot.segment,不跨段建边
+02,3,原表行号,直接,Snapshot.row,工作簿工况明细
+02,4,工况时间,直接,Snapshot.time,本地整点
+02,5,东山水位 (m),直接,Snapshot.reading → Reading.value / metric → dsZ,指标见实例。开孔为整数孔数，水位差为闸上减闸下，单位见原列。
+02,6,3小时涨幅 (m),直接,Snapshot.reading → Reading.value / metric → dsRise,指标见实例。开孔为整数孔数，水位差为闸上减闸下，单位见原列。
+02,7,武定门闸上 (m),直接,Snapshot.reading → Reading.value / metric → WDUp,指标见实例。开孔为整数孔数，水位差为闸上减闸下，单位见原列。
+02,8,武定门闸下 (m),直接,Snapshot.reading → Reading.value / metric → WDDown,指标见实例。开孔为整数孔数，水位差为闸上减闸下，单位见原列。
+02,9,武定门水位差 (m),直接,Snapshot.reading → Reading.value / metric → WDHead,指标见实例。开孔为整数孔数，水位差为闸上减闸下，单位见原列。
+02,10,武定门开孔数,直接,Snapshot.reading → Reading.value / metric → WDCount,指标见实例。开孔为整数孔数，水位差为闸上减闸下，单位见原列。
+02,11,武定门总过闸流量 (m³/s),直接,Snapshot.reading → Reading.value / metric → WDQ,指标见实例。开孔为整数孔数，水位差为闸上减闸下，单位见原列。
+02,12,新河闸上 (m),直接,Snapshot.reading → Reading.value / metric → XHUp,指标见实例。开孔为整数孔数，水位差为闸上减闸下，单位见原列。
+02,13,新河闸下 (m),直接,Snapshot.reading → Reading.value / metric → XHDown,指标见实例。开孔为整数孔数，水位差为闸上减闸下，单位见原列。
+02,14,新河水位差 (m),直接,Snapshot.reading → Reading.value / metric → XHHead,指标见实例。开孔为整数孔数，水位差为闸上减闸下，单位见原列。
+02,15,新河开孔数,直接,Snapshot.reading → Reading.value / metric → XHCount,指标见实例。开孔为整数孔数，水位差为闸上减闸下，单位见原列。
+02,16,新河总过闸流量 (m³/s),直接,Snapshot.reading → Reading.value / metric → XHQ,指标见实例。开孔为整数孔数，水位差为闸上减闸下，单位见原列。
+02,17,武定门闸流量来源,直接,WDQ 对应 Reading.method,原值、估算、规则补零、表载、派生、预报等
+02,18,武定门闸原来源标签,直接,WDQ 对应 Reading.rawTag,保留估算子类型
+02,19,武定门闸估值较来源记录更新,直接,WDQ 对应 Reading.revised,相对来源记录
+02,20,武定门闸流量提示,直接,WDQ 对应 Reading.warning,原样保留待核原因
+02,21,秦淮新河闸流量来源,直接,XHQ 对应 Reading.method,原值、估算、规则补零、表载、派生、预报等
+02,22,秦淮新河闸原来源标签,直接,XHQ 对应 Reading.rawTag,保留估算子类型
+02,23,秦淮新河闸估值较来源记录更新,直接,XHQ 对应 Reading.revised,相对来源记录
+02,24,秦淮新河闸流量提示,直接,XHQ 对应 Reading.warning,原样保留待核原因
+02,25,3小时涨幅可连续复算,直接,Snapshot.recomputable,否时不把原涨幅当连续序列复算值。
+02,26,event_id,外键,Snapshot.event → Event IRI,无变化或无前值留空。
+02,27,相邻小时武定门变化_孔,条件,Event.change → Change.delta / gate → WD,非零才建变化，零表示孔数未变，段首空表示无可比前值。
+02,28,相邻小时新河变化_孔,条件,Event.change → Change.delta / gate → XH,非零才建变化，零表示孔数未变，段首空表示无可比前值。
+02,29,下一工况ID,外键,Snapshot.next,只连接段内相邻整点。
+02,30,关联案例数,派生核验,入向 Step.at 数,全库计数，子图可能较小。
+03,1,case_id,主键,Case IRI,保留 CASE_ 前缀。
+03,2,案例类别,直接,Case.caseClass,典型、特殊补充
+03,3,调度类型,直接,Case.mode,主动调整、维持运行
+03,4,segment_id,派生核验,Case → reference.segment,全量图中由引用关系还原，维持案例无首次或末次调整。
+03,5,开始时间,派生核验,Case → 首 Step.at.time,全量图中由引用关系还原，维持案例无首次或末次调整。
+03,6,结束时间,派生核验,Case → 末 Step.at.time,全量图中由引用关系还原，维持案例无首次或末次调整。
+03,7,持续时间_h,派生核验,Case → 末时刻 − 首时刻（小时）,全量图中由引用关系还原，维持案例无首次或末次调整。
+03,8,工况数量,派生核验,Case → Step 数,全量图中由引用关系还原，维持案例无首次或末次调整。
+03,9,决策参考时间,派生核验,Case → reference.time,全量图中由引用关系还原，维持案例无首次或末次调整。
+03,10,参考工况ID,外键,Case.reference,两种时间锚点分开。
+03,11,参考东山水位_m,引用核验,Case.reference → Snapshot.reading → dsZ,参考时刻特征副本不产生第二条观测。
+03,12,参考3小时涨幅_m,引用核验,Case.reference → Snapshot.reading → dsRise,参考时刻特征副本不产生第二条观测。
+03,13,参考武定门闸上_m,引用核验,Case.reference → Snapshot.reading → WDUp,参考时刻特征副本不产生第二条观测。
+03,14,参考武定门闸下_m,引用核验,Case.reference → Snapshot.reading → WDDown,参考时刻特征副本不产生第二条观测。
+03,15,参考武定门水位差_m,引用核验,Case.reference → Snapshot.reading → WDHead,参考时刻特征副本不产生第二条观测。
+03,16,参考新河闸上_m,引用核验,Case.reference → Snapshot.reading → XHUp,参考时刻特征副本不产生第二条观测。
+03,17,参考新河闸下_m,引用核验,Case.reference → Snapshot.reading → XHDown,参考时刻特征副本不产生第二条观测。
+03,18,参考新河水位差_m,引用核验,Case.reference → Snapshot.reading → XHHead,参考时刻特征副本不产生第二条观测。
+03,19,初始武定门开孔数,引用核验,Case.reference → Snapshot.reading → WDCount,参考时刻特征副本不产生第二条观测。
+03,20,初始新河开孔数,引用核验,Case.reference → Snapshot.reading → XHCount,参考时刻特征副本不产生第二条观测。
+03,21,调度对象,派生核验,Case → 两闸净变化的非零对象，双零为无,全量图中由引用关系还原，维持案例无首次或末次调整。
+03,22,调度方向,直接,Case.direction,增开、减开、维持、一增一减
+03,23,武定门净变化_孔,派生核验,Case → baseline.WDCount − reference.WDCount,全量图中由引用关系还原，维持案例无首次或末次调整。
+03,24,新河净变化_孔,派生核验,Case → baseline.XHCount − reference.XHCount,全量图中由引用关系还原，维持案例无首次或末次调整。
+03,25,最终武定门开孔数,派生核验,Case → baseline.WDCount,全量图中由引用关系还原，维持案例无首次或末次调整。
+03,26,最终新河开孔数,派生核验,Case → baseline.XHCount,全量图中由引用关系还原，维持案例无首次或末次调整。
+03,27,调整次数,派生核验,Case → 归属本次的 Step 数,全量图中由引用关系还原，维持案例无首次或末次调整。
+03,28,首次调整时间,派生核验,Case → 首个本次 Step.at.time,全量图中由引用关系还原，维持案例无首次或末次调整。
+03,29,末次调整时间,派生核验,Case → 末个本次 Step.at.time,全量图中由引用关系还原，维持案例无首次或末次调整。
+03,30,调整跨度_h,派生核验,Case → 末次 − 首次（小时）,全量图中由引用关系还原，维持案例无首次或末次调整。
+03,31,调整顺序,派生核验,Case → 按 rank 排列各次对象与方向,全量图中由引用关系还原，维持案例无首次或末次调整。
+03,32,开孔序列_武定门_新河,派生核验,Case → 参考和各次本次调整后的 WDCount、XHCount,全量图中由引用关系还原，维持案例无首次或末次调整。
+03,33,观察基准时间,派生核验,Case → baseline.time,全量图中由引用关系还原，维持案例无首次或末次调整。
+03,34,观察基准工况ID,外键,Case.baseline,两种时间锚点分开。
+03,35,后1h观测状态,直接,Case.follow → FollowUp[horizon=1].availability,基准为观察基准，非参考。后6h另有调整时只保留时距、状态。
+03,36,后1h工况ID,外键,Case.follow → FollowUp[horizon=1].end,基准为观察基准，非参考。后6h另有调整时只保留时距、状态。
+03,37,后1h东山水位变化_m,直接,Case.follow → FollowUp[horizon=1].dz,基准为观察基准，非参考。后6h另有调整时只保留时距、状态。
+03,38,后1h武定门水位差变化_m,直接,Case.follow → FollowUp[horizon=1].wdHead,基准为观察基准，非参考。后6h另有调整时只保留时距、状态。
+03,39,后1h新河水位差变化_m,直接,Case.follow → FollowUp[horizon=1].xhHead,基准为观察基准，非参考。后6h另有调整时只保留时距、状态。
+03,40,后1h武定门流量变化_m3s,直接,Case.follow → FollowUp[horizon=1].wdFlow,基准为观察基准，非参考。后6h另有调整时只保留时距、状态。
+03,41,后1h新河流量变化_m3s,直接,Case.follow → FollowUp[horizon=1].xhFlow,基准为观察基准，非参考。后6h另有调整时只保留时距、状态。
+03,42,后3h观测状态,直接,Case.follow → FollowUp[horizon=3].availability,基准为观察基准，非参考。后6h另有调整时只保留时距、状态。
+03,43,后3h工况ID,外键,Case.follow → FollowUp[horizon=3].end,基准为观察基准，非参考。后6h另有调整时只保留时距、状态。
+03,44,后3h东山水位变化_m,直接,Case.follow → FollowUp[horizon=3].dz,基准为观察基准，非参考。后6h另有调整时只保留时距、状态。
+03,45,后3h武定门水位差变化_m,直接,Case.follow → FollowUp[horizon=3].wdHead,基准为观察基准，非参考。后6h另有调整时只保留时距、状态。
+03,46,后3h新河水位差变化_m,直接,Case.follow → FollowUp[horizon=3].xhHead,基准为观察基准，非参考。后6h另有调整时只保留时距、状态。
+03,47,后3h武定门流量变化_m3s,直接,Case.follow → FollowUp[horizon=3].wdFlow,基准为观察基准，非参考。后6h另有调整时只保留时距、状态。
+03,48,后3h新河流量变化_m3s,直接,Case.follow → FollowUp[horizon=3].xhFlow,基准为观察基准，非参考。后6h另有调整时只保留时距、状态。
+03,49,后6h观测状态,直接,Case.follow → FollowUp[horizon=6].availability,基准为观察基准，非参考。后6h另有调整时只保留时距、状态。
+03,50,后6h工况ID,外键,Case.follow → FollowUp[horizon=6].end,基准为观察基准，非参考。后6h另有调整时只保留时距、状态。
+03,51,后6h东山水位变化_m,直接,Case.follow → FollowUp[horizon=6].dz,基准为观察基准，非参考。后6h另有调整时只保留时距、状态。
+03,52,后6h武定门水位差变化_m,直接,Case.follow → FollowUp[horizon=6].wdHead,基准为观察基准，非参考。后6h另有调整时只保留时距、状态。
+03,53,后6h新河水位差变化_m,直接,Case.follow → FollowUp[horizon=6].xhHead,基准为观察基准，非参考。后6h另有调整时只保留时距、状态。
+03,54,后6h武定门流量变化_m3s,直接,Case.follow → FollowUp[horizon=6].wdFlow,基准为观察基准，非参考。后6h另有调整时只保留时距、状态。
+03,55,后6h新河流量变化_m3s,直接,Case.follow → FollowUp[horizon=6].xhFlow,基准为观察基准，非参考。后6h另有调整时只保留时距、状态。
+03,56,补充入选原因,直接,Case.reason,过程筛选说明
+03,57,主窗口时间连续,派生核验,Case → 主窗口全部相邻工况由 next 连接,全量图中由引用关系还原，维持案例无首次或末次调整。
+03,58,调整期间反转指标,直接,Case.reversal,原文指标名称
+03,59,维持期复合水情,直接,Case.mixed,维持案例适用
+03,60,调度前3h有其他调整,直接,Case.preOther,参考前3小时
+03,61,调度后3h有其他调整,直接,Case.postOther,基准后3小时
+03,62,与其他案例重叠,派生核验,Case → 是否共享 Step.at,全量图中由引用关系还原，维持案例无首次或末次调整。
+03,63,重叠案例ID,派生核验,Case → 按共享 Step.at 收集其他案ID，去重，分隔符 |,全量图中由引用关系还原，维持案例无首次或末次调整。
+03,64,主窗口流量待核,直接,Case.warningFlow,主窗口内有提示
+03,65,参考武定门闸流量来源,引用核验,Case.reference → WDQ.method,与工况的流量来源一致。
+03,66,武定门闸主窗口流量原值数,派生核验,Case.step.at → WDQ.method = 原值,按本案主窗口计数，排除窗口外后续读数。
+03,67,武定门闸主窗口流量估算数,派生核验,Case.step.at → WDQ.method = 估算,按本案主窗口计数，排除窗口外后续读数。
+03,68,武定门闸主窗口流量规则补零数,派生核验,Case.step.at → WDQ.method = 规则补零,按本案主窗口计数，排除窗口外后续读数。
+03,69,参考秦淮新河闸流量来源,引用核验,Case.reference → XHQ.method,与工况的流量来源一致。
+03,70,秦淮新河闸主窗口流量原值数,派生核验,Case.step.at → XHQ.method = 原值,按本案主窗口计数，排除窗口外后续读数。
+03,71,秦淮新河闸主窗口流量估算数,派生核验,Case.step.at → XHQ.method = 估算,按本案主窗口计数，排除窗口外后续读数。
+03,72,秦淮新河闸主窗口流量规则补零数,派生核验,Case.step.at → XHQ.method = 规则补零,按本案主窗口计数，排除窗口外后续读数。
+04,1,case_id,外键,Case.step,Step 主键由案、时刻组成，同一工况可反复引用。
+04,2,condition_id,外键,Step.at,Step 主键由案、时刻组成，同一工况可反复引用。
+04,3,时序编号,直接,Step.ordinal,Step 主键由案、时刻组成，同一工况可反复引用。
+04,4,工况时间,引用核验,Step.at.time,Step 主键由案、时刻组成，同一工况可反复引用。
+04,5,关系类型,直接,Step.role,Step 主键由案、时刻组成，同一工况可反复引用。
+04,6,相对参考时刻_h,直接,Step.dr,Step 主键由案、时刻组成，同一工况可反复引用。
+04,7,相对观察基准_h,直接,Step.db,Step 主键由案、时刻组成，同一工况可反复引用。
+04,8,event_id,外键,Step.involves,Step 主键由案、时刻组成，同一工况可反复引用。
+04,9,事件归属,直接,Step.membership,Step 主键由案、时刻组成，同一工况可反复引用。
+04,10,本次调整序号,直接,Step.rank,仅本次调整填写。无变化的闸还原为0。
+04,11,本次调整对象,派生核验,Event.change.gate,仅本次调整填写。无变化的闸还原为0。
+04,12,本次调整方向,派生核验,Event.change.delta 的符号组合,仅本次调整填写。无变化的闸还原为0。
+04,13,本次武定门变化_孔,派生核验,Change[WD].delta,仅本次调整填写。无变化的闸还原为0。
+04,14,本次新河变化_孔,派生核验,Change[XH].delta,仅本次调整填写。无变化的闸还原为0。

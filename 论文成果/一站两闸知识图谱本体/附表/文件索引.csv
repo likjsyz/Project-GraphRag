@@ -1,0 +1,54 @@
+﻿编号,项目相对路径,用途,具体位置或限制,相同字节归并至,SHA256
+01,information/南京水系.jpg,空间辅助,南京城区两口位置，不据图定流向,,a828f0c62f48e90a49470b0a6acb85ced55722ad1264952f276be895be7c65ba
+02,information/历史工况表.csv,主数据,condition_id，全部时刻、原表行号、流量质量、相邻变化,,5df9ce0f555c9bd953c6fd474bd891c486eba5e73d7c9d1d3de57480d7ac33ee
+03,information/历史调度案例表.csv,主数据,case_id，参考与基准、案例摘要、后续读数,,2a49cc56562ad49d5f68ff3830008a31cbfe6fa703511965ef0522350fb2f36c
+04,information/案例工况关联表.csv,主数据,case_id + condition_id，阶段与事件归属,,1ce31c5f16da0b58afc1f527bbb206fd192f69a3897e9a97ceccaf4c1ef5a203
+05,information/武定门闸.pdf,工程文献,刊59页引言、60页图1、61页§3.4。按版面核6孔,,9ab24add7b476e893f8f92529a7d8675f41620619987909321bea46dc0249687
+06,information/水闸运行管理办法.docx,内容复本,与42同一规章，转载日期不作为新版本,,55d8bcfc4b6f95800e60a352c622d3f492650fcff4875ea04c6915d24acea051
+07,information/秦淮河流域图.jpg,空间辅助,左上东山与两出口，地图不证明传播时间,,a60230cafa4ed64a6db4a3dda8b75cb2fc5f0c8cd2530c18da29926c08e37714
+08,information/秦淮河相关数据/02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf,年度预案,正文1–2页范围与启用、5页预警、6页常规调度、17页权限、19页高程,,a090cdac3e72d3b95a69cf035fc6c37c34f5f0d9f3ec6ee2df6fae0237d85828
+09,information/秦淮河相关数据/2-2023年调度过程/20230617-一阶段-秦淮河流域调度过程.svg,过程参考,SvgjsText1046、1074，孔数相同开高不同,,8bc2c44c28bc8a336d4a781dab7a61d0e8fb7eb968ac34041b01faea52cd8a1a
+10,information/秦淮河相关数据/2-2023年调度过程/20230715-二阶段-秦淮河流域调度过程-.svg,过程参考,SvgjsText1091、1169、1190，分报告、通知、建议,,67c6e85795ca3a6c153243317595023551930876be1705fea48c8a717cbd33db
+11,information/秦淮河相关数据/2-2023年调度过程/20230718-三阶段-秦淮河流域 调度过程.svg,过程参考,SvgjsText1042，约值与上下游平衡,,09c01dd99976e663fefc3c40b31098c53052dc11be3beec610562c110d784260
+12,information/秦淮河相关数据/2-2023年调度过程/20230822-四阶段-秦淮河流域 调度过程.svg,待核,标题与正文日期不一致，禁止自动对齐,,ee9c86d12c7b4a038ef789d35c7ca5e962581b6054a7b6a5e7db9a2517f71910
+13,information/秦淮河相关数据/执行的调度规则.jpg,候选规则,上中下三个分支，未来三天最高水位，来源与边界待核,,f410a48e55109f202b22bc94392e50b3fb5b1c033ed1c6725493164558a93b16
+14,information/秦淮河相关数据/武定门闸历史工情.xlsx,逐孔核验,同名表 A:H，站点编号为设备侧编码，开高单位待核,,081acff3ba7b10fc9e6d2c6b7367f96fe98e4e48a4c3c19da8ef8ed96f2b45c5
+15,information/秦淮河相关数据/武定门闸历史水情.csv,水情核验,STCD 62702451，按 TM 核 UPZ、DWZ、TGTQ，保留源行,,5ddb7c4ca9a34da151ca2748e39d39ee4dc9ac0dd66cfc610946c2fd99716c1f
+16,information/秦淮河相关数据/秦淮新河闸历史工情.xlsx,逐孔核验,同名表 A:H，禁止直接汇总各孔流量列,,fba405a3b7cbb828b13e8e1b6a3d0b69363ec18e477c887410f3fd5f596a6ff9
+17,information/秦淮河相关数据/秦淮新河闸历史水情.csv,水情核验,STCD 62702400，按 TM 保留同刻多记录,,9dd18899a170639eaa06c925e29bcd831ac20623e964f922152860804a6ec5af
+18,information/秦淮河相关数据/站点+水雨情/堰闸水情.csv,外部时段,STCD/TM/UPZ/DWZ/TGTQ，非本批两闸同年来源,,b5bf378779e2fff5e86079bb68ba355697376bd13fa0a5b7c6b8bc1895642c18
+19,information/秦淮河相关数据/站点+水雨情/水库水情.csv,范围外,本版不建水库调度对象,,c7e74697fd6686b79802b59816a7b64ceb249d19fc999d8652ffc6bdacddb156
+20,information/秦淮河相关数据/站点+水雨情/河道水情.csv,外部时段,东山 STCD 62702350 的 TM、Z，不含案例年,,9796403f628a047db2d0f050722e6cc3ece4abfd67e37de481c0fb8234b57418
+21,information/秦淮河相关数据/站点+水雨情/泵站水情.csv,范围外,不把泵站流量当闸流量,,3f9c814507c239d7773966ccd8e869c7a364633bf98bc32a0949ed62b2c4d825
+22,information/秦淮河相关数据/站点+水雨情/潮位水情.csv,外部时段,南京 60116200 的 TM、TDZ，无案例期同步潮位,,da5f23de5cc9b9c3484abdc331c1e0a0e1f97cf13487ba2346e3aca81b8619f7
+23,information/秦淮河相关数据/站点+水雨情/站点.csv,主数据,STCD、STNM、STTP、RVNM、DTMNM、LGTD、LTTD、alias,,7729c8631e734817da7d5e74b869194dc2167ab6a2c88fd069ee0edc738470ff
+24,information/秦淮河相关数据/站点+水雨情/雨情.csv,外部时段,TM、DRP、INTV，实测降雨不代替预报,,89976684b068dfd69575a10a0ebf5ed8f434bdfc492900050e1eb8870ba77141
+25,information/秦淮河补充资料/02_水闸技术管理规程_SLT75-2024.pdf,复本,同44,44,2a2627a5261e7315bbea9759b898d0cc0cad0a1206d101004e321ae73b8a72d6
+26,information/秦淮河补充资料/03_江苏水闸工程管理规程_DB32T3259-2017_备案页.html,线索,备案页不作为条文,,2e6528dc6ad1f632d332b17c81026d41f0c649a52355c2e3f7f1f0564dc8e4a9
+27,information/秦淮河补充资料/04_实时工情数据库表结构及标识符_SL577-2013_备案页.html,线索,备案页不作为字段字典,,e2548ad0dc832a00ae9a3a834d8761174fe2c6bfb793f41e1d0b57b473889171
+28,information/秦淮河补充资料/13_秦淮新河水利枢纽_管理处工程简介.html,复本,同41,41,75fe4d75455545e3c70e79ab0a8a27d96ba092624952d7f15ca4ec1f016c5709
+29,information/秦淮河补充资料/14_武定门节制闸_管理处工程简介.html,复本,同40,40,b9731de51cea9b6e15aefadc32b23f8525678fc72cb68d794c04f854fc7e8b10
+30,information/秦淮河补充资料/15_水文原始资料数据库表结构与标识符_DB32T5340-2026.pdf,复本,同43,43,6d101aa13bde2c31661619decf38c7e9a1e04cd24e74eb0078acbd9191b25e7d
+31,information/秦淮河补充资料/18_水利部水闸运行管理办法_水运管2023-135.html,复本,同42,42,79ccacdef10c4440fbff057a0daf13dcc046b6b86069d54325b1e3898ee8a355
+32,information/秦淮河补充资料/2023市防汛应急预案等5个预案方案的通知.doc,市级方案,宁政办发〔2023〕20号，《南京市防御洪水方案》§3.3（6）、§5.1、§5.3,,8fe358f5037a95677071f5f7b07ffe3d2c9c063a336fad948ebb297210414be7
+33,information/秦淮河补充资料/2024市防汛应急预案等5个预案方案的通知.doc,复本,同32，未取得独立2024版本,32,8fe358f5037a95677071f5f7b07ffe3d2c9c063a336fad948ebb297210414be7
+34,information/秦淮河补充资料/20_水利工程工情采集规范_DB32T5342-2026_备案页.html,线索,备案页不作为字段字典,,c65119a69f4c83139d85eeb8ab108fe34c4aa825ec4e07182f2d6edb604c1691
+35,information/秦淮河补充资料/下载核验.json,溯源,仅核验下载信息,,a0fd847f03dd3f6dbc65ac005a90a1cb4a40cc1f0e079fdd6f58ca57f0ab2fd0
+36,information/秦淮河补充资料/市突发环境事件等24个应急预案的通知.doc,复本,同47,47,05c62b91458dbc58471bc81ae60f599b91338d3fa52bc45890f84f210e8ad709
+37,information/秦淮河补充资料/来源台账.txt,溯源,数据字典、预报时点等缺项，台账日期早于部分补件,,07c8741a38e31935efb67fbf58809776a9c62ed31422016587cfdf5ac2cc026e
+38,information/秦淮河补充资料/省政府办公厅关于印发江苏省“十四五”水利发展规划的通知（苏政办发〔2021〕53号）.pdf,复本,同46,46,6fd73be8338a6eab96dff04c3cff69fbf8072915761bbfa2719b6c6019c378f9
+39,information/统筹防洪、供水、生态的流域水资源系统优化调度研究_杨子桐.pdf,研究方案,杨子桐等，刊77页§3.4及图7，只作研究性条件与方案,,d2ea6b901016b88505e9abfbb709b0a3bd0ef3713c1a6fa8826296b5932bf4e5
+40,information/补充资料/工程资料/武定门节制闸_管理处工程简介.html,工程资料,2019-02-19 正文首段、图注，建设时间、任务、别称,,b9731de51cea9b6e15aefadc32b23f8525678fc72cb68d794c04f854fc7e8b10
+41,information/补充资料/工程资料/秦淮新河水利枢纽_管理处工程简介.html,工程资料,2019-04-28 正文首段，枢纽组成及闸参数,,75fe4d75455545e3c70e79ab0a8a27d96ba092624952d7f15ca4ec1f016c5709
+42,information/补充资料/技术依据/水利部水闸运行管理办法_水运管2023-135.html,管理依据,下半《水闸运行管理办法》16–18、22条，区分批准方案、指令、操作记录,,79ccacdef10c4440fbff057a0daf13dcc046b6b86069d54325b1e3898ee8a355
+43,information/补充资料/技术依据/水文原始资料数据库表结构与标识符_DB32T5340-2026.pdf,字段参照,DB32/T 5340—2026 §6.2.5 表24，正文31–32页,,6d101aa13bde2c31661619decf38c7e9a1e04cd24e74eb0078acbd9191b25e7d
+44,information/补充资料/技术依据/水闸技术管理规程_SLT75-2024.pdf,管理参照,SL/T 75—2024 §2.1.2–2.1.5、§2.4.8、附录A,,2a2627a5261e7315bbea9759b898d0cc0cad0a1206d101004e321ae73b8a72d6
+45,information/补充资料/来源台账.txt,溯源,第1–6项原始链接与校验摘要,,ffcbddec6472016358108fd6ac9d68f3d3dbf077c243eb9d2226c1e70cdb81ae
+46,information/补充资料/背景与线索/2021_江苏省十四五水利发展规划_苏政办发2021-53.pdf,背景,规划文本不生成运行规则,,6fd73be8338a6eab96dff04c3cff69fbf8072915761bbfa2719b6c6019c378f9
+47,information/补充资料/调度方案/2020-06-10_宁政办发2020-22_含南京市防御洪水方案.doc,对照版本,宁政办发〔2020〕22号，附件《南京市防御洪水方案》§3.3（6）,,05c62b91458dbc58471bc81ae60f599b91338d3fa52bc45890f84f210e8ad709
+M1,outputs/01a27985-2622-7141-8d53-663c14c014a6/build_cases.py,加工算法,source_fields、read_hours、role、relation_rows、outcome、case_rows、validate,,da0d18c24820b536bed2433a4331c0100319f12a47a849fdbe487fcc9262bb90
+M2,data/东山水位与两闸工况_完整版_含估算.xlsx,上游输入,工况明细 A:M，原表行号,,e7f74d3c01fd8d4a77024362902171b43d6ab52b9cf9b5cf06449600c3007b10
+M3,outputs/01a27328-4243-7802-a31c-55d6d76795ef/一站两闸_工况与流量来源_全量估算版.jsonl,上游输入,时间、流量来源，更新与复算以 M1 为准,,6013be7d74d28ece494e6e5d6f9dec244f0b6b40f0d5b3c2a5c95431b8df400d
+L1,相关论文/基于大语言模型的水工程调度知识图谱的构建与应用_冯钧.pdf,方法参考,§5.2 图9、10，条件与方案追溯,,44b600a75c6e96f0b1e045b96683bf03df4a3a94928a01216d8471da15ad0235
+L2,相关论文/水工程联合调度知识图谱构建与应用研究_黄艳.pdf,方法参考,§1.4 图5，目标与多工程方案,,c0af3e345c5d489b33ae8da54ce7890d1ec17b778256ea8a77334618cd41b313
+L3,相关论文/淠河流域水库群防洪调度知识图谱构建研究_张福信.pdf,方法参考,第五章表5-3，工程与站点关联,,77363c680740d2f237ff9105f64f49b5338ddeb8657028e393dbc3d0baaa3524

@@ -1,0 +1,814 @@
+@prefix qh: <https://example.org/qhh/v1#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+qh:ActionShape a sh:NodeShape ;
+    sh:property qh:beforeSpec,
+        qh:modalSpec,
+        qh:priorityOverSpec,
+        qh:settingSpec,
+        qh:targetSpec,
+        qh:verbSpec ;
+    sh:targetClass qh:Action .
+
+qh:AgencyShape a sh:NodeShape ;
+    sh:targetClass qh:Agency .
+
+qh:AtomShape a sh:NodeShape ;
+    sh:property qh:comparatorSpec,
+        qh:lhsSpec,
+        qh:limitSpec,
+        qh:literalSpec,
+        qh:rhsMetricSpec ;
+    sh:targetClass qh:Atom ;
+    sh:xone ( [ sh:property [ sh:minCount 1 ;
+                        sh:path qh:rhsMetric ] ] [ sh:property [ sh:minCount 1 ;
+                        sh:path qh:limit ] ] [ sh:property [ sh:minCount 1 ;
+                        sh:path qh:literal ] ] ) .
+
+qh:CaseShape a sh:NodeShape ;
+    sh:property [ sh:minCount 1 ;
+            sh:path qh:evidence ],
+        qh:baselineSpec,
+        qh:caseClassSpec,
+        qh:directionSpec,
+        qh:followSpec,
+        qh:mixedSpec,
+        qh:modeSpec,
+        qh:postOtherSpec,
+        qh:preOtherSpec,
+        qh:reasonSpec,
+        qh:referenceSpec,
+        qh:reversalSpec,
+        qh:stepSpec,
+        qh:warningFlowSpec ;
+    sh:sparql [ sh:message "案例内序号唯一"@zh ;
+            sh:select "PREFIX qh: <https://example.org/qhh/v1#> SELECT $this WHERE { $this qh:step ?a, ?b . ?a qh:ordinal ?k . ?b qh:ordinal ?k . FILTER (?a != ?b) }" ],
+        [ sh:message "案例内工况唯一"@zh ;
+            sh:select "PREFIX qh: <https://example.org/qhh/v1#> SELECT $this WHERE { $this qh:step ?a, ?b . ?a qh:at ?k . ?b qh:at ?k . FILTER (?a != ?b) }" ],
+        [ sh:message "同一案的时距不得重复"@zh ;
+            sh:select "PREFIX qh: <https://example.org/qhh/v1#> SELECT $this WHERE { $this qh:follow ?a, ?b . ?a qh:horizon ?k . ?b qh:horizon ?k . FILTER (?a != ?b) }" ] ;
+    sh:targetClass qh:Case .
+
+qh:ChangeShape a sh:NodeShape ;
+    sh:property qh:deltaSpec,
+        qh:gateSpec ;
+    sh:sparql [ sh:message "变化量不能为零"@zh ;
+            sh:select "PREFIX qh: <https://example.org/qhh/v1#> SELECT $this WHERE { $this qh:delta 0 . }" ] ;
+    sh:targetClass qh:Change .
+
+qh:EntityShape a sh:NodeShape ;
+    sh:property qh:evidenceSpec,
+        qh:nameSpec ;
+    sh:targetClass qh:Entity .
+
+qh:EventShape a sh:NodeShape ;
+    sh:property qh:changeSpec ;
+    sh:sparql [ sh:message "同事件各闸最多一项变化"@zh ;
+            sh:select "PREFIX qh: <https://example.org/qhh/v1#> SELECT $this WHERE { $this qh:change ?a, ?b . ?a qh:gate ?k . ?b qh:gate ?k . FILTER (?a != ?b) }" ] ;
+    sh:targetClass qh:Event .
+
+qh:EvidenceShape a sh:NodeShape ;
+    sh:property qh:excerptSpec,
+        qh:locatorSpec,
+        qh:sourceSpec ;
+    sh:targetClass qh:Evidence .
+
+qh:ExpressionShape a sh:NodeShape ;
+    sh:targetClass qh:Expression .
+
+qh:FollowUpShape a sh:NodeShape ;
+    sh:property qh:availabilitySpec,
+        qh:dzSpec,
+        qh:endSpec,
+        qh:horizonSpec,
+        qh:wdFlowSpec,
+        qh:wdHeadSpec,
+        qh:xhFlowSpec,
+        qh:xhHeadSpec ;
+    sh:sparql [ sh:message "可用项必须完整，不可用项不得存终点或变化值"@zh ;
+            sh:select """PREFIX qh: <https://example.org/qhh/v1#> SELECT $this WHERE { $this qh:availability ?s ; qh:horizon ?h .
+ BIND ((?s = "观测不足" || (?h = 6 && ?s = "另有调整")) AS ?blank)
+ FILTER ((?blank && EXISTS { $this (qh:end|qh:dz|qh:wdHead|qh:xhHead|qh:wdFlow|qh:xhFlow) ?v }) ||
+ (!?blank && NOT EXISTS { $this qh:end ?e ; qh:dz ?z ; qh:wdHead ?a ; qh:xhHead ?b ; qh:wdFlow ?c ; qh:xhFlow ?d })) }""" ] ;
+    sh:targetClass qh:FollowUp .
+
+qh:GateShape a sh:NodeShape ;
+    sh:property qh:deviceCodeSpec,
+        qh:functionSpec,
+        qh:hasHoleSpec,
+        qh:hasParameterSpec,
+        qh:partOfSpec,
+        qh:referenceStationSpec ;
+    sh:targetClass qh:Gate .
+
+qh:GoalShape a sh:NodeShape ;
+    sh:property qh:approximateSpec,
+        qh:boundSpec,
+        qh:goalMetricSpec,
+        qh:highSpec,
+        qh:lowSpec,
+        qh:objectiveSpec,
+        qh:targetOpSpec ;
+    sh:targetClass qh:Goal .
+
+qh:GroupShape a sh:NodeShape ;
+    sh:property qh:logicSpec,
+        qh:termSpec ;
+    sh:sparql [ sh:message "组无环且算子元数正确"@zh ;
+            sh:select """PREFIX qh: <https://example.org/qhh/v1#> SELECT $this WHERE { { $this qh:term+ $this } UNION
+{ $this qh:logic ?op ; qh:term ?x . FILTER (?op != "NOT") FILTER NOT EXISTS { $this qh:term ?y FILTER (?x != ?y) } }
+UNION { $this qh:logic ?op ; qh:term ?x, ?y . FILTER (?op = "NOT" && ?x != ?y) } }""" ] ;
+    sh:targetClass qh:Group .
+
+qh:HoleShape a sh:NodeShape ;
+    sh:property qh:numberSpec ;
+    sh:targetClass qh:Hole .
+
+qh:HubShape a sh:NodeShape ;
+    sh:targetClass qh:Hub .
+
+qh:LimitShape a sh:NodeShape ;
+    sh:property qh:amountSpec,
+        qh:datumRefSpec,
+        qh:limitUnitSpec,
+        qh:purposeSpec ;
+    sh:targetClass qh:Limit .
+
+qh:LogShape a sh:NodeShape ;
+    sh:property [ sh:minCount 1 ;
+            sh:path qh:evidence ],
+        qh:alignedToSpec,
+        qh:logTypeSpec,
+        qh:mentionsSpec,
+        qh:messageSpec,
+        qh:stampSpec ;
+    sh:targetClass qh:Log .
+
+qh:MetricShape a sh:NodeShape ;
+    sh:property qh:aboutSpec,
+        qh:basisSpec,
+        qh:kindSpec,
+        qh:positionSpec,
+        qh:unitSpec ;
+    sh:targetClass qh:Metric .
+
+qh:ParameterShape a sh:NodeShape ;
+    sh:property [ sh:minCount 1 ;
+            sh:path qh:evidence ],
+        qh:magnitudeSpec,
+        qh:paramUnitSpec,
+        qh:quantitySpec ;
+    sh:targetClass qh:Parameter .
+
+qh:PeriodShape a sh:NodeShape ;
+    sh:property qh:definitionSpec ;
+    sh:targetClass qh:Period .
+
+qh:PlanShape a sh:NodeShape ;
+    sh:property qh:actionSpec,
+        qh:decidedBySpec,
+        qh:goalSpec,
+        qh:organizedBySpec,
+        qh:planTypeSpec ;
+    sh:sparql [ sh:message "优先或先后关系须在本方案内且各自无环"@zh ;
+            sh:select """PREFIX qh: <https://example.org/qhh/v1#> SELECT $this WHERE { $this qh:action ?a . ?a (qh:before+|qh:priorityOver+) ?b .
+ FILTER (?a = ?b || NOT EXISTS { $this qh:action ?b }) }""" ] ;
+    sh:targetClass qh:Plan .
+
+qh:ReadingShape a sh:NodeShape ;
+    sh:property qh:categorySpec,
+        qh:issuedSpec,
+        qh:levelDatumSpec,
+        qh:methodSpec,
+        qh:metricSpec,
+        qh:rawTagSpec,
+        qh:revisedSpec,
+        qh:validFromSpec,
+        qh:validToSpec,
+        qh:valueSpec,
+        qh:warningSpec ;
+    sh:targetClass qh:Reading ;
+    sh:xone ( [ sh:property [ sh:minCount 1 ;
+                        sh:path qh:value ] ] [ sh:property [ sh:minCount 1 ;
+                        sh:path qh:category ] ] ) .
+
+qh:RiverShape a sh:NodeShape ;
+    sh:targetClass qh:River .
+
+qh:RuleShape a sh:NodeShape ;
+    sh:property [ sh:minCount 1 ;
+            sh:path qh:evidence ],
+        qh:contextSpec,
+        qh:periodSpec,
+        qh:ruleTypeSpec,
+        qh:scopeSpec,
+        qh:statusSpec,
+        qh:whenSpec,
+        qh:yieldsSpec ;
+    sh:targetClass qh:Rule .
+
+qh:SnapshotShape a sh:NodeShape ;
+    sh:property [ sh:minCount 1 ;
+            sh:path qh:evidence ],
+        qh:eventSpec,
+        qh:nextSpec,
+        qh:readingSpec,
+        qh:recomputableSpec,
+        qh:rowSpec,
+        qh:segmentSpec,
+        qh:timeSpec ;
+    sh:sparql [ sh:message "工况内指标唯一"@zh ;
+            sh:select "PREFIX qh: <https://example.org/qhh/v1#> SELECT $this WHERE { $this qh:reading ?a, ?b . ?a qh:metric ?k . ?b qh:metric ?k . FILTER (?a != ?b) }" ] ;
+    sh:targetClass qh:Snapshot .
+
+qh:SourceShape a sh:NodeShape ;
+    sh:property qh:digestSpec,
+        qh:pathSpec,
+        qh:validitySpec,
+        qh:versionSpec ;
+    sh:targetClass qh:Source .
+
+qh:StationShape a sh:NodeShape ;
+    sh:property qh:datumSpec,
+        qh:latitudeSpec,
+        qh:longitudeSpec,
+        qh:monitorsSpec,
+        qh:stcdSpec,
+        qh:sttpSpec ;
+    sh:targetClass qh:Station .
+
+qh:StepShape a sh:NodeShape ;
+    sh:property qh:atSpec,
+        qh:dbSpec,
+        qh:drSpec,
+        qh:involvesSpec,
+        qh:membershipSpec,
+        qh:ordinalSpec,
+        qh:rankSpec,
+        qh:roleSpec ;
+    sh:sparql [ sh:message "执行工况、本次调整与本次序号必须一致"@zh ;
+            sh:select """PREFIX qh: <https://example.org/qhh/v1#> SELECT $this WHERE { $this qh:role ?r .
+ FILTER ((?r = "调度执行工况") != EXISTS { $this qh:membership ?m FILTER (?m = "本次调整") } ||
+ (?r = "调度执行工况") != EXISTS { $this qh:rank ?n } ||
+ (?r = "调度执行工况" && NOT EXISTS { $this qh:involves ?e })) }""" ],
+        [ sh:message "步骤必须与所指工况的事件一致"@zh ;
+            sh:select """PREFIX qh: <https://example.org/qhh/v1#> SELECT $this WHERE { { $this qh:at/qh:event ?e . FILTER NOT EXISTS { $this qh:involves ?e } }
+ UNION { $this qh:involves ?e . FILTER NOT EXISTS { $this qh:at/qh:event ?e } } }""" ] ;
+    sh:targetClass qh:Step .
+
+qh:SubjectShape a sh:NodeShape ;
+    sh:property qh:aliasSpec,
+        qh:onRiverSpec ;
+    sh:targetClass qh:Subject .
+
+qh:aboutSpec sh:class qh:Subject ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:about .
+
+qh:actionSpec sh:class qh:Action ;
+    sh:minCount 1 ;
+    sh:path qh:action .
+
+qh:aliasSpec sh:datatype xsd:string ;
+    sh:path qh:alias .
+
+qh:alignedToSpec sh:class qh:Event ;
+    sh:path qh:alignedTo .
+
+qh:amountSpec sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:amount .
+
+qh:approximateSpec sh:datatype xsd:boolean ;
+    sh:maxCount 1 ;
+    sh:path qh:approximate .
+
+qh:atSpec sh:class qh:Snapshot ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:at .
+
+qh:availabilitySpec sh:datatype xsd:string ;
+    sh:in ( "无其他调整"^^xsd:string "另有调整"^^xsd:string "观测不足"^^xsd:string ) ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:availability .
+
+qh:baselineSpec sh:class qh:Snapshot ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:baseline .
+
+qh:basisSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:basis .
+
+qh:beforeSpec sh:class qh:Action ;
+    sh:path qh:before .
+
+qh:boundSpec sh:class qh:Limit ;
+    sh:maxCount 1 ;
+    sh:path qh:bound .
+
+qh:caseClassSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:caseClass .
+
+qh:categorySpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:path qh:category .
+
+qh:changeSpec sh:class qh:Change ;
+    sh:maxCount 2 ;
+    sh:minCount 1 ;
+    sh:path qh:change .
+
+qh:comparatorSpec sh:datatype xsd:string ;
+    sh:in ( "GT"^^xsd:string "GE"^^xsd:string "LT"^^xsd:string "LE"^^xsd:string "EQ"^^xsd:string "IN"^^xsd:string ) ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:comparator .
+
+qh:contextSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:path qh:context .
+
+qh:datumRefSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:path qh:datumRef .
+
+qh:datumSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:path qh:datum .
+
+qh:dbSpec sh:datatype xsd:integer ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:db .
+
+qh:decidedBySpec sh:class qh:Agency ;
+    sh:path qh:decidedBy .
+
+qh:definitionSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:definition .
+
+qh:deltaSpec sh:datatype xsd:integer ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:delta .
+
+qh:deviceCodeSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:path qh:deviceCode .
+
+qh:digestSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:digest .
+
+qh:directionSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:direction .
+
+qh:drSpec sh:datatype xsd:integer ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:dr .
+
+qh:dzSpec sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:path qh:dz .
+
+qh:endSpec sh:class qh:Snapshot ;
+    sh:maxCount 1 ;
+    sh:path qh:end .
+
+qh:eventSpec sh:class qh:Event ;
+    sh:maxCount 1 ;
+    sh:path qh:event .
+
+qh:evidenceSpec sh:class qh:Evidence ;
+    sh:path qh:evidence .
+
+qh:excerptSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:path qh:excerpt .
+
+qh:followSpec sh:class qh:FollowUp ;
+    sh:maxCount 3 ;
+    sh:minCount 3 ;
+    sh:path qh:follow .
+
+qh:functionSpec sh:datatype xsd:string ;
+    sh:path qh:function .
+
+qh:gateSpec sh:class qh:Gate ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:gate .
+
+qh:goalMetricSpec sh:class qh:Metric ;
+    sh:maxCount 1 ;
+    sh:path qh:goalMetric .
+
+qh:goalSpec sh:class qh:Goal ;
+    sh:minCount 1 ;
+    sh:path qh:goal .
+
+qh:hasHoleSpec sh:class qh:Hole ;
+    sh:path qh:hasHole .
+
+qh:hasParameterSpec sh:class qh:Parameter ;
+    sh:path qh:hasParameter .
+
+qh:highSpec sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:path qh:high .
+
+qh:horizonSpec sh:datatype xsd:integer ;
+    sh:in ( 1 3 6 ) ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:horizon .
+
+qh:involvesSpec sh:class qh:Event ;
+    sh:maxCount 1 ;
+    sh:path qh:involves .
+
+qh:issuedSpec sh:datatype xsd:dateTime ;
+    sh:maxCount 1 ;
+    sh:path qh:issued .
+
+qh:kindSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:kind .
+
+qh:latitudeSpec sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:path qh:latitude .
+
+qh:levelDatumSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:path qh:levelDatum .
+
+qh:lhsSpec sh:class qh:Metric ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:lhs .
+
+qh:limitSpec sh:class qh:Limit ;
+    sh:maxCount 1 ;
+    sh:path qh:limit .
+
+qh:limitUnitSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:limitUnit .
+
+qh:literalSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:path qh:literal .
+
+qh:locatorSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:locator .
+
+qh:logTypeSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:logType .
+
+qh:logicSpec sh:datatype xsd:string ;
+    sh:in ( "AND"^^xsd:string "OR"^^xsd:string "NOT"^^xsd:string ) ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:logic .
+
+qh:longitudeSpec sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:path qh:longitude .
+
+qh:lowSpec sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:path qh:low .
+
+qh:magnitudeSpec sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:magnitude .
+
+qh:membershipSpec sh:datatype xsd:string ;
+    sh:in ( "本次调整"^^xsd:string "其他调整"^^xsd:string "窗口起点既有变化"^^xsd:string ) ;
+    sh:maxCount 1 ;
+    sh:path qh:membership .
+
+qh:mentionsSpec sh:class qh:Gate ;
+    sh:path qh:mentions .
+
+qh:messageSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:message .
+
+qh:methodSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:method .
+
+qh:metricSpec sh:class qh:Metric ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:metric .
+
+qh:mixedSpec sh:datatype xsd:boolean ;
+    sh:maxCount 1 ;
+    sh:path qh:mixed .
+
+qh:modalSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:modal .
+
+qh:modeSpec sh:datatype xsd:string ;
+    sh:in ( "主动调整"^^xsd:string "维持运行"^^xsd:string ) ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:mode .
+
+qh:monitorsSpec sh:class qh:Gate ;
+    sh:maxCount 1 ;
+    sh:path qh:monitors .
+
+qh:nameSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:path qh:name .
+
+qh:nextSpec sh:class qh:Snapshot ;
+    sh:maxCount 1 ;
+    sh:path qh:next .
+
+qh:numberSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:number .
+
+qh:objectiveSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:objective .
+
+qh:onRiverSpec sh:class qh:River ;
+    sh:path qh:onRiver .
+
+qh:ordinalSpec sh:datatype xsd:integer ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:minInclusive 1 ;
+    sh:path qh:ordinal .
+
+qh:organizedBySpec sh:class qh:Agency ;
+    sh:path qh:organizedBy .
+
+qh:paramUnitSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:paramUnit .
+
+qh:partOfSpec sh:class qh:Hub ;
+    sh:maxCount 1 ;
+    sh:path qh:partOf .
+
+qh:pathSpec sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:path qh:path .
+
+qh:periodSpec sh:class qh:Period ;
+    sh:path qh:period .
+
+qh:planTypeSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:planType .
+
+qh:positionSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:path qh:position .
+
+qh:postOtherSpec sh:datatype xsd:boolean ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:postOther .
+
+qh:preOtherSpec sh:datatype xsd:boolean ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:preOther .
+
+qh:priorityOverSpec sh:class qh:Action ;
+    sh:path qh:priorityOver .
+
+qh:purposeSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:purpose .
+
+qh:quantitySpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:quantity .
+
+qh:rankSpec sh:datatype xsd:integer ;
+    sh:maxCount 1 ;
+    sh:path qh:rank .
+
+qh:rawTagSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:path qh:rawTag .
+
+qh:readingSpec sh:class qh:Reading ;
+    sh:maxCount 12 ;
+    sh:minCount 12 ;
+    sh:path qh:reading .
+
+qh:reasonSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:path qh:reason .
+
+qh:recomputableSpec sh:datatype xsd:boolean ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:recomputable .
+
+qh:referenceSpec sh:class qh:Snapshot ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:reference .
+
+qh:referenceStationSpec sh:class qh:Station ;
+    sh:path qh:referenceStation .
+
+qh:reversalSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:path qh:reversal .
+
+qh:revisedSpec sh:datatype xsd:boolean ;
+    sh:maxCount 1 ;
+    sh:path qh:revised .
+
+qh:rhsMetricSpec sh:class qh:Metric ;
+    sh:maxCount 1 ;
+    sh:path qh:rhsMetric .
+
+qh:roleSpec sh:datatype xsd:string ;
+    sh:in ( "调度前工况"^^xsd:string "决策参考工况"^^xsd:string "调度执行工况"^^xsd:string "调整间隔工况"^^xsd:string "调度后工况"^^xsd:string "维持运行工况"^^xsd:string ) ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:role .
+
+qh:rowSpec sh:datatype xsd:integer ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:row .
+
+qh:ruleTypeSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:ruleType .
+
+qh:scopeSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:scope .
+
+qh:segmentSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:segment .
+
+qh:settingSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:path qh:setting .
+
+qh:sourceSpec sh:class qh:Source ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:source .
+
+qh:stampSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:stamp .
+
+qh:statusSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:status .
+
+qh:stcdSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:stcd .
+
+qh:stepSpec sh:class qh:Step ;
+    sh:minCount 1 ;
+    sh:path qh:step .
+
+qh:sttpSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:sttp .
+
+qh:targetOpSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:path qh:targetOp .
+
+qh:targetSpec sh:class qh:Gate ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:target .
+
+qh:termSpec sh:class qh:Expression ;
+    sh:minCount 1 ;
+    sh:path qh:term .
+
+qh:timeSpec sh:datatype xsd:dateTime ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:time .
+
+qh:unitSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:unit .
+
+qh:validFromSpec sh:datatype xsd:dateTime ;
+    sh:maxCount 1 ;
+    sh:path qh:validFrom .
+
+qh:validToSpec sh:datatype xsd:dateTime ;
+    sh:maxCount 1 ;
+    sh:path qh:validTo .
+
+qh:validitySpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:path qh:validity .
+
+qh:valueSpec sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:path qh:value .
+
+qh:verbSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:verb .
+
+qh:versionSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:path qh:version .
+
+qh:warningFlowSpec sh:datatype xsd:boolean ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:warningFlow .
+
+qh:warningSpec sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:path qh:warning .
+
+qh:wdFlowSpec sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:path qh:wdFlow .
+
+qh:wdHeadSpec sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:path qh:wdHead .
+
+qh:whenSpec sh:class qh:Expression ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:when .
+
+qh:xhFlowSpec sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:path qh:xhFlow .
+
+qh:xhHeadSpec sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:path qh:xhHead .
+
+qh:yieldsSpec sh:class qh:Plan ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qh:yields .
+

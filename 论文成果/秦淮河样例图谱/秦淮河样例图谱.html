@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>秦淮河调度知识图谱样例</title>
+  <style>
+    :root { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; color: #172b30; background: #f3f7f7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 1440px; margin: auto; padding: 28px clamp(16px, 4vw, 52px); }
+    h1, h2, h3 { margin: 0 0 10px; }
+    h1 { font-size: clamp(24px, 4vw, 37px); }
+    h2 { font-size: 21px; }
+    h3 { font-size: 15px; margin-top: 22px; }
+    p { margin: 0 0 16px; line-height: 1.6; }
+    a { color: #07585f; }
+    button, select { font: inherit; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); gap: 18px; align-items: start; }
+    .panel { background: white; border: 1px solid #cbd9da; border-radius: 12px; min-width: 0; }
+    .graph-scroll { overflow: auto; }
+    #graph { position: relative; min-width: 740px; height: 466px; }
+    #paths { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .node { position: absolute; transform: translate(-50%, -50%); width: 148px; min-height: 48px; padding: 7px; cursor: pointer; border: 1px solid #9fbbbf; border-radius: 9px; color: #203a3e; background: #eff8f8; font-size: 13px; }
+    .node[data-type="调度规则"], .node[data-type="规则条件"], .node[data-type="规则动作"] { background: #fff4dd; border-color: #c4a772; }
+    .node[data-type="回放核验"] { background: #edeffb; border-color: #a4abd2; }
+    .node[data-type="工程与站点"] { background: #edf4e9; border-color: #a8bda0; }
+    .node[aria-pressed="true"] { outline: 3px solid #216577; outline-offset: 2px; }
+    .controls { padding: 16px 18px; border-bottom: 1px solid #e0e9e9; }
+    select { max-width: 100%; padding: 6px 9px; margin-left: 8px; border: 1px solid #9fbbbf; border-radius: 6px; background: white; }
+    #details { padding: 20px; }
+    #kind { color: #496269; margin-bottom: 8px; font-size: 14px; }
+    dl { margin: 10px 0; }
+    dt { font-size: 13px; color: #496269; margin-top: 10px; }
+    dd { margin: 3px 0 0; line-height: 1.55; overflow-wrap: anywhere; }
+    ul { padding-left: 19px; margin: 5px 0; }
+    li { margin: 7px 0; font-size: 14px; line-height: 1.5; }
+    .link { border: 0; background: none; padding: 0; color: #07585f; text-decoration: underline; cursor: pointer; text-align: left; }
+    .foot { font-size: 14px; padding-top: 14px; }
+    @media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>秦淮河调度知识图谱样例</h1>
+  <p>选中节点查看属性、关联和原始出处。回放节点展示规则阈值与历史水位的比较。</p>
+  <div class="layout">
+    <section class="panel" aria-label="图谱">
+      <div class="controls"><label for="node-picker">查看节点</label><select id="node-picker"></select></div>
+      <div class="graph-scroll">
+        <div id="graph"><canvas id="paths" aria-hidden="true"></canvas></div>
+      </div>
+    </section>
+    <aside class="panel" id="details" aria-label="节点详情" aria-live="polite"></aside>
+  </div>
+  <p class="foot"><a href="graph.json">图谱 JSON 数据</a>　<span id="count"></span></p>
+</main>
+<script type="application/json" id="data">{
+  "title": "秦淮河调度知识图谱样例",
+  "nodes": [
+    {
+      "id": "src_plan",
+      "type": "来源",
+      "label": "02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+      "properties": {
+        "path": "data/秦淮河相关数据/02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "locator": "PDF 第6页 · （一）常规调度 · 1. 入江枢纽工程调度 · （2）洪水期排洪",
+        "excerpt": "当东山水位超过警戒水位（8.8m），武定门闸和秦淮新河闸视情开闸排水，武定门闸优先开启，控制东山水位不超过警戒水位"
+      }
+    },
+    {
+      "id": "src_stations",
+      "type": "来源",
+      "label": "站点.csv",
+      "properties": {
+        "path": "data/秦淮河相关数据/站点+水雨情/站点.csv",
+        "locator": "按站点编码 STCD 定位，各站点的原始行号见对应来源关系。"
+      }
+    },
+    {
+      "id": "east",
+      "type": "工程与站点",
+      "label": "东山站",
+      "properties": {
+        "station_code": "62702350",
+        "source_name": "东山",
+        "river": "秦淮河",
+        "datum": "吴淞"
+      }
+    },
+    {
+      "id": "wuding",
+      "type": "工程与站点",
+      "label": "武定门闸",
+      "properties": {
+        "station_code": "62702451",
+        "source_name": "武定门闸",
+        "river": "秦淮河",
+        "datum": "吴淞"
+      }
+    },
+    {
+      "id": "newriver",
+      "type": "工程与站点",
+      "label": "秦淮新河闸",
+      "properties": {
+        "station_code": "62702400",
+        "source_name": "秦淮新河闸",
+        "river": "秦淮新河",
+        "datum": "吴淞"
+      }
+    },
+    {
+      "id": "rule",
+      "type": "调度规则",
+      "label": "洪水期排洪规则",
+      "properties": {
+        "scope": "洪水期",
+        "version": "2022 年度防御预案",
+        "excerpt": "当东山水位超过警戒水位（8.8m），武定门闸和秦淮新河闸视情开闸排水，武定门闸优先开启，控制东山水位不超过警戒水位",
+        "objective": "控制东山水位不超过警戒水位",
+        "scope_limit": "样例仅入图本款第一分支。"
+      }
+    },
+    {
+      "id": "condition",
+      "type": "规则条件",
+      "label": "东山水位 > 8.8 m",
+      "properties": {
+        "metric": "水位",
+        "operator": ">",
+        "threshold_m": 8.8
+      }
+    },
+    {
+      "id": "act_wuding",
+      "type": "规则动作",
+      "label": "武定门闸视情排水",
+      "properties": {
+        "action": "开闸排水",
+        "qualifier": "视情",
+        "meaning": "条款规定的动作，实际执行需另有证据。"
+      }
+    },
+    {
+      "id": "act_newriver",
+      "type": "规则动作",
+      "label": "秦淮新河闸视情排水",
+      "properties": {
+        "action": "开闸排水",
+        "qualifier": "视情",
+        "meaning": "条款规定的动作，实际执行需另有证据。"
+      }
+    },
+    {
+      "id": "obs_east",
+      "type": "监测记录",
+      "label": "东山站实测 8.94 m",
+      "properties": {
+        "station_code": "62702350",
+        "observed_at": "2020-06-17 08:00:00",
+        "level_m": 8.94
+      }
+    },
+    {
+      "id": "src_obs_east",
+      "type": "来源",
+      "label": "河道水情.csv",
+      "properties": {
+        "path": "data/秦淮河相关数据/站点+水雨情/河道水情.csv",
+        "locator": "CSV 第233476行 · STCD=62702350 · TM=2020-06-17 08:00:00",
+        "raw_fields": {
+          "STCD": "62702350",
+          "TM": "2020-06-17 08:00:00",
+          "Z": "8.940"
+        }
+      }
+    },
+    {
+      "id": "obs_wuding",
+      "type": "监测记录",
+      "label": "武定门闸闸上／闸下水位",
+      "properties": {
+        "station_code": "62702451",
+        "observed_at": "2020-06-17 08:00:00",
+        "upstream_m": 8.37,
+        "downstream_m": 8.36
+      }
+    },
+    {
+      "id": "src_obs_wuding",
+      "type": "来源",
+      "label": "武定门闸历史水情.csv",
+      "properties": {
+        "path": "data/秦淮河相关数据/武定门闸历史水情.csv",
+        "locator": "CSV 第450306行 · STCD=62702451 · TM=2020/06/17 08:00:00",
+        "raw_fields": {
+          "STCD": "62702451",
+          "TM": "2020/06/17 08:00:00",
+          "UPZ": "8.37",
+          "DWZ": "8.36"
+        }
+      }
+    },
+    {
+      "id": "obs_newriver",
+      "type": "监测记录",
+      "label": "秦淮新河闸闸上／闸下水位",
+      "properties": {
+        "station_code": "62702400",
+        "observed_at": "2020-06-17 08:00:00",
+        "upstream_m": 7.41,
+        "downstream_m": 7.38
+      }
+    },
+    {
+      "id": "src_obs_newriver",
+      "type": "来源",
+      "label": "秦淮新河闸历史水情.csv",
+      "properties": {
+        "path": "data/秦淮河相关数据/秦淮新河闸历史水情.csv",
+        "locator": "CSV 第450319行 · STCD=62702400 · TM=2020/06/17 08:00:00",
+        "raw_fields": {
+          "STCD": "62702400",
+          "TM": "2020/06/17 08:00:00",
+          "UPZ": "7.41",
+          "DWZ": "7.38"
+        }
+      }
+    },
+    {
+      "id": "replay",
+      "type": "回放核验",
+      "label": "历史水位阈值回放",
+      "properties": {
+        "observed_at": "2020-06-17 08:00:00",
+        "comparison": "8.94 m > 8.8 m",
+        "threshold_met": true,
+        "conclusion": "该样本超过阈值。",
+        "unverified": "2020年实际适用规程、当时调度工况、两闸启闭及先后顺序。",
+        "comparison_scope": "使用2022年度预案阈值对2020年实测值作离线回放。"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "east",
+      "predicate": "站点资料来源",
+      "target": "src_stations",
+      "properties": {
+        "line": 151,
+        "station_code": "62702350"
+      }
+    },
+    {
+      "source": "wuding",
+      "predicate": "站点资料来源",
+      "target": "src_stations",
+      "properties": {
+        "line": 4,
+        "station_code": "62702451"
+      }
+    },
+    {
+      "source": "newriver",
+      "predicate": "站点资料来源",
+      "target": "src_stations",
+      "properties": {
+        "line": 222,
+        "station_code": "62702400"
+      }
+    },
+    {
+      "source": "rule",
+      "predicate": "规则原文来源",
+      "target": "src_plan",
+      "properties": {}
+    },
+    {
+      "source": "rule",
+      "predicate": "包含触发条件",
+      "target": "condition",
+      "properties": {}
+    },
+    {
+      "source": "condition",
+      "predicate": "监测对象",
+      "target": "east",
+      "properties": {}
+    },
+    {
+      "source": "rule",
+      "predicate": "规定动作",
+      "target": "act_wuding",
+      "properties": {}
+    },
+    {
+      "source": "act_wuding",
+      "predicate": "作用对象",
+      "target": "wuding",
+      "properties": {}
+    },
+    {
+      "source": "rule",
+      "predicate": "规定动作",
+      "target": "act_newriver",
+      "properties": {}
+    },
+    {
+      "source": "act_newriver",
+      "predicate": "作用对象",
+      "target": "newriver",
+      "properties": {}
+    },
+    {
+      "source": "act_wuding",
+      "predicate": "规则要求优先于",
+      "target": "act_newriver",
+      "properties": {}
+    },
+    {
+      "source": "obs_east",
+      "predicate": "监测对象",
+      "target": "east",
+      "properties": {}
+    },
+    {
+      "source": "obs_east",
+      "predicate": "监测数据来源",
+      "target": "src_obs_east",
+      "properties": {}
+    },
+    {
+      "source": "obs_wuding",
+      "predicate": "监测对象",
+      "target": "wuding",
+      "properties": {}
+    },
+    {
+      "source": "obs_wuding",
+      "predicate": "监测数据来源",
+      "target": "src_obs_wuding",
+      "properties": {}
+    },
+    {
+      "source": "obs_newriver",
+      "predicate": "监测对象",
+      "target": "newriver",
+      "properties": {}
+    },
+    {
+      "source": "obs_newriver",
+      "predicate": "监测数据来源",
+      "target": "src_obs_newriver",
+      "properties": {}
+    },
+    {
+      "source": "replay",
+      "predicate": "检验条件",
+      "target": "condition",
+      "properties": {}
+    },
+    {
+      "source": "replay",
+      "predicate": "采用实测证据",
+      "target": "obs_east",
+      "properties": {}
+    },
+    {
+      "source": "replay",
+      "predicate": "同时间水情参考",
+      "target": "obs_wuding",
+      "properties": {}
+    },
+    {
+      "source": "replay",
+      "predicate": "同时间水情参考",
+      "target": "obs_newriver",
+      "properties": {}
+    }
+  ]
+}</script>
+<script>
+  'use strict';
+  const graph = JSON.parse(document.getElementById('data').textContent);
+  const nodes = new Map(graph.nodes.map(node => [node.id, node]));
+  const positions = {
+    rule: [13, 18], condition: [38, 18], east: [63, 18], obs_east: [87, 18],
+    act_wuding: [13, 46], wuding: [38, 46], obs_wuding: [63, 46], replay: [87, 52],
+    act_newriver: [13, 79], newriver: [38, 79], obs_newriver: [63, 79]
+  };
+  const propertyNames = {
+    path: '项目内原始文件', locator: '定位', excerpt: '条款原文', raw_fields: '原始字段',
+    station_code: '站点编码', source_name: '原始站名', river: '所属河流', datum: '站点表所载水位基面',
+    scope: '适用工况', version: '规则版本', objective: '调度目标', scope_limit: '样例范围', metric: '指标',
+    operator: '比较符', threshold_m: '阈值（m）', action: '动作', qualifier: '限定语', meaning: '含义',
+    observed_at: '记录时间', level_m: '水位（m）', upstream_m: '闸上水位（m）', downstream_m: '闸下水位（m）',
+    comparison: '比较', threshold_met: '是否超过阈值', conclusion: '核验结论', unverified: '待核验信息', comparison_scope: '回放范围'
+  };
+  const surface = document.getElementById('graph');
+  const canvas = document.getElementById('paths');
+  const picker = document.getElementById('node-picker');
+  const details = document.getElementById('details');
+  const buttons = new Map();
+  let selected = 'rule';
+
+  function create(tag, text, parent) {
+    const element = document.createElement(tag);
+    if (text !== null) element.textContent = text;
+    parent.append(element);
+    return element;
+  }
+
+  for (const node of graph.nodes) {
+    const option = create('option', `${node.type} · ${node.label}`, picker);
+    option.value = node.id;
+    if (!positions[node.id]) continue;
+    const button = create('button', node.label, surface);
+    button.className = 'node';
+    button.dataset.type = node.type;
+    button.style.left = `${positions[node.id][0]}%`;
+    button.style.top = `${positions[node.id][1]}%`;
+    button.addEventListener('click', () => selectNode(node.id));
+    buttons.set(node.id, button);
+  }
+
+  function drawEdges() {
+    const width = surface.clientWidth;
+    const height = surface.clientHeight;
+    const ratio = window.devicePixelRatio || 1;
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    const context = canvas.getContext('2d');
+    context.scale(ratio, ratio);
+    const edges = graph.edges.filter(edge => buttons.has(edge.source) && buttons.has(edge.target));
+    const isSelected = edge => edge.source === selected || edge.target === selected;
+    edges.sort((a, b) => Number(isSelected(a)) - Number(isSelected(b)));
+    for (const edge of edges) {
+      const from = buttons.get(edge.source);
+      const to = buttons.get(edge.target);
+      const [ax, ay] = [from.offsetLeft, from.offsetTop];
+      const [bx, by] = [to.offsetLeft, to.offsetTop];
+      const angle = Math.atan2(by - ay, bx - ax);
+      const dx = Math.cos(angle);
+      const dy = Math.sin(angle);
+      const clearance = element => Math.min(element.offsetWidth / 2 / Math.abs(dx), element.offsetHeight / 2 / Math.abs(dy)) + 4;
+      const start = clearance(from);
+      const end = clearance(to);
+      const [ex, ey] = [bx - dx * end, by - dy * end];
+      context.strokeStyle = isSelected(edge) ? '#397787' : '#b4c4c7';
+      context.lineWidth = isSelected(edge) ? 2 : 1;
+      context.beginPath();
+      context.moveTo(ax + dx * start, ay + dy * start);
+      context.lineTo(ex, ey);
+      for (const wing of [-0.45, 0.45]) {
+        context.moveTo(ex, ey);
+        context.lineTo(ex - 7 * Math.cos(angle + wing), ey - 7 * Math.sin(angle + wing));
+      }
+      context.stroke();
+    }
+  }
+
+  function display(value) {
+    if (typeof value === 'boolean') return value ? '是' : '否';
+    if (typeof value === 'object') return Object.entries(value).map(([key, field]) => `${key}=${field}`).join(' · ');
+    return String(value);
+  }
+
+  function selectNode(id) {
+    selected = id;
+    picker.value = id;
+    for (const [key, button] of buttons) button.setAttribute('aria-pressed', String(key === id));
+    const node = nodes.get(id);
+    details.replaceChildren();
+    create('p', node.type, details).id = 'kind';
+    create('h2', node.label, details);
+    const properties = create('dl', null, details);
+    for (const [key, value] of Object.entries(node.properties)) {
+      create('dt', propertyNames[key] || key, properties);
+      const field = create('dd', null, properties);
+      if (key === 'path') {
+        const link = create('a', value, field);
+        const page = value.endsWith('.pdf') ? '#page=6' : '';
+        link.href = '../../' + value.split('/').map(encodeURIComponent).join('/') + page;
+        link.target = '_blank';
+        link.rel = 'noopener';
+      } else {
+        field.textContent = display(value);
+      }
+    }
+    create('h3', '关联', details);
+    const relations = create('ul', null, details);
+    for (const edge of graph.edges) {
+      if (edge.source !== id && edge.target !== id) continue;
+      const outgoing = edge.source === id;
+      const other = nodes.get(outgoing ? edge.target : edge.source);
+      const row = create('li', `${outgoing ? '→' : '←'} ${edge.predicate} · `, relations);
+      const link = create('button', other.label, row);
+      link.className = 'link';
+      link.addEventListener('click', () => selectNode(other.id));
+      if (edge.properties.line) row.append(` · 第${edge.properties.line}行`);
+    }
+    drawEdges();
+  }
+
+  picker.addEventListener('change', () => selectNode(picker.value));
+  window.addEventListener('resize', drawEdges);
+  document.getElementById('count').textContent = `${graph.nodes.length} 个节点 · ${graph.edges.length} 条关系`;
+  selectNode(selected);
+</script>
+</body>
+</html>

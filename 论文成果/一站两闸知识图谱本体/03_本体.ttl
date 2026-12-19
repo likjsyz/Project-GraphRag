@@ -1,0 +1,1188 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qh: <https://example.org/qhh/v1#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+qh:about a owl:ObjectProperty ;
+    rdfs:label "指标对象"@zh ;
+    dct:source "02 历史工况表.csv",
+        "23 站点.csv",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "具体测点未明时挂河流并标待核"@zh ;
+    rdfs:domain qh:Metric ;
+    rdfs:range qh:Subject .
+
+qh:action a owl:ObjectProperty ;
+    rdfs:label "包含措施"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "一条涉及两闸时分开保存两项措施"@zh ;
+    rdfs:domain qh:Plan ;
+    rdfs:range qh:Action .
+
+qh:alias a owl:DatatypeProperty ;
+    rdfs:label "别名"@zh ;
+    dct:source "23 站点.csv",
+        "40 武定门节制闸_管理处工程简介.html" ;
+    rdfs:comment "仅作检索线索"@zh ;
+    rdfs:domain qh:Subject ;
+    rdfs:range xsd:string .
+
+qh:alignedTo a owl:ObjectProperty ;
+    rdfs:label "待核对事件"@zh ;
+    dct:source "09 20230617-一阶段-秦淮河流域调度过程.svg",
+        "10 20230715-二阶段-秦淮河流域调度过程-.svg" ;
+    rdfs:comment "时间候选关联不证明执行因果"@zh ;
+    rdfs:domain qh:Log ;
+    rdfs:range qh:Event .
+
+qh:amount a owl:DatatypeProperty ;
+    rdfs:label "阈值"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "数值与单位共同解释"@zh ;
+    rdfs:domain qh:Limit ;
+    rdfs:range xsd:decimal .
+
+qh:approximate a owl:DatatypeProperty ;
+    rdfs:label "近似"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "左右不指定人为容差"@zh ;
+    rdfs:domain qh:Goal ;
+    rdfs:range xsd:boolean .
+
+qh:at a owl:ObjectProperty ;
+    rdfs:label "对应工况"@zh ;
+    dct:source "04 案例工况关联表.csv" ;
+    rdfs:comment "角色与时序挂在关联上"@zh ;
+    rdfs:domain qh:Step ;
+    rdfs:range qh:Snapshot .
+
+qh:availability a owl:DatatypeProperty ;
+    rdfs:label "观测状态"@zh ;
+    dct:source "03 历史调度案例表.csv" ;
+    rdfs:comment "无其他调整、另有调整、观测不足"@zh ;
+    rdfs:domain qh:FollowUp ;
+    rdfs:range xsd:string .
+
+qh:baseline a owl:ObjectProperty ;
+    rdfs:label "观察基准"@zh ;
+    dct:source "03 历史调度案例表.csv" ;
+    rdfs:comment "后续变化量起点"@zh ;
+    rdfs:domain qh:Case ;
+    rdfs:range qh:Snapshot .
+
+qh:basis a owl:DatatypeProperty ;
+    rdfs:label "时间口径"@zh ;
+    dct:source "02 历史工况表.csv",
+        "13 执行的调度规则.jpg" ;
+    rdfs:comment "实况、过去3小时差、预报、未来三日最大等"@zh ;
+    rdfs:domain qh:Metric ;
+    rdfs:range xsd:string .
+
+qh:before a owl:ObjectProperty ;
+    rdfs:label "规定先于"@zh ;
+    dct:source "39 统筹防洪、供水、生态的流域水资源系统优化调度研究_杨子桐.pdf" ;
+    rdfs:comment "仅逐字支持的严格顺序，非全局顺序"@zh ;
+    rdfs:domain qh:Action ;
+    rdfs:range qh:Action .
+
+qh:bound a owl:ObjectProperty ;
+    rdfs:label "目标限值"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "可复用阈值，比较方向另存"@zh ;
+    rdfs:domain qh:Goal ;
+    rdfs:range qh:Limit .
+
+qh:caseClass a owl:DatatypeProperty ;
+    rdfs:label "案例类别"@zh ;
+    dct:source "03 历史调度案例表.csv" ;
+    rdfs:comment "典型、特殊补充"@zh ;
+    rdfs:domain qh:Case ;
+    rdfs:range xsd:string .
+
+qh:category a owl:DatatypeProperty ;
+    rdfs:label "类别值"@zh ;
+    dct:source "14 武定门闸历史工情.xlsx" ;
+    rdfs:comment "分类型指标使用"@zh ;
+    rdfs:domain qh:Reading ;
+    rdfs:range xsd:string .
+
+qh:change a owl:ObjectProperty ;
+    rdfs:label "包含单闸变化"@zh ;
+    dct:source "02 历史工况表.csv" ;
+    rdfs:comment "一闸一项，最多两项"@zh ;
+    rdfs:domain qh:Event ;
+    rdfs:range qh:Change .
+
+qh:comparator a owl:DatatypeProperty ;
+    rdfs:label "比较符"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "GT、GE、LT、LE、EQ、IN"@zh ;
+    rdfs:domain qh:Atom ;
+    rdfs:range xsd:string .
+
+qh:context a owl:DatatypeProperty ;
+    rdfs:label "外部上下文"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc",
+        "39 统筹防洪、供水、生态的流域水资源系统优化调度研究_杨子桐.pdf" ;
+    rdfs:comment "其他工程或前置要求"@zh ;
+    rdfs:domain qh:Rule ;
+    rdfs:range xsd:string .
+
+qh:datum a owl:DatatypeProperty ;
+    rdfs:label "站点基面"@zh ;
+    dct:source "23 站点.csv" ;
+    rdfs:comment "DTMNM，未经核验不替代单次数据基面"@zh ;
+    rdfs:domain qh:Station ;
+    rdfs:range xsd:string .
+
+qh:datumRef a owl:DatatypeProperty ;
+    rdfs:label "限值基面"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "高程基面"@zh ;
+    rdfs:domain qh:Limit ;
+    rdfs:range xsd:string .
+
+qh:db a owl:DatatypeProperty ;
+    rdfs:label "基准偏移"@zh ;
+    dct:source "04 案例工况关联表.csv" ;
+    rdfs:comment "小时"@zh ;
+    rdfs:domain qh:Step ;
+    rdfs:range xsd:integer .
+
+qh:decidedBy a owl:ObjectProperty ;
+    rdfs:label "决定方"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf" ;
+    rdfs:comment "限原文件、原事项"@zh ;
+    rdfs:domain qh:Plan ;
+    rdfs:range qh:Agency .
+
+qh:definition a owl:DatatypeProperty ;
+    rdfs:label "期别依据"@zh ;
+    dct:source "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "时间区间与年度认定依据"@zh ;
+    rdfs:domain qh:Period ;
+    rdfs:range xsd:string .
+
+qh:delta a owl:DatatypeProperty ;
+    rdfs:label "孔数差"@zh ;
+    dct:source "02 历史工况表.csv" ;
+    rdfs:comment "后值减前值，非零"@zh ;
+    rdfs:domain qh:Change ;
+    rdfs:range xsd:integer .
+
+qh:deviceCode a owl:DatatypeProperty ;
+    rdfs:label "工情侧编号"@zh ;
+    dct:source "14 武定门闸历史工情.xlsx",
+        "16 秦淮新河闸历史工情.xlsx" ;
+    rdfs:comment "与测站编码分开"@zh ;
+    rdfs:domain qh:Gate ;
+    rdfs:range xsd:string .
+
+qh:digest a owl:DatatypeProperty ;
+    rdfs:label "内容摘要"@zh ;
+    dct:source "35 下载核验.json",
+        "45 来源台账.txt" ;
+    rdfs:comment "SHA-256"@zh ;
+    rdfs:domain qh:Source ;
+    rdfs:range xsd:string .
+
+qh:direction a owl:DatatypeProperty ;
+    rdfs:label "调度方向"@zh ;
+    dct:source "03 历史调度案例表.csv" ;
+    rdfs:comment "增开、减开、维持、一增一减"@zh ;
+    rdfs:domain qh:Case ;
+    rdfs:range xsd:string .
+
+qh:dr a owl:DatatypeProperty ;
+    rdfs:label "参考偏移"@zh ;
+    dct:source "04 案例工况关联表.csv" ;
+    rdfs:comment "小时"@zh ;
+    rdfs:domain qh:Step ;
+    rdfs:range xsd:integer .
+
+qh:dz a owl:DatatypeProperty ;
+    rdfs:label "东山水位变化"@zh ;
+    dct:source "03 历史调度案例表.csv" ;
+    rdfs:comment "m"@zh ;
+    rdfs:domain qh:FollowUp ;
+    rdfs:range xsd:decimal .
+
+qh:end a owl:ObjectProperty ;
+    rdfs:label "终点工况"@zh ;
+    dct:source "03 历史调度案例表.csv" ;
+    rdfs:comment "允许在主窗口外"@zh ;
+    rdfs:domain qh:FollowUp ;
+    rdfs:range qh:Snapshot .
+
+qh:event a owl:ObjectProperty ;
+    rdfs:label "检出事件"@zh ;
+    dct:source "02 历史工况表.csv" ;
+    rdfs:comment "当小时有非零开孔差时存在"@zh ;
+    rdfs:domain qh:Snapshot ;
+    rdfs:range qh:Event .
+
+qh:evidence a owl:ObjectProperty ;
+    rdfs:label "据自"@zh ;
+    dct:source "02 历史工况表.csv",
+        "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "直接证据，子项可经有向结构回到父项查证"@zh ;
+    rdfs:domain qh:Entity ;
+    rdfs:range qh:Evidence .
+
+qh:excerpt a owl:DatatypeProperty ;
+    rdfs:label "证据摘记"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "简记或原文"@zh ;
+    rdfs:domain qh:Evidence ;
+    rdfs:range xsd:string .
+
+qh:follow a owl:ObjectProperty ;
+    rdfs:label "后续观察"@zh ;
+    dct:source "03 历史调度案例表.csv" ;
+    rdfs:comment "三个时距各一项"@zh ;
+    rdfs:domain qh:Case ;
+    rdfs:range qh:FollowUp .
+
+qh:function a owl:DatatypeProperty ;
+    rdfs:label "工程任务"@zh ;
+    dct:source "40 武定门节制闸_管理处工程简介.html",
+        "41 秦淮新河水利枢纽_管理处工程简介.html" ;
+    rdfs:comment "说明性用途，不产生操作义务"@zh ;
+    rdfs:domain qh:Gate ;
+    rdfs:range xsd:string .
+
+qh:gate a owl:ObjectProperty ;
+    rdfs:label "变化对象"@zh ;
+    dct:source "02 历史工况表.csv" ;
+    rdfs:comment "独立保留符号"@zh ;
+    rdfs:domain qh:Change ;
+    rdfs:range qh:Gate .
+
+qh:goal a owl:ObjectProperty ;
+    rdfs:label "追求目标"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "可同时有定性与数值目标"@zh ;
+    rdfs:domain qh:Plan ;
+    rdfs:range qh:Goal .
+
+qh:goalMetric a owl:ObjectProperty ;
+    rdfs:label "目标指标"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "数值型目标指定指标"@zh ;
+    rdfs:domain qh:Goal ;
+    rdfs:range qh:Metric .
+
+qh:hasHole a owl:ObjectProperty ;
+    rdfs:label "包含闸孔"@zh ;
+    dct:source "14 武定门闸历史工情.xlsx",
+        "16 秦淮新河闸历史工情.xlsx" ;
+    rdfs:comment "按原孔号建档"@zh ;
+    rdfs:domain qh:Gate ;
+    rdfs:range qh:Hole .
+
+qh:hasParameter a owl:ObjectProperty ;
+    rdfs:label "具有参数"@zh ;
+    dct:source "05 武定门闸.pdf",
+        "41 秦淮新河水利枢纽_管理处工程简介.html" ;
+    rdfs:comment "工程配置随资料版本存储"@zh ;
+    rdfs:domain qh:Gate ;
+    rdfs:range qh:Parameter .
+
+qh:high a owl:DatatypeProperty ;
+    rdfs:label "目标上界"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "与目标指标同单位"@zh ;
+    rdfs:domain qh:Goal ;
+    rdfs:range xsd:decimal .
+
+qh:horizon a owl:DatatypeProperty ;
+    rdfs:label "观察时距"@zh ;
+    dct:source "03 历史调度案例表.csv" ;
+    rdfs:comment "小时，1、3、6"@zh ;
+    rdfs:domain qh:FollowUp ;
+    rdfs:range xsd:integer .
+
+qh:involves a owl:ObjectProperty ;
+    rdfs:label "关联事件"@zh ;
+    dct:source "04 案例工况关联表.csv" ;
+    rdfs:comment "与工况的事件一致，另读归属"@zh ;
+    rdfs:domain qh:Step ;
+    rdfs:range qh:Event .
+
+qh:issued a owl:DatatypeProperty ;
+    rdfs:label "预报发布时间"@zh ;
+    dct:source "13 执行的调度规则.jpg" ;
+    rdfs:comment "不以未来实况替代"@zh ;
+    rdfs:domain qh:Reading ;
+    rdfs:range xsd:dateTime .
+
+qh:kind a owl:DatatypeProperty ;
+    rdfs:label "量名"@zh ;
+    dct:source "02 历史工况表.csv",
+        "13 执行的调度规则.jpg" ;
+    rdfs:comment "水位、涨幅、水位差、开孔数、流量、降雨、引水要求等"@zh ;
+    rdfs:domain qh:Metric ;
+    rdfs:range xsd:string .
+
+qh:latitude a owl:DatatypeProperty ;
+    rdfs:label "纬度"@zh ;
+    dct:source "23 站点.csv" ;
+    rdfs:comment "原坐标，纬度在后"@zh ;
+    rdfs:domain qh:Station ;
+    rdfs:range xsd:decimal .
+
+qh:levelDatum a owl:DatatypeProperty ;
+    rdfs:label "数据基面"@zh ;
+    dct:source "23 站点.csv",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "缺失需核对"@zh ;
+    rdfs:domain qh:Reading ;
+    rdfs:range xsd:string .
+
+qh:lhs a owl:ObjectProperty ;
+    rdfs:label "左指标"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "包含观测或预报时态"@zh ;
+    rdfs:domain qh:Atom ;
+    rdfs:range qh:Metric .
+
+qh:limit a owl:ObjectProperty ;
+    rdfs:label "引用阈值"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "与右指标、类别常量互斥"@zh ;
+    rdfs:domain qh:Atom ;
+    rdfs:range qh:Limit .
+
+qh:limitUnit a owl:DatatypeProperty ;
+    rdfs:label "阈值单位"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "需与指标单位一致"@zh ;
+    rdfs:domain qh:Limit ;
+    rdfs:range xsd:string .
+
+qh:literal a owl:DatatypeProperty ;
+    rdfs:label "类别常量"@zh ;
+    dct:source "13 执行的调度规则.jpg",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "引水需求、雨量等级等，等级序需有字典"@zh ;
+    rdfs:domain qh:Atom ;
+    rdfs:range xsd:string .
+
+qh:locator a owl:DatatypeProperty ;
+    rdfs:label "定位"@zh ;
+    dct:source "02 历史工况表.csv",
+        "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "09 20230617-一阶段-秦淮河流域调度过程.svg",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "章节、页、行、主键或SVG元素ID"@zh ;
+    rdfs:domain qh:Evidence ;
+    rdfs:range xsd:string .
+
+qh:logType a owl:DatatypeProperty ;
+    rdfs:label "记载类型"@zh ;
+    dct:source "09 20230617-一阶段-秦淮河流域调度过程.svg",
+        "10 20230715-二阶段-秦淮河流域调度过程-.svg",
+        "42 水利部水闸运行管理办法_水运管2023-135.html" ;
+    rdfs:comment "报告、建议、通知、操作日志分开"@zh ;
+    rdfs:domain qh:Log ;
+    rdfs:range xsd:string .
+
+qh:logic a owl:DatatypeProperty ;
+    rdfs:label "逻辑算子"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "AND、OR、NOT"@zh ;
+    rdfs:domain qh:Group ;
+    rdfs:range xsd:string .
+
+qh:longitude a owl:DatatypeProperty ;
+    rdfs:label "经度"@zh ;
+    dct:source "23 站点.csv" ;
+    rdfs:comment "原坐标，经度在前"@zh ;
+    rdfs:domain qh:Station ;
+    rdfs:range xsd:decimal .
+
+qh:low a owl:DatatypeProperty ;
+    rdfs:label "目标下界"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "与目标指标同单位"@zh ;
+    rdfs:domain qh:Goal ;
+    rdfs:range xsd:decimal .
+
+qh:magnitude a owl:DatatypeProperty ;
+    rdfs:label "参数值"@zh ;
+    dct:source "05 武定门闸.pdf",
+        "41 秦淮新河水利枢纽_管理处工程简介.html" ;
+    rdfs:comment "设计值与观测值分开"@zh ;
+    rdfs:domain qh:Parameter ;
+    rdfs:range xsd:decimal .
+
+qh:membership a owl:DatatypeProperty ;
+    rdfs:label "事件归属"@zh ;
+    dct:source "04 案例工况关联表.csv" ;
+    rdfs:comment "本次调整、其他调整、窗口起点既有变化"@zh ;
+    rdfs:domain qh:Step ;
+    rdfs:range xsd:string .
+
+qh:mentions a owl:ObjectProperty ;
+    rdfs:label "涉及闸"@zh ;
+    dct:source "09 20230617-一阶段-秦淮河流域调度过程.svg",
+        "10 20230715-二阶段-秦淮河流域调度过程-.svg",
+        "11 20230718-三阶段-秦淮河流域 调度过程.svg" ;
+    rdfs:comment "明确涉及的具体工程"@zh ;
+    rdfs:domain qh:Log ;
+    rdfs:range qh:Gate .
+
+qh:message a owl:DatatypeProperty ;
+    rdfs:label "记载内容"@zh ;
+    dct:source "09 20230617-一阶段-秦淮河流域调度过程.svg",
+        "10 20230715-二阶段-秦淮河流域调度过程-.svg" ;
+    rdfs:comment "保留动作、对象、流量和开高原义"@zh ;
+    rdfs:domain qh:Log ;
+    rdfs:range xsd:string .
+
+qh:method a owl:DatatypeProperty ;
+    rdfs:label "来源方式"@zh ;
+    dct:source "02 历史工况表.csv" ;
+    rdfs:comment "原值、估算、规则补零、表载、派生、预报等"@zh ;
+    rdfs:domain qh:Reading ;
+    rdfs:range xsd:string .
+
+qh:metric a owl:ObjectProperty ;
+    rdfs:label "取值指标"@zh ;
+    dct:source "02 历史工况表.csv",
+        "43 水文原始资料数据库表结构与标识符_DB32T5340-2026.pdf" ;
+    rdfs:comment "连接到对象、量名与单位"@zh ;
+    rdfs:domain qh:Reading ;
+    rdfs:range qh:Metric .
+
+qh:mixed a owl:DatatypeProperty ;
+    rdfs:label "复合水情"@zh ;
+    dct:source "03 历史调度案例表.csv" ;
+    rdfs:comment "维持案例适用"@zh ;
+    rdfs:domain qh:Case ;
+    rdfs:range xsd:boolean .
+
+qh:modal a owl:DatatypeProperty ;
+    rdfs:label "原文限定"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "应、适时、及时、视情等"@zh ;
+    rdfs:domain qh:Action ;
+    rdfs:range xsd:string .
+
+qh:mode a owl:DatatypeProperty ;
+    rdfs:label "调度类型"@zh ;
+    dct:source "03 历史调度案例表.csv" ;
+    rdfs:comment "主动调整、维持运行"@zh ;
+    rdfs:domain qh:Case ;
+    rdfs:range xsd:string .
+
+qh:monitors a owl:ObjectProperty ;
+    rdfs:label "监测闸"@zh ;
+    dct:source "15 武定门闸历史水情.csv",
+        "17 秦淮新河闸历史水情.csv",
+        "23 站点.csv" ;
+    rdfs:comment "仅用于有编码对照的闸站"@zh ;
+    rdfs:domain qh:Station ;
+    rdfs:range qh:Gate .
+
+qh:name a owl:DatatypeProperty ;
+    rdfs:label "名称"@zh ;
+    dct:source "23 站点.csv" ;
+    rdfs:comment "规范显示名"@zh ;
+    rdfs:domain qh:Entity ;
+    rdfs:range xsd:string .
+
+qh:next a owl:ObjectProperty ;
+    rdfs:label "下一工况"@zh ;
+    dct:source "02 历史工况表.csv",
+        "M1 build_cases.py" ;
+    rdfs:comment "仅同段且相差一小时，不声明传递性"@zh ;
+    rdfs:domain qh:Snapshot ;
+    rdfs:range qh:Snapshot .
+
+qh:number a owl:DatatypeProperty ;
+    rdfs:label "孔号"@zh ;
+    dct:source "14 武定门闸历史工情.xlsx",
+        "16 秦淮新河闸历史工情.xlsx" ;
+    rdfs:comment "保留前导零"@zh ;
+    rdfs:domain qh:Hole ;
+    rdfs:range xsd:string .
+
+qh:objective a owl:DatatypeProperty ;
+    rdfs:label "目的"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "可纯定性"@zh ;
+    rdfs:domain qh:Goal ;
+    rdfs:range xsd:string .
+
+qh:onRiver a owl:ObjectProperty ;
+    rdfs:label "所在河流"@zh ;
+    dct:source "07 秦淮河流域图.jpg",
+        "23 站点.csv",
+        "41 秦淮新河水利枢纽_管理处工程简介.html" ;
+    rdfs:comment "位置关系，不传播控制关系"@zh ;
+    rdfs:domain qh:Subject ;
+    rdfs:range qh:River .
+
+qh:ontology a owl:Ontology ;
+    rdfs:label "秦淮河一站两闸调度知识本体"@zh ;
+    owl:versionInfo "1.0" .
+
+qh:ordinal a owl:DatatypeProperty ;
+    rdfs:label "时序编号"@zh ;
+    dct:source "04 案例工况关联表.csv" ;
+    rdfs:comment "从1开始"@zh ;
+    rdfs:domain qh:Step ;
+    rdfs:range xsd:integer .
+
+qh:organizedBy a owl:ObjectProperty ;
+    rdfs:label "组织实施方"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf" ;
+    rdfs:comment "不能据此推知某次指令签发人"@zh ;
+    rdfs:domain qh:Plan ;
+    rdfs:range qh:Agency .
+
+qh:paramUnit a owl:DatatypeProperty ;
+    rdfs:label "参数单位"@zh ;
+    dct:source "05 武定门闸.pdf",
+        "41 秦淮新河水利枢纽_管理处工程简介.html" ;
+    rdfs:comment "孔、m、m³/s"@zh ;
+    rdfs:domain qh:Parameter ;
+    rdfs:range xsd:string .
+
+qh:partOf a owl:ObjectProperty ;
+    rdfs:label "隶属枢纽"@zh ;
+    dct:source "41 秦淮新河水利枢纽_管理处工程简介.html" ;
+    rdfs:comment "同名枢纽与单闸分离"@zh ;
+    rdfs:domain qh:Gate ;
+    rdfs:range qh:Hub .
+
+qh:path a owl:DatatypeProperty ;
+    rdfs:label "项目相对路径"@zh ;
+    dct:source "45 来源台账.txt" ;
+    rdfs:comment "副本可有多路径"@zh ;
+    rdfs:domain qh:Source ;
+    rdfs:range xsd:string .
+
+qh:period a owl:ObjectProperty ;
+    rdfs:label "适用时段"@zh ;
+    dct:source "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "业务期和文件有效期分别判断"@zh ;
+    rdfs:domain qh:Rule ;
+    rdfs:range qh:Period .
+
+qh:planType a owl:DatatypeProperty ;
+    rdfs:label "方案类别"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "防倒灌、预降、排洪等"@zh ;
+    rdfs:domain qh:Plan ;
+    rdfs:range xsd:string .
+
+qh:position a owl:DatatypeProperty ;
+    rdfs:label "位置"@zh ;
+    dct:source "02 历史工况表.csv",
+        "43 水文原始资料数据库表结构与标识符_DB32T5340-2026.pdf" ;
+    rdfs:comment "闸上、闸下、东山等"@zh ;
+    rdfs:domain qh:Metric ;
+    rdfs:range xsd:string .
+
+qh:postOther a owl:DatatypeProperty ;
+    rdfs:label "后段有调整"@zh ;
+    dct:source "03 历史调度案例表.csv" ;
+    rdfs:comment "基准后3小时"@zh ;
+    rdfs:domain qh:Case ;
+    rdfs:range xsd:boolean .
+
+qh:preOther a owl:DatatypeProperty ;
+    rdfs:label "前段有调整"@zh ;
+    dct:source "03 历史调度案例表.csv" ;
+    rdfs:comment "参考前3小时"@zh ;
+    rdfs:domain qh:Case ;
+    rdfs:range xsd:boolean .
+
+qh:priorityOver a owl:ObjectProperty ;
+    rdfs:label "优先于"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "仅同方案显式优先，不能推成实际时间"@zh ;
+    rdfs:domain qh:Action ;
+    rdfs:range qh:Action .
+
+qh:purpose a owl:DatatypeProperty ;
+    rdfs:label "阈值角色"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "警戒、保证、防洪控制等"@zh ;
+    rdfs:domain qh:Limit ;
+    rdfs:range xsd:string .
+
+qh:quantity a owl:DatatypeProperty ;
+    rdfs:label "参数名"@zh ;
+    dct:source "05 武定门闸.pdf",
+        "41 秦淮新河水利枢纽_管理处工程简介.html" ;
+    rdfs:comment "设计排洪能力、总孔数、单孔净宽等"@zh ;
+    rdfs:domain qh:Parameter ;
+    rdfs:range xsd:string .
+
+qh:rank a owl:DatatypeProperty ;
+    rdfs:label "本次调整序号"@zh ;
+    dct:source "04 案例工况关联表.csv" ;
+    rdfs:comment "仅主事件"@zh ;
+    rdfs:domain qh:Step ;
+    rdfs:range xsd:integer .
+
+qh:rawTag a owl:DatatypeProperty ;
+    rdfs:label "原来源标签"@zh ;
+    dct:source "02 历史工况表.csv" ;
+    rdfs:comment "保留估算子类型"@zh ;
+    rdfs:domain qh:Reading ;
+    rdfs:range xsd:string .
+
+qh:reading a owl:ObjectProperty ;
+    rdfs:label "包含取值"@zh ;
+    dct:source "02 历史工况表.csv" ;
+    rdfs:comment "同一时刻同一规范指标最多一条"@zh ;
+    rdfs:domain qh:Snapshot ;
+    rdfs:range qh:Reading .
+
+qh:reason a owl:DatatypeProperty ;
+    rdfs:label "补充原因"@zh ;
+    dct:source "03 历史调度案例表.csv" ;
+    rdfs:comment "过程筛选说明"@zh ;
+    rdfs:domain qh:Case ;
+    rdfs:range xsd:string .
+
+qh:recomputable a owl:DatatypeProperty ;
+    rdfs:label "涨幅可复算"@zh ;
+    dct:source "02 历史工况表.csv" ;
+    rdfs:comment "连续四个整点才为真"@zh ;
+    rdfs:domain qh:Snapshot ;
+    rdfs:range xsd:boolean .
+
+qh:reference a owl:ObjectProperty ;
+    rdfs:label "决策参考"@zh ;
+    dct:source "03 历史调度案例表.csv" ;
+    rdfs:comment "仅为归纳的参考点"@zh ;
+    rdfs:domain qh:Case ;
+    rdfs:range qh:Snapshot .
+
+qh:referenceStation a owl:ObjectProperty ;
+    rdfs:label "调度参考站"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "通过条款和东山指标建立，区别于闸测站"@zh ;
+    rdfs:domain qh:Gate ;
+    rdfs:range qh:Station .
+
+qh:reversal a owl:DatatypeProperty ;
+    rdfs:label "反转指标"@zh ;
+    dct:source "03 历史调度案例表.csv" ;
+    rdfs:comment "原文指标名称"@zh ;
+    rdfs:domain qh:Case ;
+    rdfs:range xsd:string .
+
+qh:revised a owl:DatatypeProperty ;
+    rdfs:label "估值更新"@zh ;
+    dct:source "02 历史工况表.csv" ;
+    rdfs:comment "相对来源记录"@zh ;
+    rdfs:domain qh:Reading ;
+    rdfs:range xsd:boolean .
+
+qh:rhsMetric a owl:ObjectProperty ;
+    rdfs:label "右指标"@zh ;
+    dct:source "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "同基面同单位可比，如潮位和内河水位"@zh ;
+    rdfs:domain qh:Atom ;
+    rdfs:range qh:Metric .
+
+qh:role a owl:DatatypeProperty ;
+    rdfs:label "阶段"@zh ;
+    dct:source "04 案例工况关联表.csv" ;
+    rdfs:comment "六类关系标签"@zh ;
+    rdfs:domain qh:Step ;
+    rdfs:range xsd:string .
+
+qh:row a owl:DatatypeProperty ;
+    rdfs:label "原表行号"@zh ;
+    dct:source "02 历史工况表.csv",
+        "M2 东山水位与两闸工况_完整版_含估算.xlsx" ;
+    rdfs:comment "工作簿工况明细"@zh ;
+    rdfs:domain qh:Snapshot ;
+    rdfs:range xsd:integer .
+
+qh:ruleType a owl:DatatypeProperty ;
+    rdfs:label "知识性质"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "13 执行的调度规则.jpg",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc",
+        "39 统筹防洪、供水、生态的流域水资源系统优化调度研究_杨子桐.pdf" ;
+    rdfs:comment "市级方案、年度预案、研究方案、业务图等"@zh ;
+    rdfs:domain qh:Rule ;
+    rdfs:range xsd:string .
+
+qh:scope a owl:DatatypeProperty ;
+    rdfs:label "适用场景"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "保留水情、工程与适用事项"@zh ;
+    rdfs:domain qh:Rule ;
+    rdfs:range xsd:string .
+
+qh:segment a owl:DatatypeProperty ;
+    rdfs:label "连续段"@zh ;
+    dct:source "02 历史工况表.csv" ;
+    rdfs:comment "不跨段建边"@zh ;
+    rdfs:domain qh:Snapshot ;
+    rdfs:range xsd:string .
+
+qh:setting a owl:DatatypeProperty ;
+    rdfs:label "规定控制量"@zh ;
+    dct:source "09 20230617-一阶段-秦淮河流域调度过程.svg",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "仅原文明确时填写，包含量名与单位"@zh ;
+    rdfs:domain qh:Action ;
+    rdfs:range xsd:string .
+
+qh:source a owl:ObjectProperty ;
+    rdfs:label "所属文件"@zh ;
+    dct:source "37 来源台账.txt",
+        "45 来源台账.txt" ;
+    rdfs:comment "回到原件"@zh ;
+    rdfs:domain qh:Evidence ;
+    rdfs:range qh:Source .
+
+qh:stamp a owl:DatatypeProperty ;
+    rdfs:label "原始时间表达"@zh ;
+    dct:source "09 20230617-一阶段-秦淮河流域调度过程.svg",
+        "10 20230715-二阶段-秦淮河流域调度过程-.svg" ;
+    rdfs:comment "不强行补全日期或分钟"@zh ;
+    rdfs:domain qh:Log ;
+    rdfs:range xsd:string .
+
+qh:status a owl:DatatypeProperty ;
+    rdfs:label "核验状态"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "13 执行的调度规则.jpg",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "原文已定位、待核或研究参考，均不证明当前有效"@zh ;
+    rdfs:domain qh:Rule ;
+    rdfs:range xsd:string .
+
+qh:stcd a owl:DatatypeProperty ;
+    rdfs:label "站码"@zh ;
+    dct:source "23 站点.csv" ;
+    rdfs:comment "字符串，按编码体系限定"@zh ;
+    rdfs:domain qh:Station ;
+    rdfs:range xsd:string .
+
+qh:step a owl:ObjectProperty ;
+    rdfs:label "包含步骤"@zh ;
+    dct:source "04 案例工况关联表.csv" ;
+    rdfs:comment "关系实例化便于复用"@zh ;
+    rdfs:domain qh:Case ;
+    rdfs:range qh:Step .
+
+qh:sttp a owl:DatatypeProperty ;
+    rdfs:label "站类"@zh ;
+    dct:source "23 站点.csv" ;
+    rdfs:comment "ZZ、DD、TT等"@zh ;
+    rdfs:domain qh:Station ;
+    rdfs:range xsd:string .
+
+qh:target a owl:ObjectProperty ;
+    rdfs:label "作用于"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "禁止把枢纽或泵站填到该位置"@zh ;
+    rdfs:domain qh:Action ;
+    rdfs:range qh:Gate .
+
+qh:targetOp a owl:DatatypeProperty ;
+    rdfs:label "目标比较"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "LE、区间等"@zh ;
+    rdfs:domain qh:Goal ;
+    rdfs:range xsd:string .
+
+qh:term a owl:ObjectProperty ;
+    rdfs:label "子条件"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "禁环，AND与OR至少两项，NOT恰一项"@zh ;
+    rdfs:domain qh:Group ;
+    rdfs:range qh:Expression .
+
+qh:time a owl:DatatypeProperty ;
+    rdfs:label "工况时间"@zh ;
+    dct:source "02 历史工况表.csv" ;
+    rdfs:comment "本地整点"@zh ;
+    rdfs:domain qh:Snapshot ;
+    rdfs:range xsd:dateTime .
+
+qh:unit a owl:DatatypeProperty ;
+    rdfs:label "指标单位"@zh ;
+    dct:source "02 历史工况表.csv",
+        "43 水文原始资料数据库表结构与标识符_DB32T5340-2026.pdf" ;
+    rdfs:comment "m、m³/s、孔、类别或待核"@zh ;
+    rdfs:domain qh:Metric ;
+    rdfs:range xsd:string .
+
+qh:validFrom a owl:DatatypeProperty ;
+    rdfs:label "有效起点"@zh ;
+    dct:source "13 执行的调度规则.jpg",
+        "14 武定门闸历史工情.xlsx" ;
+    rdfs:comment "原始读数可记采样时间，预报必须给有效窗"@zh ;
+    rdfs:domain qh:Reading ;
+    rdfs:range xsd:dateTime .
+
+qh:validTo a owl:DatatypeProperty ;
+    rdfs:label "有效终点"@zh ;
+    dct:source "13 执行的调度规则.jpg" ;
+    rdfs:comment "预报截止"@zh ;
+    rdfs:domain qh:Reading ;
+    rdfs:range xsd:dateTime .
+
+qh:validity a owl:DatatypeProperty ;
+    rdfs:label "适用期限说明"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "缺失不推为长期有效"@zh ;
+    rdfs:domain qh:Source ;
+    rdfs:range xsd:string .
+
+qh:value a owl:DatatypeProperty ;
+    rdfs:label "数值"@zh ;
+    dct:source "02 历史工况表.csv" ;
+    rdfs:comment "不用零表示缺测"@zh ;
+    rdfs:domain qh:Reading ;
+    rdfs:range xsd:decimal .
+
+qh:verb a owl:DatatypeProperty ;
+    rdfs:label "动作"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "开闸排水、关闸等"@zh ;
+    rdfs:domain qh:Action ;
+    rdfs:range xsd:string .
+
+qh:version a owl:DatatypeProperty ;
+    rdfs:label "文号或版本"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc",
+        "45 来源台账.txt" ;
+    rdfs:comment "正文优先于文件名"@zh ;
+    rdfs:domain qh:Source ;
+    rdfs:range xsd:string .
+
+qh:warning a owl:DatatypeProperty ;
+    rdfs:label "质量提示"@zh ;
+    dct:source "02 历史工况表.csv" ;
+    rdfs:comment "原样保留待核原因"@zh ;
+    rdfs:domain qh:Reading ;
+    rdfs:range xsd:string .
+
+qh:warningFlow a owl:DatatypeProperty ;
+    rdfs:label "流量待核"@zh ;
+    dct:source "03 历史调度案例表.csv" ;
+    rdfs:comment "主窗口内有提示"@zh ;
+    rdfs:domain qh:Case ;
+    rdfs:range xsd:boolean .
+
+qh:wdFlow a owl:DatatypeProperty ;
+    rdfs:label "武定门流量变化"@zh ;
+    dct:source "03 历史调度案例表.csv" ;
+    rdfs:comment "m³/s"@zh ;
+    rdfs:domain qh:FollowUp ;
+    rdfs:range xsd:decimal .
+
+qh:wdHead a owl:DatatypeProperty ;
+    rdfs:label "武定门水位差变化"@zh ;
+    dct:source "03 历史调度案例表.csv" ;
+    rdfs:comment "m"@zh ;
+    rdfs:domain qh:FollowUp ;
+    rdfs:range xsd:decimal .
+
+qh:when a owl:ObjectProperty ;
+    rdfs:label "触发条件"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "一条分支恰一根表达式"@zh ;
+    rdfs:domain qh:Rule ;
+    rdfs:range qh:Expression .
+
+qh:xhFlow a owl:DatatypeProperty ;
+    rdfs:label "新河流量变化"@zh ;
+    dct:source "03 历史调度案例表.csv" ;
+    rdfs:comment "m³/s"@zh ;
+    rdfs:domain qh:FollowUp ;
+    rdfs:range xsd:decimal .
+
+qh:xhHead a owl:DatatypeProperty ;
+    rdfs:label "新河水位差变化"@zh ;
+    dct:source "03 历史调度案例表.csv" ;
+    rdfs:comment "m"@zh ;
+    rdfs:domain qh:FollowUp ;
+    rdfs:range xsd:decimal .
+
+qh:yields a owl:ObjectProperty ;
+    rdfs:label "对应方案"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "同一条件下的多闸联合结论"@zh ;
+    rdfs:domain qh:Rule ;
+    rdfs:range qh:Plan .
+
+qh:Hub a owl:Class ;
+    rdfs:label "枢纽"@zh ;
+    dct:source "41 秦淮新河水利枢纽_管理处工程简介.html" ;
+    rdfs:comment "仅作组成背景，不能替代节制闸"@zh ;
+    rdfs:subClassOf qh:Subject .
+
+qh:River a owl:Class ;
+    rdfs:label "河流"@zh ;
+    dct:source "07 秦淮河流域图.jpg",
+        "23 站点.csv" ;
+    rdfs:comment "指标可引用水体，流向需另有证据"@zh ;
+    rdfs:subClassOf qh:Subject .
+
+qh:Agency a owl:Class ;
+    rdfs:label "机构"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "42 水利部水闸运行管理办法_水运管2023-135.html" ;
+    rdfs:comment "限定在原文授权事项内的单位"@zh ;
+    rdfs:subClassOf qh:Entity .
+
+qh:Group a owl:Class ;
+    rdfs:label "条件组"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc",
+        "39 统筹防洪、供水、生态的流域水资源系统优化调度研究_杨子桐.pdf" ;
+    rdfs:comment "按逻辑算子组织可嵌套的子条件"@zh ;
+    rdfs:subClassOf qh:Expression .
+
+qh:Hole a owl:Class ;
+    rdfs:label "闸孔"@zh ;
+    dct:source "05 武定门闸.pdf",
+        "14 武定门闸历史工情.xlsx",
+        "16 秦淮新河闸历史工情.xlsx" ;
+    rdfs:comment "由闸和孔号共同标识，上下扉不重复计孔"@zh ;
+    rdfs:subClassOf qh:Subject .
+
+qh:Period a owl:Class ;
+    rdfs:label "适用时段"@zh ;
+    dct:source "32 2023市防汛应急预案等5个预案方案的通知.doc",
+        "39 统筹防洪、供水、生态的流域水资源系统优化调度研究_杨子桐.pdf" ;
+    rdfs:comment "日历或业务期，梅雨期按年核实"@zh ;
+    rdfs:subClassOf qh:Entity .
+
+qh:Change a owl:Class ;
+    rdfs:label "单闸变化"@zh ;
+    dct:source "02 历史工况表.csv",
+        "04 案例工况关联表.csv" ;
+    rdfs:comment "一个事件对一座闸的非零孔数差"@zh ;
+    rdfs:subClassOf qh:Entity .
+
+qh:Event a owl:Class ;
+    rdfs:label "开孔变化事件"@zh ;
+    dct:source "02 历史工况表.csv",
+        "M1 build_cases.py" ;
+    rdfs:comment "相邻整点的开孔数非零变化，时间记在后一点"@zh ;
+    rdfs:subClassOf qh:Entity .
+
+qh:Evidence a owl:Class ;
+    rdfs:label "证据片段"@zh ;
+    dct:source "02 历史工况表.csv",
+        "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "09 20230617-一阶段-秦淮河流域调度过程.svg",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "可定位到条款、图元或源记录的最小出处"@zh ;
+    rdfs:subClassOf qh:Entity .
+
+qh:Expression a owl:Class ;
+    rdfs:label "条件表达式"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "条件组及原子条件的共同父类"@zh ;
+    rdfs:subClassOf qh:Entity .
+
+qh:Parameter a owl:Class ;
+    rdfs:label "工程参数"@zh ;
+    dct:source "05 武定门闸.pdf",
+        "41 秦淮新河水利枢纽_管理处工程简介.html" ;
+    rdfs:comment "带来源时点的参数断言，允许不同版本并存"@zh ;
+    rdfs:subClassOf qh:Entity .
+
+qh:Atom a owl:Class ;
+    rdfs:label "原子条件"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "13 执行的调度规则.jpg",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "一个指标和一个有类型的右项比较"@zh ;
+    rdfs:subClassOf qh:Expression .
+
+qh:Log a owl:Class ;
+    rdfs:label "过程记载"@zh ;
+    dct:source "09 20230617-一阶段-秦淮河流域调度过程.svg",
+        "10 20230715-二阶段-秦淮河流域调度过程-.svg",
+        "11 20230718-三阶段-秦淮河流域 调度过程.svg",
+        "42 水利部水闸运行管理办法_水运管2023-135.html",
+        "44 水闸技术管理规程_SLT75-2024.pdf" ;
+    rdfs:comment "具体场次的报告、通知、建议或执行记录，保留语气"@zh ;
+    rdfs:subClassOf qh:Entity .
+
+qh:Source a owl:Class ;
+    rdfs:label "来源文件"@zh ;
+    dct:source "35 下载核验.json",
+        "37 来源台账.txt",
+        "45 来源台账.txt" ;
+    rdfs:comment "以内容摘要去重的文件版本，记录原路径"@zh ;
+    rdfs:subClassOf qh:Entity .
+
+qh:Limit a owl:Class ;
+    rdfs:label "控制指标值"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc" ;
+    rdfs:comment "限值带业务角色和条款，区分警戒、控制与保证等"@zh ;
+    rdfs:subClassOf qh:Entity .
+
+qh:Plan a owl:Class ;
+    rdfs:label "调度方案"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc",
+        "L2 水工程联合调度知识图谱构建与应用研究_黄艳.pdf" ;
+    rdfs:comment "某规则结论的措施组合，保留整体上下文"@zh ;
+    rdfs:subClassOf qh:Entity .
+
+qh:Rule a owl:Class ;
+    rdfs:label "调度规则"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "13 执行的调度规则.jpg",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc",
+        "39 统筹防洪、供水、生态的流域水资源系统优化调度研究_杨子桐.pdf",
+        "47 2020-06-10_宁政办发2020-22_含南京市防御洪水方案.doc" ;
+    rdfs:comment "文档某版本中可独立判定的一条分支"@zh ;
+    rdfs:subClassOf qh:Entity .
+
+qh:Station a owl:Class ;
+    rdfs:label "监测站"@zh ;
+    dct:source "15 武定门闸历史水情.csv",
+        "17 秦淮新河闸历史水情.csv",
+        "23 站点.csv" ;
+    rdfs:comment "按编码区分东山水位站与闸测站，另留外部条件站"@zh ;
+    rdfs:subClassOf qh:Subject .
+
+qh:Goal a owl:Class ;
+    rdfs:label "调度目标"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc",
+        "L2 水工程联合调度知识图谱构建与应用研究_黄艳.pdf" ;
+    rdfs:comment "意图或目标区间，与触发条件及实际变化分离"@zh ;
+    rdfs:subClassOf qh:Entity .
+
+qh:Subject a owl:Class ;
+    rdfs:label "指标对象"@zh ;
+    dct:source "23 站点.csv",
+        "40 武定门节制闸_管理处工程简介.html",
+        "41 秦淮新河水利枢纽_管理处工程简介.html" ;
+    rdfs:comment "可承载指标的地理对象、设施或站点"@zh ;
+    rdfs:subClassOf qh:Entity .
+
+qh:Action a owl:Class ;
+    rdfs:label "规定措施"@zh ;
+    dct:source "08 02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf",
+        "32 2023市防汛应急预案等5个预案方案的通知.doc",
+        "39 统筹防洪、供水、生态的流域水资源系统优化调度研究_杨子桐.pdf" ;
+    rdfs:comment "面向一座闸的规范或候选动作，保留程度、时机、语气"@zh ;
+    rdfs:subClassOf qh:Entity .
+
+qh:FollowUp a owl:Class ;
+    rdfs:label "后续观测"@zh ;
+    dct:source "03 历史调度案例表.csv",
+        "M1 build_cases.py" ;
+    rdfs:comment "相对观察基准的一个时距，允许没有可用终点"@zh ;
+    rdfs:subClassOf qh:Entity .
+
+qh:Metric a owl:Class ;
+    rdfs:label "指标定义"@zh ;
+    dct:source "02 历史工况表.csv",
+        "13 执行的调度规则.jpg",
+        "23 站点.csv",
+        "43 水文原始资料数据库表结构与标识符_DB32T5340-2026.pdf" ;
+    rdfs:comment "对象、位置、量名、单位、时间口径的组合"@zh ;
+    rdfs:subClassOf qh:Entity .
+
+qh:Step a owl:Class ;
+    rdfs:label "案例工况关联"@zh ;
+    dct:source "04 案例工况关联表.csv",
+        "M1 build_cases.py" ;
+    rdfs:comment "某一时刻在特定案例中的次序、角色和事件归属"@zh ;
+    rdfs:subClassOf qh:Entity .
+
+qh:Gate a owl:Class ;
+    rdfs:label "节制闸"@zh ;
+    dct:source "05 武定门闸.pdf",
+        "40 武定门节制闸_管理处工程简介.html",
+        "41 秦淮新河水利枢纽_管理处工程简介.html" ;
+    rdfs:comment "仅武定门与秦淮新河两闸可作为调度目标对象"@zh ;
+    rdfs:subClassOf qh:Subject .
+
+qh:Reading a owl:Class ;
+    rdfs:label "指标取值"@zh ;
+    dct:source "02 历史工况表.csv",
+        "14 武定门闸历史工情.xlsx",
+        "15 武定门闸历史水情.csv",
+        "17 秦淮新河闸历史水情.csv",
+        "24 雨情.csv" ;
+    rdfs:comment "同类指标可有多条原始记录，区分观测、估算、预报与派生"@zh ;
+    rdfs:subClassOf qh:Entity .
+
+qh:Snapshot a owl:Class ;
+    rdfs:label "历史工况"@zh ;
+    dct:source "02 历史工况表.csv" ;
+    rdfs:comment "一个本地整点的一站两闸联合状态"@zh ;
+    rdfs:subClassOf qh:Entity .
+
+qh:Case a owl:Class ;
+    rdfs:label "历史案例"@zh ;
+    dct:source "03 历史调度案例表.csv",
+        "M1 build_cases.py" ;
+    rdfs:comment "调整或维持过程，含主窗口与参考锚点"@zh ;
+    rdfs:subClassOf qh:Entity .
+
+qh:Entity a owl:Class ;
+    rdfs:label "领域实体"@zh ;
+    dct:source "M1 build_cases.py" ;
+    rdfs:comment "统一标识及中文标签的公共父类"@zh .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( qh:Group qh:Atom ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( qh:Subject qh:Parameter qh:Metric qh:Snapshot qh:Reading qh:Rule qh:Period qh:Expression qh:Limit qh:Plan qh:Action qh:Goal qh:Agency qh:Case qh:Step qh:Event qh:Change qh:FollowUp qh:Source qh:Evidence qh:Log ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( qh:River qh:Hub qh:Gate qh:Hole qh:Station ) .
+

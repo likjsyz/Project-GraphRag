@@ -1,0 +1,1096 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>秦淮河 · 一站两闸调度知识图谱本体</title><style>
+*{box-sizing:border-box}body{margin:0;color:#1c3845;font:16px/1.8 "Microsoft YaHei","PingFang SC",sans-serif;background:#fff}header{background:#123248;position:sticky;top:0;z-index:3}nav,main{max-width:1180px;margin:auto;padding:0 32px}nav{display:flex;align-items:center;gap:9px;white-space:nowrap;overflow:auto;height:66px}a{color:#006657;text-decoration:underline;text-underline-offset:4px}nav a{color:#eaf0f3;padding:7px 14px;text-decoration:none;font-size:15px;border-bottom:2px solid transparent}nav a.sel{background:#224b60;border-color:#77d6bf}nav b{color:#a0e5d3;margin-right:auto;font-weight:600;letter-spacing:.1em}main{padding-bottom:64px}article{margin-top:35px}article[hidden]{display:none}h1,h2,h3{line-height:1.5;color:#112f45;letter-spacing:.01em}h1{font-size:clamp(24px,3vw,33px);margin:8px 0 14px}h2{font-size:23px;border-top:1px solid #d3e0e4;margin:38px 0 16px;padding-top:24px}h3{font-size:19px;margin:26px 0 10px}p{margin:10px 0 17px}.eyebrow,.caption,small{color:#526f79;font-size:14px}.eyebrow{font-weight:bold;color:#006657;letter-spacing:.08em;margin-bottom:0}.wrap,.scroll,pre{overflow:auto}.scroll svg{width:100%;min-width:820px;display:block}.scroll svg a:hover rect{stroke-width:2.7}pre{background:#f3f7f8;border-left:3px solid #528891;padding:16px;line-height:1.6}code{font-family:Consolas,"Microsoft YaHei",monospace;font-size:14px;color:#155964;overflow-wrap:anywhere}table{border-spacing:0;width:100%;font-size:14px;line-height:1.65;text-align:left}td,th{padding:11px 13px;border-bottom:1px solid #d6e3e6;vertical-align:top;min-width:80px;overflow-wrap:anywhere}th{background:#e1eef1;color:#1d4a5b;white-space:nowrap}td:first-child{font-weight:600}tr:nth-child(even){background:#f6f9fa}#files td:nth-child(2){width:39%}#files td:nth-child(3){width:12%}#dict td:last-child{min-width:170px}#dict td:nth-child(3){min-width:115px}tr:target,tr:hover{background:#fff2d2}tr,.anchor{scroll-margin-top:86px}small{display:block;font-size:12px}input{font:inherit;padding:8px 14px;border:1px solid #b3c7cd;border-radius:5px;width:min(80%,520px)}.filter{display:flex;align-items:center;gap:15px;margin-bottom:18px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:24px 0}.cards a{padding:14px 18px;border:1px solid #d7e4e6;border-radius:6px;text-decoration:none}.cards a:hover{background:#f3fafa}.cards span{display:block;color:#405967;font-size:14px}footer{color:#52717c;font-size:13px;margin-top:42px;border-top:1px solid #d5e1e6;padding-top:12px}@media(max-width:720px){nav,main{padding:0 15px}nav b{display:none}nav a{padding:6px}td{min-width:126px}}@media print{header,.filter{display:none}.scroll svg{min-width:0}tr{break-inside:avoid}article{margin:0}body{font-size:11pt}pre{white-space:pre-wrap}}
+svg a{text-decoration:none;cursor:pointer}svg a:hover text{font-weight:700}
+</style></head><body><header><nav><b>秦淮河　/　V1.0</b><a href="#home">总览</a><a href="#design">本体设计</a><a href="#why">设计依据</a><a href="#dict">本体词典</a><a href="#mapping">字段映射</a><a href="#files">文件索引</a><a href="#queries">实例查询</a></nav></header><main><article id="home"><p class="eyebrow">秦淮河流域　 /　第三章　领域知识模式</p><h1>一站两闸调度知识图谱本体</h1><p>东山站提供水位参考。两闸的规定措施与实际变化分别记录，通过工程和指标关联。</p><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 448" role="img" aria-label="一站两闸调度本体。规则和历史通过工程、指标关联。" font-family="Microsoft YaHei, sans-serif"><defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#627984"/></marker></defs><rect width="1080" height="448" rx="12" fill="#f7f9fa"/><a href="#why-C"><rect x="41" y="42" rx="7" width="158" height="66" fill="#fff4df" stroke="#784313"/><text x="120" y="71" font-size="17" font-weight="700" fill="#784313" text-anchor="middle">条件表达式</text><text x="120" y="93" font-size="13" font-weight="500" fill="#405866" text-anchor="middle">组合逻辑 · 比较项</text></a><a href="#why-C"><rect x="321" y="42" rx="7" width="158" height="66" fill="#fff4df" stroke="#784313"/><text x="400" y="71" font-size="17" font-weight="700" fill="#784313" text-anchor="middle">调度规则</text><text x="400" y="93" font-size="13" font-weight="500" fill="#405866" text-anchor="middle">版本 · 时段 · 场景</text></a><a href="#why-D"><rect x="601" y="42" rx="7" width="158" height="66" fill="#fff4df" stroke="#784313"/><text x="680" y="71" font-size="17" font-weight="700" fill="#784313" text-anchor="middle">调度方案</text><text x="680" y="93" font-size="13" font-weight="500" fill="#405866" text-anchor="middle">目标 · 权限</text></a><a href="#why-D"><rect x="881" y="42" rx="7" width="158" height="66" fill="#fff4df" stroke="#784313"/><text x="960" y="71" font-size="17" font-weight="700" fill="#784313" text-anchor="middle">规定措施</text><text x="960" y="93" font-size="13" font-weight="500" fill="#405866" text-anchor="middle">动作 · 原文限定</text></a><a href="#why-B"><rect x="41" y="180" rx="7" width="158" height="66" fill="#e0eff7" stroke="#114864"/><text x="120" y="209" font-size="17" font-weight="700" fill="#114864" text-anchor="middle">指标定义</text><text x="120" y="231" font-size="13" font-weight="500" fill="#405866" text-anchor="middle">对象 · 位置 · 口径</text></a><a href="#why-B"><rect x="321" y="180" rx="7" width="158" height="66" fill="#e0eff7" stroke="#114864"/><text x="400" y="209" font-size="17" font-weight="700" fill="#114864" text-anchor="middle">指标取值</text><text x="400" y="231" font-size="13" font-weight="500" fill="#405866" text-anchor="middle">数值 · 质量 · 来源</text></a><a href="#why-A"><rect x="601" y="180" rx="7" width="158" height="66" fill="#e0eff7" stroke="#114864"/><text x="680" y="209" font-size="17" font-weight="700" fill="#114864" text-anchor="middle">监测站</text><text x="680" y="231" font-size="13" font-weight="500" fill="#405866" text-anchor="middle">东山站 / 闸测站</text></a><a href="#why-A"><rect x="881" y="180" rx="7" width="158" height="66" fill="#e0eff7" stroke="#114864"/><text x="960" y="209" font-size="17" font-weight="700" fill="#114864" text-anchor="middle">节制闸</text><text x="960" y="231" font-size="13" font-weight="500" fill="#405866" text-anchor="middle">武定门 / 秦淮新河</text></a><a href="#why-E"><rect x="41" y="317" rx="7" width="158" height="66" fill="#def3ef" stroke="#086053"/><text x="120" y="346" font-size="17" font-weight="700" fill="#086053" text-anchor="middle">历史案例</text><text x="120" y="368" font-size="13" font-weight="500" fill="#405866" text-anchor="middle">参考点 · 观察基准</text></a><a href="#why-B"><rect x="321" y="317" rx="7" width="158" height="66" fill="#e0eff7" stroke="#114864"/><text x="400" y="346" font-size="17" font-weight="700" fill="#114864" text-anchor="middle">历史工况</text><text x="400" y="368" font-size="13" font-weight="500" fill="#405866" text-anchor="middle">同段整点序列</text></a><a href="#why-E"><rect x="601" y="317" rx="7" width="158" height="66" fill="#def3ef" stroke="#086053"/><text x="680" y="346" font-size="17" font-weight="700" fill="#086053" text-anchor="middle">开孔变化事件</text><text x="680" y="368" font-size="13" font-weight="500" fill="#405866" text-anchor="middle">相邻小时检出</text></a><a href="#why-E"><rect x="881" y="317" rx="7" width="158" height="66" fill="#def3ef" stroke="#086053"/><text x="960" y="346" font-size="17" font-weight="700" fill="#086053" text-anchor="middle">单闸变化</text><text x="960" y="368" font-size="13" font-weight="500" fill="#405866" text-anchor="middle">有符号孔数差</text></a><path d="M321 75H201" fill="none" stroke="#627984" stroke-width="1.4" marker-end="url(#tip)"/><text x="260" y="65" font-size="13" font-weight="500" fill="#405866" text-anchor="middle">触发条件</text><path d="M479 75H599" fill="none" stroke="#627984" stroke-width="1.4" marker-end="url(#tip)"/><text x="540" y="65" font-size="13" font-weight="500" fill="#405866" text-anchor="middle">对应方案</text><path d="M759 75H879" fill="none" stroke="#627984" stroke-width="1.4" marker-end="url(#tip)"/><text x="820" y="65" font-size="13" font-weight="500" fill="#405866" text-anchor="middle">包含措施</text><path d="M120 108V178" fill="none" stroke="#627984" stroke-width="1.4" marker-end="url(#tip)"/><text x="180" y="149" font-size="13" font-weight="500" fill="#405866" text-anchor="middle">原子条件取指标</text><path d="M960 108V178" fill="none" stroke="#627984" stroke-width="1.4" marker-end="url(#tip)"/><text x="999" y="149" font-size="13" font-weight="500" fill="#405866" text-anchor="middle">作用于</text><path d="M321 213H201" fill="none" stroke="#627984" stroke-width="1.4" marker-end="url(#tip)"/><text x="260" y="202" font-size="13" font-weight="500" fill="#405866" text-anchor="middle">取值指标</text><path d="M881 202H761" fill="none" stroke="#627984" stroke-width="1.4" marker-end="url(#tip)"/><text x="820" y="191" font-size="13" font-weight="500" fill="#405866" text-anchor="middle">参考站</text><path d="M759 225H879" fill="none" stroke="#627984" stroke-width="1.4" marker-end="url(#tip)"/><text x="820" y="244" font-size="13" font-weight="500" fill="#405866" text-anchor="middle">监测闸</text><path d="M400 317V248" fill="none" stroke="#627984" stroke-width="1.4" marker-end="url(#tip)"/><text x="445" y="288" font-size="13" font-weight="500" fill="#405866" text-anchor="middle">包含取值</text><path d="M960 317V248" fill="none" stroke="#627984" stroke-width="1.4" marker-end="url(#tip)"/><text x="1005" y="288" font-size="13" font-weight="500" fill="#405866" text-anchor="middle">变化对象</text><path d="M199 350H319" fill="none" stroke="#627984" stroke-width="1.4" marker-end="url(#tip)"/><text x="260" y="337" font-size="13" font-weight="500" fill="#405866" text-anchor="middle">经案例步骤</text><path d="M479 350H599" fill="none" stroke="#627984" stroke-width="1.4" marker-end="url(#tip)"/><text x="540" y="337" font-size="13" font-weight="500" fill="#405866" text-anchor="middle">检出事件</text><path d="M759 350H879" fill="none" stroke="#627984" stroke-width="1.4" marker-end="url(#tip)"/><text x="820" y="337" font-size="13" font-weight="500" fill="#405866" text-anchor="middle">包含变化</text><a href="#why-F"><rect x="41" y="403" width="998" height="32" rx="5" fill="#e9e9f1"/><text x="540" y="425" font-size="14" font-weight="600" fill="#38405c" text-anchor="middle">来源与证据    ·    规则、工程参数、案例及过程记载    →    条款 / 表行 / 图元    →    文件版本与路径</text></a></svg></div><p class="caption">图为主干路径。点击方框可查看该部分的设计理由与文件依据。蓝色为工程与观测，金色为规则与方案，绿色为案例与事件。</p><div class="cards"><a href="#why-A"><b>A　工程、站点与河网　↗</b><span>两条同名的武定门闸站码如何区分？</span></a><a href="#why-B"><b>B　指标与历史工况　↗</b><span>实况、涨幅与三日预报有何差别？</span></a><a href="#why-C"><b>C　规则条件与时段　↗</b><span>同为东山水位，为什么有多个阈值？</span></a><a href="#why-D"><b>D　方案、目标与权限　↗</b><span>优先开启能否推断实际操作顺序？</span></a><a href="#why-E"><b>E　历史案例与变化　↗</b><span>同一时刻为何有多个案例角色？</span></a><a href="#why-F"><b>F　来源与过程记录　↗</b><span>如何区分通知、建议和现场记录？</span></a></div><p>29 个类　·　40 种对象关系　·　84 个数据属性　·　116 列历史表映射</p><p><a href="03_%E6%9C%AC%E4%BD%93.ttl">OWL 本体</a>　 /　 <a href="04_%E7%BA%A6%E6%9D%9F.ttl">SHACL 约束</a>　 /　 <a href="05_%E5%AE%9E%E4%BE%8B.ttl">实例数据</a>　 /　 <a href="%E9%99%84%E8%A1%A8/%E5%AE%9E%E4%BE%8B%E6%9F%A5%E8%AF%A2.md">查询记录</a>　 /　 <a href="%E5%A4%8D%E6%A0%B8/README.md">复核说明</a></p></article><article id="design"><h1>秦淮河一站两闸调度知识图谱本体设计</h1>
+<p>第三章 · 领域知识模式　｜　v1.0　｜　2026-12-17</p>
+<p><strong>给定东山水位时，图谱应能分别查出条款规定、历史上发生的动作，以及随后观测到的变化。</strong> 三类答案共享同一座闸和同一种水位指标，各自保留出处与时间。没有实际指令记录时，不为一次操作推定调度动机。</p>
+<p><a href="#why">逐项设计依据与文件定位</a> · <a href="#dict">本体词典</a> · <a href="#mapping">历史三表逐列映射</a> · <a href="#queries">实例查询与实际结果</a></p>
+<h2>1　研究范围与设计结果</h2>
+<p>研究系统以东山水位站为调度参考，以武定门闸和秦淮新河闸为仅有的执行对象。闸测站是数据来源，枢纽是工程背景。长江潮位、降雨预报、引水需求可以参与条件判断。涉及泵站、船闸、水库等的原文保留上下文，不生成这些工程的操作措施。</p>
+<p>本体采用 <strong>29 个类、40 种对象关系、84 个数据属性</strong>。29 个类包含 3 个组织层次用的父类。实体类表示一类事物，实例表示具体对象。例如 <code>Gate</code> 是类，武定门闸是它的一个实例，开孔数是随时间变化的指标。双层结构只用于历史部分，即完整工况时序与案例组织。</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>核心问题</th>
+<th>关键建模选择</th>
+<th>对应文件编号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 工程、站点与河网</td>
+<td>水位在哪里测，谁接受调度？</td>
+<td>用不同标识区分站、闸、枢纽、闸孔</td>
+<td>05、07、14–17、23、40、41</td>
+</tr>
+<tr>
+<td>B 指标与历史工况</td>
+<td>某时刻水情和工情是什么？</td>
+<td>同一时刻一份工况，各指标值带独立来源</td>
+<td>02、13–18、20、22–24、43</td>
+</tr>
+<tr>
+<td>C 规则条件与时段</td>
+<td>哪一版本的哪些条件成立？</td>
+<td>一条分支一个根条件，比较对象和逻辑分组显式保存</td>
+<td>08、13、32、39、47</td>
+</tr>
+<tr>
+<td>D 方案、目标与权限</td>
+<td>满足条件后，文件怎样规定两闸运用？</td>
+<td>方案组合逐闸措施，目标、优先顺序与权限分开</td>
+<td>08、32、39、42、44</td>
+</tr>
+<tr>
+<td>E 历史案例与变化</td>
+<td>发生了什么，先后次序如何，随后水位怎样？</td>
+<td>案例复用工况，事件拆为逐闸变化，观测独立计时</td>
+<td>02、03、04、M1</td>
+</tr>
+<tr>
+<td>F 来源与过程记录</td>
+<td>根据什么文件、什么记录作出判断？</td>
+<td>文件版本、原文位置、过程记载分层</td>
+<td>06、09–12、35、37、42、45</td>
+</tr>
+</tbody>
+</table></div>
+<p>编号可在<a href="#files">文件索引</a>反查。下图中的箭头按事实的存储方向绘制，反向遍历无需重复建边。</p>
+<p><a href="本体总览.svg">查看总览图</a></p>
+<p><strong>两条连接路径。</strong> 条款和观测通过相同的指标定义相遇，例如东山实况水位 <code>dsZ</code>。规定措施和历史变化通过相同的工程标识相遇，例如武定门闸 <code>WD</code>。相遇只说明可比较。条件相符不足以建立“该案例执行了该条款”的事实关系。</p>
+<h2>2　类的层次、粒度与标识</h2>
+<pre><code class="language-text">Entity 领域实体
+├─ Subject 指标对象
+│  ├─ River 河流      ├─ Hub 枢纽      ├─ Gate 节制闸
+│  ├─ Hole 闸孔       └─ Station 监测站
+├─ Parameter 工程参数
+├─ Metric 指标定义    Snapshot 历史工况    Reading 指标取值
+├─ Rule 调度规则      Period 适用时段      Limit 控制指标值
+├─ Expression 条件表达式
+│  ├─ Group 条件组
+│  └─ Atom 原子条件
+├─ Plan 调度方案      Action 规定措施      Goal 调度目标      Agency 机构
+├─ Case 历史案例      Step 案例工况关联    Event 开孔变化事件
+├─ Change 单闸变化    FollowUp 后续观测
+└─ Source 来源文件    Evidence 证据片段    Log 过程记载
+</code></pre>
+<p><code>Entity</code>、<code>Subject</code>、<code>Expression</code> 作为抽象父类使用。OWL 为同级子类声明互斥。规则与历史案例、工程与站点、预期措施与单闸变化不能合并为同一个体。</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>类或类组</th>
+<th>业务唯一键与存储规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gate、Station、Hole</td>
+<td>工程用 WD、XH。监测站用编码体系与 STCD。孔用工程 ID 与原始孔号，保留前导零</td>
+</tr>
+<tr>
+<td>River、Hub、Agency</td>
+<td>按辖区、规范全称及人工核定的本地 ID 建档。曾用名保留在来源中</td>
+</tr>
+<tr>
+<td>Parameter</td>
+<td>工程 ID × 参数名 × 文件版本 × 定位。不同年份、口径可并存</td>
+</tr>
+<tr>
+<td>Metric、Reading</td>
+<td>指标用对象、位置、量名、单位、时间口径。规范读数用工况 ID × 指标 ID，原始采样用来源行 × 列</td>
+</tr>
+<tr>
+<td>Snapshot、Event</td>
+<td>分别沿用 condition_id、event_id。没有变化时不造事件。跨批次使用版本前缀</td>
+</tr>
+<tr>
+<td>Rule、Period、Limit</td>
+<td>规则用版本、条款、分支。期别和限值带适用语境，禁止仅按数值合并</td>
+</tr>
+<tr>
+<td>Group、Atom</td>
+<td>规则 ID × 表达式树路径。原子比较的顺序只用于定位</td>
+</tr>
+<tr>
+<td>Plan、Action、Goal</td>
+<td>规则分支与方案序号，方案内按措施或目标序号编号。措施再绑定单闸</td>
+</tr>
+<tr>
+<td>Case、Step</td>
+<td>case_id。步骤键为 case_id × condition_id，同案时序编号另要求唯一</td>
+</tr>
+<tr>
+<td>Change、FollowUp</td>
+<td>event_id × 闸 ID。后续观测用 case_id × 观察时距</td>
+</tr>
+<tr>
+<td>Source、Evidence、Log</td>
+<td>文件 SHA-256。片段用摘要 × 定位。过程记载在片段内再分叙述序号</td>
+</tr>
+</tbody>
+</table></div>
+<p>实例文件用短名方便阅读。唯一键用于全量导入前去重，未经核实的同名实体不创建等同关系。</p>
+<h2>3　工程和工况如何表达</h2>
+<h3>3.1　静态对象</h3>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>实例</th>
+<th>类型和标识</th>
+<th>应记录的事实</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>东山</td>
+<td>Station · 62702350</td>
+<td>ZZ，秦淮河，站表基面吴淞，两闸的调度参考站</td>
+</tr>
+<tr>
+<td>武定门闸</td>
+<td>Gate · WD</td>
+<td>别名武定门节制闸。文献所述 6 孔、每孔净宽 8 m。历史工情设备编号 KFAC000NA00000013</td>
+</tr>
+<tr>
+<td>武定门闸测站</td>
+<td>Station · 62702451</td>
+<td>DD，本批历史水情使用该站码，另有同名 62702450 待核</td>
+</tr>
+<tr>
+<td>秦淮新河闸</td>
+<td>Gate · XH</td>
+<td>秦淮新河水利枢纽的节制闸。资料记载 12 孔、设计排洪流量 800 m³/s。工情设备编号 KFA0300NA00000443</td>
+</tr>
+<tr>
+<td>秦淮新河闸测站</td>
+<td>Station · 62702400</td>
+<td>DD，秦淮新河。站表中的枢纽别名不改变工程层次</td>
+</tr>
+</tbody>
+</table></div>
+<p>工程参数用 <code>Gate → hasParameter → Parameter</code> 保存，参数自带证据。上表孔数是本批数据校验边界。工程现状若有改建，另建带版本的参数。只在有明确水系依据时建立 <code>onRiver</code>。不从地图位置直接生成上下游传播时间、实时流向或全局优先级。</p>
+<h3>3.2　每个历史工况有 12 个指标取值</h3>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>指标 ID</th>
+<th>含义</th>
+<th>单位及质量要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dsZ、dsRise</td>
+<td>东山水位、过去3小时水位差</td>
+<td>m。保留表载涨幅，连续复算需检查 recomputable</td>
+</tr>
+<tr>
+<td>WDUp、WDDown、WDHead</td>
+<td>武定门闸上、闸下、水位差</td>
+<td>m。水位差等于闸上减闸下</td>
+</tr>
+<tr>
+<td>XHUp、XHDown、XHHead</td>
+<td>秦淮新河闸相同三项</td>
+<td>m，同一口径</td>
+</tr>
+<tr>
+<td>WDCount、XHCount</td>
+<td>两闸各自开启孔数</td>
+<td>孔，非负整数。不能换算成开高或总泄流</td>
+</tr>
+<tr>
+<td>WDQ、XHQ</td>
+<td>两闸总过闸流量</td>
+<td>m³/s。注明原值、估算或规则补零及质量提示</td>
+</tr>
+</tbody>
+</table></div>
+<p>取值可独立带来源。规范工况的行号通过 <code>Snapshot.evidence</code> 查，<code>Snapshot.row</code> 指向上游工作簿。当前约束固定每个规范工况恰有 12 项不同指标。逐孔记录与预报在工况外作为可溯源取值保留。逐孔记录保留设备、孔号、记录时间和原列。预报需要发布时间、有效窗和聚合方式。未知时不凭未来实测回填。闸下水位不能默认充当长江潮位。</p>
+<h2>4　规则怎样表示</h2>
+<h3>4.1　条件、目标与动作分开</h3>
+<p>规则的一条可判定分支连到一个根表达式和一个方案。条件组允许 AND、OR、NOT 嵌套。组没有循环，AND、OR 至少两项，NOT 恰一项。单项条件可直接使用 Atom。每个原子条件必须有左指标、比较符和恰好一种右项。</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>本体表示</th>
+<th>文档实例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>指标与限值</td>
+<td>lhs + GT + limit</td>
+<td>东山实况水位超过该分期防洪控制水位</td>
+</tr>
+<tr>
+<td>指标与指标</td>
+<td>lhs + GT + rhsMetric</td>
+<td>长江潮位高于内河水位，两侧测点与基面需核对</td>
+</tr>
+<tr>
+<td>指标与类别</td>
+<td>lhs + EQ + literal</td>
+<td>引水要求明确为“无”</td>
+</tr>
+<tr>
+<td>目标区间</td>
+<td>Goal.low / high / approximate</td>
+<td>预降至约 6.5–6.8 m。“左右”不强制解释成闭区间</td>
+</tr>
+<tr>
+<td>优先与顺序</td>
+<td>priorityOver / before</td>
+<td>优先为同方案内的业务偏好。明确“先、后”的文字另用严格顺序</td>
+</tr>
+</tbody>
+</table></div>
+<p>比较符 GT、GE、LT、LE、EQ、IN 依次表示大于、大于等于、小于、小于等于、等于、属于集合。范围用两个比较加 AND，开闭由原文确定。类别集合须先核准成员。方案中的“视情、适时、必要时”随措施保存，不能翻译成固定孔数、固定开度或执行时刻。</p>
+<h3>4.2　五个已编码的原文分支</h3>
+<p>下表是历史文件的结构化示例。适用年度、文件效力、业务期、测点和授权须分别核实。这些条款不能直接用作实时行闸指令。</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>原文范围</th>
+<th>条件</th>
+<th>方案与目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>32，§3.3（6）②，梅雨期</td>
+<td>东山水位 &gt; 7.0 m</td>
+<td>两闸视情开闸排水，武定门优先。控制目标 ≤ 7.0 m</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>同条，汛期其他时段</td>
+<td>东山水位 &gt; 7.5 m</td>
+<td>同一组措施，控制目标 ≤ 7.5 m</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>08，第6页常规调度洪水期排洪</td>
+<td>东山水位 &gt; 8.8 m，阈值角色为警戒</td>
+<td>两闸视情开闸排水，武定门优先。目标为不超过警戒水位</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>32，§3.3（6）③</td>
+<td>长江潮位 &gt; 内河水位 AND 内河引水要求 = 无</td>
+<td>两闸应及时关闸，目标为防止倒灌。无明确先后</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>32，§3.3（6）①首分句</td>
+<td>天气预报有较大降雨</td>
+<td>两闸应适时开闸，利用潮位抢排，目标为预降东山水位至约 6.5–6.8 m</td>
+</tr>
+</tbody>
+</table></div>
+<p>R1、R2 是同一条款的分期展开。R3 保留 2022 年度预案的限定。R5 保留自排受阻、涉及站抽排的下文。样例只覆盖上述五个分支，未完成全量规则抽取。</p>
+<h3>4.3　条件的判读约定</h3>
+<ol>
+<li>先核版本与场景。明知超出适用期为“不适用”。无法确定版本或年度期别则标“待核”。例如不能仅按 6、7 月推定某年入梅日。</li>
+<li>对齐对象、测点、单位、高程基面和时间口径。缺测、冲突或语义不清得到“未知”。明确大于不含相等。</li>
+<li>AND 遇假为假，全真才真。OR 遇真为真，全假才假。其余为未知。NOT 把真变假、假变真，未知仍为未知。R4 若已知长江潮位高于内河，需求记录缺失仍不能认定条件成立。</li>
+<li>条件成立仅表示找到候选条款。保留全部匹配分支、权限及外部条件，不按年份大小自动覆盖其他条款，也不把未知补为零。这里定义的是判读语义，OWL 本身不执行数值调度计算。</li>
+</ol>
+<h2>5　如何还原历史过程</h2>
+<p>工况层全部保留，案例层只引用工况。步骤上的六类角色分别为调度前、决策参考、调度执行、调整间隔、调度后、维持运行。事件归属是另一维度。仅 <code>membership=本次调整</code> 参与该案的调整次数和顺序统计。</p>
+<h3>实例一　同一小时两闸反向变化</h3>
+<p>2024-08-19 08:00，工况 C202408190800 对应一个事件 E202408190800。武定门由 6 孔变为 0 孔，秦淮新河由 0 孔变为 6 孔。事件保存两项 Change，分别为 −6、+6。跨闸求和会错误地把这次调整识别成维持。</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>关联表行号</th>
+<th>案例</th>
+<th>同一工况的角色</th>
+<th>事件归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3460</td>
+<td>CASE_202408190700</td>
+<td>调度执行工况</td>
+<td>本次调整</td>
+</tr>
+<tr>
+<td>3467</td>
+<td>CASE_202408190800</td>
+<td>决策参考工况</td>
+<td>其他调整</td>
+</tr>
+</tbody>
+</table></div>
+<h3>实例二　两闸先后调整，后续读数延伸到窗口外</h3>
+<p>CASE_202406261300 是特殊补充案例。下列时刻均为 2024-06-26，时间表示整点记录。</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>所处位置</th>
+<th>工况事实</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>13:00</td>
+<td>决策参考</td>
+<td>东山 8.13 m，过去3小时上涨 0.25 m，两闸开孔数均为 0</td>
+</tr>
+<tr>
+<td>14:00</td>
+<td>第一次调整</td>
+<td>武定门增加 6 孔</td>
+</tr>
+<tr>
+<td>15:00、16:00</td>
+<td>调整间隔</td>
+<td>属同一过程，无新增开孔变化</td>
+</tr>
+<tr>
+<td>17:00</td>
+<td>第二次调整、观察基准</td>
+<td>秦淮新河增加 12 孔，东山 8.13 m</td>
+</tr>
+<tr>
+<td>20:00</td>
+<td>主窗口结束</td>
+<td>相对基准 −0.09 m</td>
+</tr>
+<tr>
+<td>23:00</td>
+<td>基准后6小时</td>
+<td>东山 7.96 m，变化 −0.17 m。由 FollowUp.end 指向工况表第3295行</td>
+</tr>
+</tbody>
+</table></div>
+<p>主动调整案取首次变化前一小时为参考、末次变化为基准。维持案取片段第4个整点为参考、下一小时为基准。变化量一律为末值减基准值。后1、3小时若有其他调整，保留数值并标干扰。后6小时另有调整或观测不足，保留状态、留空终点和变化值。窗口内“维持”仅指开孔数不变。</p>
+<h2>6　能回答的问题与边界</h2>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>需求</th>
+<th>查询入口和路径</th>
+<th>可交付的答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工程参数</td>
+<td>Gate → hasParameter → evidence</td>
+<td>参数、单位、来源时点</td>
+</tr>
+<tr>
+<td>水系与调度关联</td>
+<td>Gate → onRiver / referenceStation，Station → monitors</td>
+<td>区分河道、参考站和测站</td>
+</tr>
+<tr>
+<td>调度规则</td>
+<td>Rule → period / when / yields</td>
+<td>原条款、适用期及分支</td>
+</tr>
+<tr>
+<td>多条件判读</td>
+<td>Group → term → Atom → lhs / limit / rhsMetric</td>
+<td>各项比较及必要信息，未知项保留</td>
+</tr>
+<tr>
+<td>历史工况</td>
+<td>Snapshot → reading → metric</td>
+<td>同刻水位、开孔、流量及质量</td>
+</tr>
+<tr>
+<td>相近案例</td>
+<td>Case → reference → reading</td>
+<td>按可用的事前特征筛选，未设定相似度权重</td>
+</tr>
+<tr>
+<td>调整过程</td>
+<td>Case → step → involves → change</td>
+<td>同小时与先后变化、各闸孔数差</td>
+</tr>
+<tr>
+<td>后续水情</td>
+<td>Case → baseline / follow → end</td>
+<td>观测差值、观测状态，不能证明因果</td>
+</tr>
+<tr>
+<td>方案及其依据</td>
+<td>Rule → yields → action，Rule → evidence → source</td>
+<td>规则载明的措施、角色和原文位置</td>
+</tr>
+<tr>
+<td>按目标反查</td>
+<td>Goal ← goal ← Plan ← yields ← Rule</td>
+<td>已收录的目标及条件，不保证某动作能达到目标</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>已运行的示例。</strong> 以东山水位 7.46 m、近3小时上涨 0.02 m 查询七案样例中的参考工况，<a href="#queries">第9条查询</a>返回两案。2023-06-17 武定门由 1 孔增至 2 孔，2024-04-03 由 6 孔减至 4 孔。两次新河都保持 0 孔。相同水位和涨幅不能唯一确定动作，因此查询结果应同时呈现初始工况和逐闸变化。</p>
+<h2>7　文件与使用方式</h2>
+<ul>
+<li><a href="03_本体.ttl">03 本体</a> 是 OWL/RDFS 模式。中文标签用于阅读，英文标识用于导入。命名空间 <code>https://example.org/qhh/v1#</code> 为项目占位标识，不依赖联网。</li>
+<li><a href="04_约束.ttl">04 约束</a> 是 SHACL 检查规则，含 SPARQL 约束。基数规定见词典，1 为恰一，? 为零或一，+ 为至少一，* 为不限。额外约束包括每案三个不同时间距、每事件最多两项变化。</li>
+<li><a href="05_实例.ttl">05 实例</a> 提供两闸、测站、五条规则分支、七个案例及两则过程记载。样例仅连接已选工况之间的相邻边。完整表仍在 information 目录。</li>
+<li><a href="复核/README.md">复核说明</a> 区分全量表验证、样例验证和人工待核工作。全量数据未写入数据库。</li>
+</ul></article><article id="why"><h1>为什么这样建模 · 设计依据与原件对照</h1>
+<p>本说明对应<a href="#design">本体设计 v1.0</a>。编号指向<a href="#files">文件索引</a>，其中记录项目相对路径、具体定位、用途、重复归属和完整 SHA-256。<a href="#dict">本体词典</a>将每一个类、关系和属性映射到来源编号。<a href="#mapping">逐列映射</a>从原字段反查本体路径。以下“行号”包含表头，按 CSV 记录计数。</p>
+<h2>1　先由材料确定知识边界</h2>
+<p>对 information 的 47 份文件做字节比对，得到 39 个不同摘要。8 组文件各有一个相同副本。不同摘要仍可能是同一文本，例如管理办法的 Word 和 HTML。资料数量不能直接充当独立调度规则数量。</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>来源类别</th>
+<th>能证明的内容</th>
+<th>不能据此断言的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工程简介、站点表、工程论文</td>
+<td>工程组成、站码、资料发布时的参数</td>
+<td>当前批准运行边界、实时流向</td>
+</tr>
+<tr>
+<td>有文号的方案、年度预案</td>
+<td>特定版本与场景下的要求、条件和权限</td>
+<td>历史某次动作必然依据该条、所有年份通用</td>
+</tr>
+<tr>
+<td>学术论文、未署名流程图</td>
+<td>可研究的组合条件、候选方案</td>
+<td>已批准、已执行或适用于当前现场</td>
+</tr>
+<tr>
+<td>工况表、逐孔记录、案例表</td>
+<td>某时刻的记录及计算得到的变化</td>
+<td>调度意图、调度员授权、单一动作的净效果</td>
+</tr>
+<tr>
+<td>SVG 过程图</td>
+<td>特定时间的记述、通知或报告</td>
+<td>精确机器日志、可跨场次复用的强制规则</td>
+</tr>
+</tbody>
+</table></div>
+<p>同一知识若有多个依据，保留各自文件及定位。完全相同的附件只计一次。版本、目标、阈值角色、适用场景不同时分别建条款。全文状态、命名空间、类名、主键和关联方式属于本项目设计选择，原文仅提供事实或方法依据。</p>
+<p><a class="anchor" id="why-A"></a></p>
+<h2>2　A · 为什么需要分别表示站、闸、枢纽与闸孔</h2>
+<p><strong>同名不能保证是同一实体。</strong> 站点表第4、152行都写“武定门闸”，站码分别为 62702451 和 62702450，坐标有差异。本批武定门历史水情使用前者。两条记录都保留，后一条不自动映射。东山的站码为 62702350。新河闸 62702400 的别名提到枢纽，但枢纽还含其他设施。</p>
+<p><strong>参数必须属于正确部件。</strong> 在新河工程简介中，800 m³/s 属于节制闸的设计排洪能力，50 m³/s 属于泵站的设计流量。使用 <code>Gate.partOf → Hub</code> 可以避免把后者填成闸流量。武定门资料文字层把孔数识别成 5，刊第59页图像实为 6，后文也写到 6 孔。每孔上下扉分控，不能拆成两孔。</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>文件与可核查位置</th>
+<th>本体中的落点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>23 <a href="../../information/秦淮河相关数据/站点+水雨情/站点.csv">站点.csv</a> 第4、151、152、222行</td>
+<td>Station.stcd、sttp、datum、经纬度及 onRiver</td>
+</tr>
+<tr>
+<td>15 <a href="../../information/秦淮河相关数据/武定门闸历史水情.csv">武定门闸历史水情</a> 与 17 <a href="../../information/秦淮河相关数据/秦淮新河闸历史水情.csv">新河闸历史水情</a> 的 STCD</td>
+<td>Station.monitors 与两闸对应。设备侧编号另存</td>
+</tr>
+<tr>
+<td>40 <a href="../../information/补充资料/工程资料/武定门节制闸_管理处工程简介.html">武定门节制闸简介</a> 首段和图注</td>
+<td>Gate.name、alias、function</td>
+</tr>
+<tr>
+<td>41 <a href="../../information/补充资料/工程资料/秦淮新河水利枢纽_管理处工程简介.html">秦淮新河水利枢纽简介</a> 首段</td>
+<td>Hub、Gate、Parameter、partOf</td>
+</tr>
+<tr>
+<td>05 <a href="../../information/武定门闸.pdf">武定门闸.pdf</a> 刊59页引言、60页图1、61页§3.4</td>
+<td>Hole、number、总孔数、净宽。开高、开孔数和流量相互区分</td>
+</tr>
+<tr>
+<td>07 <a href="../../information/秦淮河流域图.jpg">秦淮河流域图</a> 左上分支、01 <a href="../../information/南京水系.jpg">南京水系</a> 中部偏左两口</td>
+<td>河网空间佐证。静态位置不推出实时水流方向</td>
+</tr>
+<tr>
+<td>08 第6页、32 §3.3（6）</td>
+<td>两闸使用东山水位作控制参考，支持 referenceStation</td>
+</tr>
+</tbody>
+</table></div>
+<p><a class="anchor" id="why-B"></a></p>
+<h2>3　B · 为什么将指标定义、指标值和联合工况分开</h2>
+<p><strong>同一数字可以表达不同事实。</strong> 东山当前水位、过去3小时涨幅和未来三天最高水位都有长度单位。把三者只标作“水位”会让实况误触发预报条件。Metric 保存对象、位置、量名、单位和时间口径，Reading 保存一次取值及质量，Snapshot 收拢同一整点需要一起比较的值。</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>文件与位置</th>
+<th>观察到的差异</th>
+<th>设计后果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>02 <a href="../../information/历史工况表.csv">历史工况表</a> 第5–25列，M1 的 source_fields、read_hours</td>
+<td>武定门流量原值 242、估算 4,665、规则补零 435。新河对应 99、1,701、3,542</td>
+<td>分闸存来源、估值更新和提示。不能由流量符号自动判为引水或排水</td>
+</tr>
+<tr>
+<td>02 第25列，M2 工况明细 A:M，M3 按时间定位</td>
+<td>4,748 个涨幅可连续复算，594 个缺少连续前序</td>
+<td>原值照存，另设可复算标志。3小时涨幅不等价于持续上涨</td>
+</tr>
+<tr>
+<td>15、17 的 STCD、TM、UPZ、DWZ、TGTQ</td>
+<td>每表与整点表匹配 5,342 个时刻，各有 5 个时刻多行。17 第120922、120923行同刻 DWZ 一个为6.09、一个为空</td>
+<td>原始记录用“文件、行、列”区分。规范工况再按指标唯一</td>
+</tr>
+<tr>
+<td>14、16 两份历史工情工作表 A:H，B2</td>
+<td>KFAC000NA00000013 与 KFA0300NA00000443 属工情侧编码。武定门 A2:F7 同刻六孔的流量列均为42</td>
+<td>孔号保留前导零，开高单位待字典确认，不能直接按孔累加流量</td>
+</tr>
+<tr>
+<td>43 <a href="../../information/补充资料/技术依据/水文原始资料数据库表结构与标识符_DB32T5340-2026.pdf">水文表结构标准</a> §6.2.5 表24</td>
+<td>OGCN、OGNO、OGHT 分别表达不同概念</td>
+<td>只借鉴字段含义。该标准不能证明旧表单位或汇总口径</td>
+</tr>
+<tr>
+<td>18、20、22、24 与 23 站码对照</td>
+<td>东山河道水情、两闸堰闸水情、南京潮位 60116200 的分表年份为 2015、2016、2020、2026。雨情仅 2015、2016</td>
+<td>这些分表不能补齐 2023–2024 同期雨潮。已有东山水位来自加工表，不声称在20逐行找到了原值</td>
+</tr>
+</tbody>
+</table></div>
+<p>历史工情与整点工况存在时间粒度差异。按近邻对齐时应在证据定位中保留原时刻、偏移、方法和审核结果，未经核准先不挂接。开孔数超过零也不能替代逐孔开高。</p>
+<p><a class="anchor" id="why-C"></a></p>
+<h2>4　C · 为什么把条件建成树，把阈值绑定到条款</h2>
+<p><strong>两份文本都谈东山水位，但条件口径和适用范围不同。</strong> 若只保存“东山站—阈值—数值”，7.0、7.5、8.8 和 11.44 将被混为一组。每条分支由版本和条款定位，Period 描述业务期，Limit 标明阈值角色，比较方向归 Atom 或 Goal。</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>资料与定位</th>
+<th>原文提供的证据</th>
+<th>本体选择</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>32 <a href="../../information/秦淮河补充资料/2023市防汛应急预案等5个预案方案的通知.doc">宁政办发〔2023〕20号附件</a>《南京市防御洪水方案》§3.3（6）②、§5.1.1、§5.1.5、§5.3</td>
+<td>汛期有梅雨期与其他时段之分，超过与不超过方向不同。高程用吴淞基面</td>
+<td>R1、R2 按期别拆分。触发 GT，目标 LE，限值可共用。主汛期和梅雨期不等同</td>
+</tr>
+<tr>
+<td>08 <a href="../../information/秦淮河相关数据/02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf">2022年度预案</a> 第1、2、5、6、19页</td>
+<td>第2页启动条件同时涉及达到10.50 m、预报超过11.44 m。第5页预警另有实时或预报条件。第6页常规排洪以警戒水位为条件</td>
+<td>R3 仅编码第6页首分句。预案启动、预警与开闸要分开，前两者只保留背景，不强套成闸门动作</td>
+</tr>
+<tr>
+<td>32 §3.3（6）③，08 第6页（3）</td>
+<td>防倒灌既涉及两个指标比较，又要求明确没有引水需求</td>
+<td>R4 使用 AND。已知长江潮位高于内河而需求记录缺失时结论未知，不能把资料缺失视作需求为无</td>
+</tr>
+<tr>
+<td>13 <a href="../../information/秦淮河相关数据/执行的调度规则.jpg">执行的调度规则图</a> 上中下三个分支</td>
+<td>引水、排水、不引不排使用未来三天水位条件。排水分支在8.8 m等端点有解释问题</td>
+<td>预留预报指标与状态条件，标为待核。无署名、日期和可核边界前不转成正式规则</td>
+</tr>
+<tr>
+<td>39 <a href="../../information/统筹防洪、供水、生态的流域水资源系统优化调度研究_杨子桐.pdf">杨子桐等论文</a> 刊77页§3.4②与图7</td>
+<td>洪水频率与东山水位成对出现，还含其他工程</td>
+<td>示范 OR 包含多组 AND，标研究方案，完整保留上下文，不移植为地方规定</td>
+</tr>
+<tr>
+<td>47 <a href="../../information/补充资料/调度方案/2020-06-10_宁政办发2020-22_含南京市防御洪水方案.doc">宁政办发〔2020〕22号附件</a> 同节与 32 对照</td>
+<td>条文相近，后续协同工程表述有差异</td>
+<td>同主题可比较，不合并版本。33 的字节与32相同，不能作为新版本</td>
+</tr>
+</tbody>
+</table></div>
+<p>例如，39 的优化研究将预报洪水重现期和东山水位比较配对。适合保留为如下研究条件结构。</p>
+<pre><code class="language-text">OR
+├─ AND（预报100年一遇，东山水位 &gt; 7.46 m）
+├─ AND（预报 50年一遇，东山水位 &gt; 7.63 m）
+└─ AND（预报 20年一遇，东山水位 &gt; 7.84 m）
+</code></pre>
+<p>若拆成两个无配对关系的列表，会产生原文未给出的组合。这是保留表达式树的理由。此例未列入五条条款实例。</p>
+<p><a class="anchor" id="why-D"></a></p>
+<h2>5　D · 为什么一个方案要能连接多个措施和独立目标</h2>
+<p><strong>同一条款可以同时写两座闸、不同的动作语气和共同目标。</strong> 若把整句存成一个“操作”属性，无法分别查询各闸承担的措施。若拆成两条完全独立的规则，又会丢掉它们共享的触发条件。</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>原件位置</th>
+<th>设计决定与原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>32 §3.3（6）①，08 第6页（1）</td>
+<td>6.5–6.8 m 左右是预降目标。用 Goal.low、high、approximate 保存，不能充当起调条件</td>
+</tr>
+<tr>
+<td>32 同节②、③</td>
+<td>“武定门优先”只连同一方案的两项措施。防倒灌段没有说明先后，保留两项动作，不创建先后边</td>
+</tr>
+<tr>
+<td>32 同节②后半段</td>
+<td>“全力排洪”与具体全开孔数没有等价证据。保留“继续上涨”和“预报暴雨或以上”等条件，未定义时距不替换为3小时涨幅</td>
+</tr>
+<tr>
+<td>08 第17页九（二）第1、3项</td>
+<td>启动预案与排水调度权限不同。R3 的排水决定方为省水利厅，组织实施方为省秦淮河水利工程管理处。不能推广到每个场景</td>
+</tr>
+<tr>
+<td>42 <a href="../../information/补充资料/技术依据/水利部水闸运行管理办法_水运管2023-135.html">水闸运行管理办法</a> 第16–18、22条，44 <a href="../../information/补充资料/技术依据/水闸技术管理规程_SLT75-2024.pdf">技术管理规程</a> §2.1.2–2.1.5、§2.4.8及附录A</td>
+<td>方案、指令和执行记录分开。只有明确的原文授权和操作记录才支持相应事实</td>
+</tr>
+</tbody>
+</table></div>
+<p>只为明文给出的顺序建立 before。优先、先后、同小时检出、精确同步分别表达。历史先后由事件时刻和步骤序号计算，不能倒推规则。</p>
+<p><a class="anchor" id="why-E"></a></p>
+<h2>6　E · 为什么保留全部工况，又要独立建立案例</h2>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>数据反例或统计</th>
+<th>为什么这样设计</th>
+<th>可回查位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5,342 条工况、263 个连续段、5,079 条段内相邻关系</td>
+<td>保留 1,251 个未入案例的时刻。跨断点不能补边或推连续调整</td>
+<td>02 的 segment_id、下一工况ID，M1 read_hours</td>
+</tr>
+<tr>
+<td>381 个变化时刻，其中同小时两闸均变化 17 个，逐闸非零变化共 398 项</td>
+<td>事件按时刻建立，一次可含两项 Change，双闸同刻不等于同秒动作</td>
+<td>02 第26–28列，03 第227行</td>
+</tr>
+<tr>
+<td>269 案含 155 个主动调整、114 个维持。按筛选类别分为 223 个典型、46 个补充</td>
+<td>两个分类维度正交，分别使用 mode 与 caseClass。不能把维持、典型、补充放在同一枚举</td>
+<td>03 <a href="../../information/历史调度案例表.csv">历史调度案例表</a> 第2、3列</td>
+</tr>
+<tr>
+<td>4,243 个关联引用 4,091 个独立时刻。同一时刻最多被 4 个案例复用</td>
+<td>用 Step 表达案例与工况的关系，避免把阶段写到工况本身。不额外保存筛选中间过程层</td>
+<td>04 <a href="../../information/案例工况关联表.csv">案例工况关联表</a> 第3460、3467行</td>
+</tr>
+<tr>
+<td>本次调整 206 条、其他调整 64 条、窗口起点既有变化 14 条</td>
+<td>事件归属按案保存，只统计本次调整。不能从关联表反推所有381个事件</td>
+<td>04 第8–14列，M1 role、relation_rows</td>
+</tr>
+<tr>
+<td>三个时距共 807 个状态，720 个可用终点。6小时有 182 个无干扰读数，其中 92 个在主窗口外</td>
+<td>FollowUp 与 Step 独立，窗口不为扩展读数而延长。空值有原因，不补零</td>
+<td>03 第35–55列、第166行，02 第3295行，M1 outcome</td>
+</tr>
+<tr>
+<td>后1、3、6小时分别有7、21、70个另有调整，6小时另有17个观测不足</td>
+<td>保留干扰状态，区别可读数与可作独立结果解释。变化量不表达因果</td>
+<td>03 第116、227行，M1 case_rows</td>
+</tr>
+<tr>
+<td>同为7.46 m、近3小时增加0.02 m，两次武定门分别从1孔增至2孔、从6孔减至4孔</td>
+<td>初始开孔、两闸水位差、时段要与参考工况一起保留。不能建立仅由东山水位确定开孔数的函数</td>
+<td>03 的 CASE_202306171300 与 CASE_202404031100</td>
+</tr>
+</tbody>
+</table></div>
+<p>六类角色统计为调度前 807、决策参考 269、调度执行 206、调整间隔 19、调度后 465、维持运行 2,477。这里的“执行”沿用源表标签，代表被案例选中的变化时刻，不证明已取得签发指令。</p>
+<p><a class="anchor" id="why-F"></a></p>
+<h2>7　F · 为什么需要同时保存文件、证据片段和过程记载</h2>
+<p><strong>资料能追到具体位置，才能判断一个动作是建议、通知还是观测事实。</strong> 文字材料保留文号、附件名、条号或图元，结构化表保留文件摘要、行号和主键。摘要只负责识别文件内容，不能判定效力。</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>定位与处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>09 第一阶段过程图</td>
+<td>SvgjsText1046、1074，2023-06-17 的17:10和20:30均记3孔，开高由0.5 m变为1.0 m。两条 Log 说明孔数没变也可能调整过</td>
+</tr>
+<tr>
+<td>10 第二阶段过程图</td>
+<td>SvgjsText1091、1169、1190。7月17日05:06、05:14、05:18的记录分报告、通知、建议，不以文件名日期代替记录时刻</td>
+</tr>
+<tr>
+<td>11、12 第三、四阶段过程图</td>
+<td>第三阶段 SvgjsText1042 记“左右”和“大致平衡”。第四阶段标题与正文月份冲突，日期待核，禁自动挂接</td>
+</tr>
+<tr>
+<td>35、37、45 下载核验与来源台账</td>
+<td>指向来源与缺项。台账的早期“未取得”状态按实际文件复核。引用苏水汛〔2019〕14号的段落不等于取得其全文</td>
+</tr>
+<tr>
+<td>06 与42</td>
+<td>Word 表格和 HTML 下半部管理办法内容重合，作为同一规章的不同载体。HTML前半部堤防办法不得混入</td>
+</tr>
+<tr>
+<td>26、27、34</td>
+<td>备案页保留检索线索，不推断正文条款。19、21、38、46 等外部工程与规划材料不转成本版调度规则</td>
+</tr>
+</tbody>
+</table></div>
+<h2>8　研究方法与业务证据的区别</h2>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>方法资料</th>
+<th>借鉴内容</th>
+<th>在本项目中的调整</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1 <a href="../../相关论文/基于大语言模型的水工程调度知识图谱的构建与应用_冯钧.pdf">冯钧等</a> §5.2 图9、10</td>
+<td>触发条件与方案追溯</td>
+<td>加入时段、来源版本、阈值角色、条件树和定性限定</td>
+</tr>
+<tr>
+<td>L2 <a href="../../相关论文/水工程联合调度知识图谱构建与应用研究_黄艳.pdf">黄艳等</a> §1.4 图5</td>
+<td>目标、工程组合与运用次序</td>
+<td>保留目标与联合措施，不假设已建立水动力响应模型</td>
+</tr>
+<tr>
+<td>L3 <a href="../../相关论文/淠河流域水库群防洪调度知识图谱构建研究_张福信.pdf">张福信</a> 第五章表5-3</td>
+<td>工程关联站点和河网</td>
+<td>将监测、控制参考和位置分为三类关系</td>
+</tr>
+<tr>
+<td>M1 <a href="../../outputs/01a27985-2622-7141-8d53-663c14c014a6/build_cases.py">案例构建程序</a></td>
+<td>既有数据的时间窗口、派生算法、质量控制</td>
+<td>直接沿用字段语义。程序中的探索性阈值不能转换为调度规程</td>
+</tr>
+</tbody>
+</table></div>
+<h2>9　仍需材料支持的事项</h2>
+<ul>
+<li>两闸批准的控制运用方案、历年有效版本和跨文件替代关系仍待确认。规则可供原文回查，不能据此判定当前适用或历史违规。</li>
+<li>缺少案例期同口径的实测潮位、天气及水位预报、实际引水需求、逐年入出梅依据时，对应条件保持未知。</li>
+<li>同名站码映射、旧工情开高与流量字典、实际调度指令与执行日志需补证。没有实证时不建立“执行了某条规则”“导致水位下降”等关系。</li>
+</ul></article><article id="dict"><h1>本体词典</h1><p>1 恰一，? 最多一，+ 至少一，* 可选多项。文件编号可点击。　<a href="%E9%99%84%E8%A1%A8/%E6%9C%AC%E4%BD%93%E8%AF%8D%E5%85%B8.csv">打开 CSV</a></p><div class="filter"><input type="search" placeholder="输入中文、英文标识或文件编号筛选" aria-label="筛选本体词典"><output>153 条</output></div><div class="wrap"><table><thead><tr><th>模块</th><th>类型</th><th>标识</th><th>中文名称</th><th>父类或定义域</th><th>值域</th><th>基数</th><th>文件编号</th><th>定义与边界</th></tr></thead><tbody><tr><td>工程、站点与河网</td><td>类</td><td>Entity</td><td>领域实体</td><td>-</td><td></td><td></td><td><a href="#ref-M1">M1</a></td><td>统一标识及中文标签的公共父类</td></tr><tr><td>工程、站点与河网</td><td>类</td><td>Subject</td><td>指标对象</td><td>Entity</td><td></td><td></td><td><a href="#ref-23">23</a> <a href="#ref-40">40</a> <a href="#ref-41">41</a></td><td>可承载指标的地理对象、设施或站点</td></tr><tr><td>工程、站点与河网</td><td>类</td><td>River</td><td>河流</td><td>Subject</td><td></td><td></td><td><a href="#ref-07">07</a> <a href="#ref-23">23</a></td><td>指标可引用水体，流向需另有证据</td></tr><tr><td>工程、站点与河网</td><td>类</td><td>Hub</td><td>枢纽</td><td>Subject</td><td></td><td></td><td><a href="#ref-41">41</a></td><td>仅作组成背景，不能替代节制闸</td></tr><tr><td>工程、站点与河网</td><td>类</td><td>Gate</td><td>节制闸</td><td>Subject</td><td></td><td></td><td><a href="#ref-05">05</a> <a href="#ref-40">40</a> <a href="#ref-41">41</a></td><td>仅武定门与秦淮新河两闸可作为调度目标对象</td></tr><tr><td>工程、站点与河网</td><td>类</td><td>Hole</td><td>闸孔</td><td>Subject</td><td></td><td></td><td><a href="#ref-05">05</a> <a href="#ref-14">14</a> <a href="#ref-16">16</a></td><td>由闸和孔号共同标识，上下扉不重复计孔</td></tr><tr><td>工程、站点与河网</td><td>类</td><td>Station</td><td>监测站</td><td>Subject</td><td></td><td></td><td><a href="#ref-23">23</a> <a href="#ref-15">15</a> <a href="#ref-17">17</a></td><td>按编码区分东山水位站与闸测站，另留外部条件站</td></tr><tr><td>工程、站点与河网</td><td>类</td><td>Parameter</td><td>工程参数</td><td>Entity</td><td></td><td></td><td><a href="#ref-05">05</a> <a href="#ref-41">41</a></td><td>带来源时点的参数断言，允许不同版本并存</td></tr><tr><td>指标与历史工况</td><td>类</td><td>Metric</td><td>指标定义</td><td>Entity</td><td></td><td></td><td><a href="#ref-02">02</a> <a href="#ref-13">13</a> <a href="#ref-23">23</a> <a href="#ref-43">43</a></td><td>对象、位置、量名、单位、时间口径的组合</td></tr><tr><td>指标与历史工况</td><td>类</td><td>Snapshot</td><td>历史工况</td><td>Entity</td><td></td><td></td><td><a href="#ref-02">02</a></td><td>一个本地整点的一站两闸联合状态</td></tr><tr><td>指标与历史工况</td><td>类</td><td>Reading</td><td>指标取值</td><td>Entity</td><td></td><td></td><td><a href="#ref-02">02</a> <a href="#ref-14">14</a> <a href="#ref-15">15</a> <a href="#ref-17">17</a> <a href="#ref-24">24</a></td><td>同类指标可有多条原始记录，区分观测、估算、预报与派生</td></tr><tr><td>规则条件与时段</td><td>类</td><td>Rule</td><td>调度规则</td><td>Entity</td><td></td><td></td><td><a href="#ref-08">08</a> <a href="#ref-13">13</a> <a href="#ref-32">32</a> <a href="#ref-39">39</a> <a href="#ref-47">47</a></td><td>文档某版本中可独立判定的一条分支</td></tr><tr><td>规则条件与时段</td><td>类</td><td>Period</td><td>适用时段</td><td>Entity</td><td></td><td></td><td><a href="#ref-32">32</a> <a href="#ref-39">39</a></td><td>日历或业务期，梅雨期按年核实</td></tr><tr><td>规则条件与时段</td><td>类</td><td>Expression</td><td>条件表达式</td><td>Entity</td><td></td><td></td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>条件组及原子条件的共同父类</td></tr><tr><td>规则条件与时段</td><td>类</td><td>Group</td><td>条件组</td><td>Expression</td><td></td><td></td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a> <a href="#ref-39">39</a></td><td>按逻辑算子组织可嵌套的子条件</td></tr><tr><td>规则条件与时段</td><td>类</td><td>Atom</td><td>原子条件</td><td>Expression</td><td></td><td></td><td><a href="#ref-08">08</a> <a href="#ref-13">13</a> <a href="#ref-32">32</a></td><td>一个指标和一个有类型的右项比较</td></tr><tr><td>规则条件与时段</td><td>类</td><td>Limit</td><td>控制指标值</td><td>Entity</td><td></td><td></td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>限值带业务角色和条款，区分警戒、控制与保证等</td></tr><tr><td>方案、目标与权限</td><td>类</td><td>Plan</td><td>调度方案</td><td>Entity</td><td></td><td></td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a> <a href="#ref-L2">L2</a></td><td>某规则结论的措施组合，保留整体上下文</td></tr><tr><td>方案、目标与权限</td><td>类</td><td>Action</td><td>规定措施</td><td>Entity</td><td></td><td></td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a> <a href="#ref-39">39</a></td><td>面向一座闸的规范或候选动作，保留程度、时机、语气</td></tr><tr><td>方案、目标与权限</td><td>类</td><td>Goal</td><td>调度目标</td><td>Entity</td><td></td><td></td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a> <a href="#ref-L2">L2</a></td><td>意图或目标区间，与触发条件及实际变化分离</td></tr><tr><td>方案、目标与权限</td><td>类</td><td>Agency</td><td>机构</td><td>Entity</td><td></td><td></td><td><a href="#ref-08">08</a> <a href="#ref-42">42</a></td><td>限定在原文授权事项内的单位</td></tr><tr><td>历史案例与变化</td><td>类</td><td>Case</td><td>历史案例</td><td>Entity</td><td></td><td></td><td><a href="#ref-03">03</a> <a href="#ref-M1">M1</a></td><td>调整或维持过程，含主窗口与参考锚点</td></tr><tr><td>历史案例与变化</td><td>类</td><td>Step</td><td>案例工况关联</td><td>Entity</td><td></td><td></td><td><a href="#ref-04">04</a> <a href="#ref-M1">M1</a></td><td>某一时刻在特定案例中的次序、角色和事件归属</td></tr><tr><td>历史案例与变化</td><td>类</td><td>Event</td><td>开孔变化事件</td><td>Entity</td><td></td><td></td><td><a href="#ref-02">02</a> <a href="#ref-M1">M1</a></td><td>相邻整点的开孔数非零变化，时间记在后一点</td></tr><tr><td>历史案例与变化</td><td>类</td><td>Change</td><td>单闸变化</td><td>Entity</td><td></td><td></td><td><a href="#ref-02">02</a> <a href="#ref-04">04</a></td><td>一个事件对一座闸的非零孔数差</td></tr><tr><td>历史案例与变化</td><td>类</td><td>FollowUp</td><td>后续观测</td><td>Entity</td><td></td><td></td><td><a href="#ref-03">03</a> <a href="#ref-M1">M1</a></td><td>相对观察基准的一个时距，允许没有可用终点</td></tr><tr><td>来源与过程记录</td><td>类</td><td>Source</td><td>来源文件</td><td>Entity</td><td></td><td></td><td><a href="#ref-35">35</a> <a href="#ref-37">37</a> <a href="#ref-45">45</a></td><td>以内容摘要去重的文件版本，记录原路径</td></tr><tr><td>来源与过程记录</td><td>类</td><td>Evidence</td><td>证据片段</td><td>Entity</td><td></td><td></td><td><a href="#ref-02">02</a> <a href="#ref-08">08</a> <a href="#ref-09">09</a> <a href="#ref-32">32</a></td><td>可定位到条款、图元或源记录的最小出处</td></tr><tr><td>来源与过程记录</td><td>类</td><td>Log</td><td>过程记载</td><td>Entity</td><td></td><td></td><td><a href="#ref-09">09</a> <a href="#ref-10">10</a> <a href="#ref-11">11</a> <a href="#ref-42">42</a> <a href="#ref-44">44</a></td><td>具体场次的报告、通知、建议或执行记录，保留语气</td></tr><tr><td>工程、站点与河网</td><td>关系</td><td>evidence</td><td>据自</td><td>Entity</td><td>Evidence</td><td>*</td><td><a href="#ref-02">02</a> <a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>直接证据，子项可经有向结构回到父项查证</td></tr><tr><td>工程、站点与河网</td><td>关系</td><td>onRiver</td><td>所在河流</td><td>Subject</td><td>River</td><td>*</td><td><a href="#ref-07">07</a> <a href="#ref-23">23</a> <a href="#ref-41">41</a></td><td>位置关系，不传播控制关系</td></tr><tr><td>工程、站点与河网</td><td>关系</td><td>partOf</td><td>隶属枢纽</td><td>Gate</td><td>Hub</td><td>?</td><td><a href="#ref-41">41</a></td><td>同名枢纽与单闸分离</td></tr><tr><td>工程、站点与河网</td><td>关系</td><td>referenceStation</td><td>调度参考站</td><td>Gate</td><td>Station</td><td>*</td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>通过条款和东山指标建立，区别于闸测站</td></tr><tr><td>工程、站点与河网</td><td>关系</td><td>monitors</td><td>监测闸</td><td>Station</td><td>Gate</td><td>?</td><td><a href="#ref-15">15</a> <a href="#ref-17">17</a> <a href="#ref-23">23</a></td><td>仅用于有编码对照的闸站</td></tr><tr><td>工程、站点与河网</td><td>关系</td><td>hasHole</td><td>包含闸孔</td><td>Gate</td><td>Hole</td><td>*</td><td><a href="#ref-14">14</a> <a href="#ref-16">16</a></td><td>按原孔号建档</td></tr><tr><td>工程、站点与河网</td><td>关系</td><td>hasParameter</td><td>具有参数</td><td>Gate</td><td>Parameter</td><td>*</td><td><a href="#ref-05">05</a> <a href="#ref-41">41</a></td><td>工程配置随资料版本存储</td></tr><tr><td>指标与历史工况</td><td>关系</td><td>about</td><td>指标对象</td><td>Metric</td><td>Subject</td><td>1</td><td><a href="#ref-02">02</a> <a href="#ref-23">23</a> <a href="#ref-32">32</a></td><td>具体测点未明时挂河流并标待核</td></tr><tr><td>指标与历史工况</td><td>关系</td><td>reading</td><td>包含取值</td><td>Snapshot</td><td>Reading</td><td>+</td><td><a href="#ref-02">02</a></td><td>同一时刻同一规范指标最多一条</td></tr><tr><td>指标与历史工况</td><td>关系</td><td>next</td><td>下一工况</td><td>Snapshot</td><td>Snapshot</td><td>?</td><td><a href="#ref-02">02</a> <a href="#ref-M1">M1</a></td><td>仅同段且相差一小时，不声明传递性</td></tr><tr><td>指标与历史工况</td><td>关系</td><td>event</td><td>检出事件</td><td>Snapshot</td><td>Event</td><td>?</td><td><a href="#ref-02">02</a></td><td>当小时有非零开孔差时存在</td></tr><tr><td>指标与历史工况</td><td>关系</td><td>metric</td><td>取值指标</td><td>Reading</td><td>Metric</td><td>1</td><td><a href="#ref-02">02</a> <a href="#ref-43">43</a></td><td>连接到对象、量名与单位</td></tr><tr><td>规则条件与时段</td><td>关系</td><td>period</td><td>适用时段</td><td>Rule</td><td>Period</td><td>*</td><td><a href="#ref-32">32</a></td><td>业务期和文件有效期分别判断</td></tr><tr><td>规则条件与时段</td><td>关系</td><td>when</td><td>触发条件</td><td>Rule</td><td>Expression</td><td>1</td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>一条分支恰一根表达式</td></tr><tr><td>规则条件与时段</td><td>关系</td><td>term</td><td>子条件</td><td>Group</td><td>Expression</td><td>+</td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>禁环，AND与OR至少两项，NOT恰一项</td></tr><tr><td>规则条件与时段</td><td>关系</td><td>lhs</td><td>左指标</td><td>Atom</td><td>Metric</td><td>1</td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>包含观测或预报时态</td></tr><tr><td>规则条件与时段</td><td>关系</td><td>rhsMetric</td><td>右指标</td><td>Atom</td><td>Metric</td><td>?</td><td><a href="#ref-32">32</a></td><td>同基面同单位可比，如潮位和内河水位</td></tr><tr><td>规则条件与时段</td><td>关系</td><td>limit</td><td>引用阈值</td><td>Atom</td><td>Limit</td><td>?</td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>与右指标、类别常量互斥</td></tr><tr><td>规则条件与时段</td><td>关系</td><td>yields</td><td>对应方案</td><td>Rule</td><td>Plan</td><td>1</td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>同一条件下的多闸联合结论</td></tr><tr><td>方案、目标与权限</td><td>关系</td><td>action</td><td>包含措施</td><td>Plan</td><td>Action</td><td>+</td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>一条涉及两闸时分开保存两项措施</td></tr><tr><td>方案、目标与权限</td><td>关系</td><td>target</td><td>作用于</td><td>Action</td><td>Gate</td><td>1</td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>禁止把枢纽或泵站填到该位置</td></tr><tr><td>方案、目标与权限</td><td>关系</td><td>priorityOver</td><td>优先于</td><td>Action</td><td>Action</td><td>*</td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>仅同方案显式优先，不能推成实际时间</td></tr><tr><td>方案、目标与权限</td><td>关系</td><td>before</td><td>规定先于</td><td>Action</td><td>Action</td><td>*</td><td><a href="#ref-39">39</a></td><td>仅逐字支持的严格顺序，非全局顺序</td></tr><tr><td>方案、目标与权限</td><td>关系</td><td>goal</td><td>追求目标</td><td>Plan</td><td>Goal</td><td>+</td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>可同时有定性与数值目标</td></tr><tr><td>方案、目标与权限</td><td>关系</td><td>goalMetric</td><td>目标指标</td><td>Goal</td><td>Metric</td><td>?</td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>数值型目标指定指标</td></tr><tr><td>方案、目标与权限</td><td>关系</td><td>bound</td><td>目标限值</td><td>Goal</td><td>Limit</td><td>?</td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>可复用阈值，比较方向另存</td></tr><tr><td>方案、目标与权限</td><td>关系</td><td>decidedBy</td><td>决定方</td><td>Plan</td><td>Agency</td><td>*</td><td><a href="#ref-08">08</a></td><td>限原文件、原事项</td></tr><tr><td>方案、目标与权限</td><td>关系</td><td>organizedBy</td><td>组织实施方</td><td>Plan</td><td>Agency</td><td>*</td><td><a href="#ref-08">08</a></td><td>不能据此推知某次指令签发人</td></tr><tr><td>历史案例与变化</td><td>关系</td><td>reference</td><td>决策参考</td><td>Case</td><td>Snapshot</td><td>1</td><td><a href="#ref-03">03</a></td><td>仅为归纳的参考点</td></tr><tr><td>历史案例与变化</td><td>关系</td><td>baseline</td><td>观察基准</td><td>Case</td><td>Snapshot</td><td>1</td><td><a href="#ref-03">03</a></td><td>后续变化量起点</td></tr><tr><td>历史案例与变化</td><td>关系</td><td>step</td><td>包含步骤</td><td>Case</td><td>Step</td><td>+</td><td><a href="#ref-04">04</a></td><td>关系实例化便于复用</td></tr><tr><td>历史案例与变化</td><td>关系</td><td>at</td><td>对应工况</td><td>Step</td><td>Snapshot</td><td>1</td><td><a href="#ref-04">04</a></td><td>角色与时序挂在关联上</td></tr><tr><td>历史案例与变化</td><td>关系</td><td>involves</td><td>关联事件</td><td>Step</td><td>Event</td><td>?</td><td><a href="#ref-04">04</a></td><td>与工况的事件一致，另读归属</td></tr><tr><td>历史案例与变化</td><td>关系</td><td>change</td><td>包含单闸变化</td><td>Event</td><td>Change</td><td>+</td><td><a href="#ref-02">02</a></td><td>一闸一项，最多两项</td></tr><tr><td>历史案例与变化</td><td>关系</td><td>gate</td><td>变化对象</td><td>Change</td><td>Gate</td><td>1</td><td><a href="#ref-02">02</a></td><td>独立保留符号</td></tr><tr><td>历史案例与变化</td><td>关系</td><td>follow</td><td>后续观察</td><td>Case</td><td>FollowUp</td><td>+</td><td><a href="#ref-03">03</a></td><td>三个时距各一项</td></tr><tr><td>历史案例与变化</td><td>关系</td><td>end</td><td>终点工况</td><td>FollowUp</td><td>Snapshot</td><td>?</td><td><a href="#ref-03">03</a></td><td>允许在主窗口外</td></tr><tr><td>来源与过程记录</td><td>关系</td><td>source</td><td>所属文件</td><td>Evidence</td><td>Source</td><td>1</td><td><a href="#ref-37">37</a> <a href="#ref-45">45</a></td><td>回到原件</td></tr><tr><td>来源与过程记录</td><td>关系</td><td>mentions</td><td>涉及闸</td><td>Log</td><td>Gate</td><td>*</td><td><a href="#ref-09">09</a> <a href="#ref-10">10</a> <a href="#ref-11">11</a></td><td>明确涉及的具体工程</td></tr><tr><td>来源与过程记录</td><td>关系</td><td>alignedTo</td><td>待核对事件</td><td>Log</td><td>Event</td><td>*</td><td><a href="#ref-09">09</a> <a href="#ref-10">10</a></td><td>时间候选关联不证明执行因果</td></tr><tr><td>工程、站点与河网</td><td>数据属性</td><td>name</td><td>名称</td><td>Entity</td><td>string</td><td>?</td><td><a href="#ref-23">23</a></td><td>规范显示名</td></tr><tr><td>工程、站点与河网</td><td>数据属性</td><td>alias</td><td>别名</td><td>Subject</td><td>string</td><td>*</td><td><a href="#ref-23">23</a> <a href="#ref-40">40</a></td><td>仅作检索线索</td></tr><tr><td>工程、站点与河网</td><td>数据属性</td><td>deviceCode</td><td>工情侧编号</td><td>Gate</td><td>string</td><td>?</td><td><a href="#ref-14">14</a> <a href="#ref-16">16</a></td><td>与测站编码分开</td></tr><tr><td>工程、站点与河网</td><td>数据属性</td><td>function</td><td>工程任务</td><td>Gate</td><td>string</td><td>*</td><td><a href="#ref-40">40</a> <a href="#ref-41">41</a></td><td>说明性用途，不产生操作义务</td></tr><tr><td>工程、站点与河网</td><td>数据属性</td><td>number</td><td>孔号</td><td>Hole</td><td>string</td><td>1</td><td><a href="#ref-14">14</a> <a href="#ref-16">16</a></td><td>保留前导零</td></tr><tr><td>工程、站点与河网</td><td>数据属性</td><td>stcd</td><td>站码</td><td>Station</td><td>string</td><td>1</td><td><a href="#ref-23">23</a></td><td>字符串，按编码体系限定</td></tr><tr><td>工程、站点与河网</td><td>数据属性</td><td>sttp</td><td>站类</td><td>Station</td><td>string</td><td>1</td><td><a href="#ref-23">23</a></td><td>ZZ、DD、TT等</td></tr><tr><td>工程、站点与河网</td><td>数据属性</td><td>datum</td><td>站点基面</td><td>Station</td><td>string</td><td>?</td><td><a href="#ref-23">23</a></td><td>DTMNM，未经核验不替代单次数据基面</td></tr><tr><td>工程、站点与河网</td><td>数据属性</td><td>longitude</td><td>经度</td><td>Station</td><td>decimal</td><td>?</td><td><a href="#ref-23">23</a></td><td>原坐标，经度在前</td></tr><tr><td>工程、站点与河网</td><td>数据属性</td><td>latitude</td><td>纬度</td><td>Station</td><td>decimal</td><td>?</td><td><a href="#ref-23">23</a></td><td>原坐标，纬度在后</td></tr><tr><td>工程、站点与河网</td><td>数据属性</td><td>quantity</td><td>参数名</td><td>Parameter</td><td>string</td><td>1</td><td><a href="#ref-05">05</a> <a href="#ref-41">41</a></td><td>设计排洪能力、总孔数、单孔净宽等</td></tr><tr><td>工程、站点与河网</td><td>数据属性</td><td>magnitude</td><td>参数值</td><td>Parameter</td><td>decimal</td><td>1</td><td><a href="#ref-05">05</a> <a href="#ref-41">41</a></td><td>设计值与观测值分开</td></tr><tr><td>工程、站点与河网</td><td>数据属性</td><td>paramUnit</td><td>参数单位</td><td>Parameter</td><td>string</td><td>1</td><td><a href="#ref-05">05</a> <a href="#ref-41">41</a></td><td>孔、m、m³/s</td></tr><tr><td>指标与历史工况</td><td>数据属性</td><td>kind</td><td>量名</td><td>Metric</td><td>string</td><td>1</td><td><a href="#ref-02">02</a> <a href="#ref-13">13</a></td><td>水位、涨幅、水位差、开孔数、流量、降雨、引水要求等</td></tr><tr><td>指标与历史工况</td><td>数据属性</td><td>position</td><td>位置</td><td>Metric</td><td>string</td><td>?</td><td><a href="#ref-02">02</a> <a href="#ref-43">43</a></td><td>闸上、闸下、东山等</td></tr><tr><td>指标与历史工况</td><td>数据属性</td><td>unit</td><td>指标单位</td><td>Metric</td><td>string</td><td>1</td><td><a href="#ref-02">02</a> <a href="#ref-43">43</a></td><td>m、m³/s、孔、类别或待核</td></tr><tr><td>指标与历史工况</td><td>数据属性</td><td>basis</td><td>时间口径</td><td>Metric</td><td>string</td><td>1</td><td><a href="#ref-02">02</a> <a href="#ref-13">13</a></td><td>实况、过去3小时差、预报、未来三日最大等</td></tr><tr><td>指标与历史工况</td><td>数据属性</td><td>time</td><td>工况时间</td><td>Snapshot</td><td>dateTime</td><td>1</td><td><a href="#ref-02">02</a></td><td>本地整点</td></tr><tr><td>指标与历史工况</td><td>数据属性</td><td>segment</td><td>连续段</td><td>Snapshot</td><td>string</td><td>1</td><td><a href="#ref-02">02</a></td><td>不跨段建边</td></tr><tr><td>指标与历史工况</td><td>数据属性</td><td>row</td><td>原表行号</td><td>Snapshot</td><td>integer</td><td>1</td><td><a href="#ref-02">02</a> <a href="#ref-M2">M2</a></td><td>工作簿工况明细</td></tr><tr><td>指标与历史工况</td><td>数据属性</td><td>recomputable</td><td>涨幅可复算</td><td>Snapshot</td><td>boolean</td><td>1</td><td><a href="#ref-02">02</a></td><td>连续四个整点才为真</td></tr><tr><td>指标与历史工况</td><td>数据属性</td><td>value</td><td>数值</td><td>Reading</td><td>decimal</td><td>?</td><td><a href="#ref-02">02</a></td><td>不用零表示缺测</td></tr><tr><td>指标与历史工况</td><td>数据属性</td><td>category</td><td>类别值</td><td>Reading</td><td>string</td><td>?</td><td><a href="#ref-14">14</a></td><td>分类型指标使用</td></tr><tr><td>指标与历史工况</td><td>数据属性</td><td>method</td><td>来源方式</td><td>Reading</td><td>string</td><td>1</td><td><a href="#ref-02">02</a></td><td>原值、估算、规则补零、表载、派生、预报等</td></tr><tr><td>指标与历史工况</td><td>数据属性</td><td>rawTag</td><td>原来源标签</td><td>Reading</td><td>string</td><td>?</td><td><a href="#ref-02">02</a></td><td>保留估算子类型</td></tr><tr><td>指标与历史工况</td><td>数据属性</td><td>revised</td><td>估值更新</td><td>Reading</td><td>boolean</td><td>?</td><td><a href="#ref-02">02</a></td><td>相对来源记录</td></tr><tr><td>指标与历史工况</td><td>数据属性</td><td>warning</td><td>质量提示</td><td>Reading</td><td>string</td><td>?</td><td><a href="#ref-02">02</a></td><td>原样保留待核原因</td></tr><tr><td>指标与历史工况</td><td>数据属性</td><td>issued</td><td>预报发布时间</td><td>Reading</td><td>dateTime</td><td>?</td><td><a href="#ref-13">13</a></td><td>不以未来实况替代</td></tr><tr><td>指标与历史工况</td><td>数据属性</td><td>validFrom</td><td>有效起点</td><td>Reading</td><td>dateTime</td><td>?</td><td><a href="#ref-13">13</a> <a href="#ref-14">14</a></td><td>原始读数可记采样时间，预报必须给有效窗</td></tr><tr><td>指标与历史工况</td><td>数据属性</td><td>validTo</td><td>有效终点</td><td>Reading</td><td>dateTime</td><td>?</td><td><a href="#ref-13">13</a></td><td>预报截止</td></tr><tr><td>指标与历史工况</td><td>数据属性</td><td>levelDatum</td><td>数据基面</td><td>Reading</td><td>string</td><td>?</td><td><a href="#ref-23">23</a> <a href="#ref-32">32</a></td><td>缺失需核对</td></tr><tr><td>规则条件与时段</td><td>数据属性</td><td>ruleType</td><td>知识性质</td><td>Rule</td><td>string</td><td>1</td><td><a href="#ref-08">08</a> <a href="#ref-13">13</a> <a href="#ref-32">32</a> <a href="#ref-39">39</a></td><td>市级方案、年度预案、研究方案、业务图等</td></tr><tr><td>规则条件与时段</td><td>数据属性</td><td>scope</td><td>适用场景</td><td>Rule</td><td>string</td><td>1</td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>保留水情、工程与适用事项</td></tr><tr><td>规则条件与时段</td><td>数据属性</td><td>status</td><td>核验状态</td><td>Rule</td><td>string</td><td>1</td><td><a href="#ref-08">08</a> <a href="#ref-13">13</a> <a href="#ref-32">32</a></td><td>原文已定位、待核或研究参考，均不证明当前有效</td></tr><tr><td>规则条件与时段</td><td>数据属性</td><td>context</td><td>外部上下文</td><td>Rule</td><td>string</td><td>?</td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a> <a href="#ref-39">39</a></td><td>其他工程或前置要求</td></tr><tr><td>规则条件与时段</td><td>数据属性</td><td>definition</td><td>期别依据</td><td>Period</td><td>string</td><td>1</td><td><a href="#ref-32">32</a></td><td>时间区间与年度认定依据</td></tr><tr><td>规则条件与时段</td><td>数据属性</td><td>logic</td><td>逻辑算子</td><td>Group</td><td>string</td><td>1</td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>AND、OR、NOT</td></tr><tr><td>规则条件与时段</td><td>数据属性</td><td>comparator</td><td>比较符</td><td>Atom</td><td>string</td><td>1</td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>GT、GE、LT、LE、EQ、IN</td></tr><tr><td>规则条件与时段</td><td>数据属性</td><td>literal</td><td>类别常量</td><td>Atom</td><td>string</td><td>?</td><td><a href="#ref-13">13</a> <a href="#ref-32">32</a></td><td>引水需求、雨量等级等，等级序需有字典</td></tr><tr><td>规则条件与时段</td><td>数据属性</td><td>purpose</td><td>阈值角色</td><td>Limit</td><td>string</td><td>1</td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>警戒、保证、防洪控制等</td></tr><tr><td>规则条件与时段</td><td>数据属性</td><td>amount</td><td>阈值</td><td>Limit</td><td>decimal</td><td>1</td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>数值与单位共同解释</td></tr><tr><td>规则条件与时段</td><td>数据属性</td><td>limitUnit</td><td>阈值单位</td><td>Limit</td><td>string</td><td>1</td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>需与指标单位一致</td></tr><tr><td>规则条件与时段</td><td>数据属性</td><td>datumRef</td><td>限值基面</td><td>Limit</td><td>string</td><td>?</td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>高程基面</td></tr><tr><td>方案、目标与权限</td><td>数据属性</td><td>planType</td><td>方案类别</td><td>Plan</td><td>string</td><td>1</td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>防倒灌、预降、排洪等</td></tr><tr><td>方案、目标与权限</td><td>数据属性</td><td>verb</td><td>动作</td><td>Action</td><td>string</td><td>1</td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>开闸排水、关闸等</td></tr><tr><td>方案、目标与权限</td><td>数据属性</td><td>modal</td><td>原文限定</td><td>Action</td><td>string</td><td>1</td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>应、适时、及时、视情等</td></tr><tr><td>方案、目标与权限</td><td>数据属性</td><td>setting</td><td>规定控制量</td><td>Action</td><td>string</td><td>?</td><td><a href="#ref-09">09</a> <a href="#ref-32">32</a></td><td>仅原文明确时填写，包含量名与单位</td></tr><tr><td>方案、目标与权限</td><td>数据属性</td><td>objective</td><td>目的</td><td>Goal</td><td>string</td><td>1</td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>可纯定性</td></tr><tr><td>方案、目标与权限</td><td>数据属性</td><td>targetOp</td><td>目标比较</td><td>Goal</td><td>string</td><td>?</td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>LE、区间等</td></tr><tr><td>方案、目标与权限</td><td>数据属性</td><td>low</td><td>目标下界</td><td>Goal</td><td>decimal</td><td>?</td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>与目标指标同单位</td></tr><tr><td>方案、目标与权限</td><td>数据属性</td><td>high</td><td>目标上界</td><td>Goal</td><td>decimal</td><td>?</td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>与目标指标同单位</td></tr><tr><td>方案、目标与权限</td><td>数据属性</td><td>approximate</td><td>近似</td><td>Goal</td><td>boolean</td><td>?</td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>左右不指定人为容差</td></tr><tr><td>历史案例与变化</td><td>数据属性</td><td>caseClass</td><td>案例类别</td><td>Case</td><td>string</td><td>1</td><td><a href="#ref-03">03</a></td><td>典型、特殊补充</td></tr><tr><td>历史案例与变化</td><td>数据属性</td><td>mode</td><td>调度类型</td><td>Case</td><td>string</td><td>1</td><td><a href="#ref-03">03</a></td><td>主动调整、维持运行</td></tr><tr><td>历史案例与变化</td><td>数据属性</td><td>direction</td><td>调度方向</td><td>Case</td><td>string</td><td>1</td><td><a href="#ref-03">03</a></td><td>增开、减开、维持、一增一减</td></tr><tr><td>历史案例与变化</td><td>数据属性</td><td>reason</td><td>补充原因</td><td>Case</td><td>string</td><td>?</td><td><a href="#ref-03">03</a></td><td>过程筛选说明</td></tr><tr><td>历史案例与变化</td><td>数据属性</td><td>warningFlow</td><td>流量待核</td><td>Case</td><td>boolean</td><td>1</td><td><a href="#ref-03">03</a></td><td>主窗口内有提示</td></tr><tr><td>历史案例与变化</td><td>数据属性</td><td>reversal</td><td>反转指标</td><td>Case</td><td>string</td><td>?</td><td><a href="#ref-03">03</a></td><td>原文指标名称</td></tr><tr><td>历史案例与变化</td><td>数据属性</td><td>mixed</td><td>复合水情</td><td>Case</td><td>boolean</td><td>?</td><td><a href="#ref-03">03</a></td><td>维持案例适用</td></tr><tr><td>历史案例与变化</td><td>数据属性</td><td>preOther</td><td>前段有调整</td><td>Case</td><td>boolean</td><td>1</td><td><a href="#ref-03">03</a></td><td>参考前3小时</td></tr><tr><td>历史案例与变化</td><td>数据属性</td><td>postOther</td><td>后段有调整</td><td>Case</td><td>boolean</td><td>1</td><td><a href="#ref-03">03</a></td><td>基准后3小时</td></tr><tr><td>历史案例与变化</td><td>数据属性</td><td>ordinal</td><td>时序编号</td><td>Step</td><td>integer</td><td>1</td><td><a href="#ref-04">04</a></td><td>从1开始</td></tr><tr><td>历史案例与变化</td><td>数据属性</td><td>role</td><td>阶段</td><td>Step</td><td>string</td><td>1</td><td><a href="#ref-04">04</a></td><td>六类关系标签</td></tr><tr><td>历史案例与变化</td><td>数据属性</td><td>dr</td><td>参考偏移</td><td>Step</td><td>integer</td><td>1</td><td><a href="#ref-04">04</a></td><td>小时</td></tr><tr><td>历史案例与变化</td><td>数据属性</td><td>db</td><td>基准偏移</td><td>Step</td><td>integer</td><td>1</td><td><a href="#ref-04">04</a></td><td>小时</td></tr><tr><td>历史案例与变化</td><td>数据属性</td><td>membership</td><td>事件归属</td><td>Step</td><td>string</td><td>?</td><td><a href="#ref-04">04</a></td><td>本次调整、其他调整、窗口起点既有变化</td></tr><tr><td>历史案例与变化</td><td>数据属性</td><td>rank</td><td>本次调整序号</td><td>Step</td><td>integer</td><td>?</td><td><a href="#ref-04">04</a></td><td>仅主事件</td></tr><tr><td>历史案例与变化</td><td>数据属性</td><td>delta</td><td>孔数差</td><td>Change</td><td>integer</td><td>1</td><td><a href="#ref-02">02</a></td><td>后值减前值，非零</td></tr><tr><td>历史案例与变化</td><td>数据属性</td><td>horizon</td><td>观察时距</td><td>FollowUp</td><td>integer</td><td>1</td><td><a href="#ref-03">03</a></td><td>小时，1、3、6</td></tr><tr><td>历史案例与变化</td><td>数据属性</td><td>availability</td><td>观测状态</td><td>FollowUp</td><td>string</td><td>1</td><td><a href="#ref-03">03</a></td><td>无其他调整、另有调整、观测不足</td></tr><tr><td>历史案例与变化</td><td>数据属性</td><td>dz</td><td>东山水位变化</td><td>FollowUp</td><td>decimal</td><td>?</td><td><a href="#ref-03">03</a></td><td>m</td></tr><tr><td>历史案例与变化</td><td>数据属性</td><td>wdHead</td><td>武定门水位差变化</td><td>FollowUp</td><td>decimal</td><td>?</td><td><a href="#ref-03">03</a></td><td>m</td></tr><tr><td>历史案例与变化</td><td>数据属性</td><td>xhHead</td><td>新河水位差变化</td><td>FollowUp</td><td>decimal</td><td>?</td><td><a href="#ref-03">03</a></td><td>m</td></tr><tr><td>历史案例与变化</td><td>数据属性</td><td>wdFlow</td><td>武定门流量变化</td><td>FollowUp</td><td>decimal</td><td>?</td><td><a href="#ref-03">03</a></td><td>m³/s</td></tr><tr><td>历史案例与变化</td><td>数据属性</td><td>xhFlow</td><td>新河流量变化</td><td>FollowUp</td><td>decimal</td><td>?</td><td><a href="#ref-03">03</a></td><td>m³/s</td></tr><tr><td>来源与过程记录</td><td>数据属性</td><td>path</td><td>项目相对路径</td><td>Source</td><td>string</td><td>+</td><td><a href="#ref-45">45</a></td><td>副本可有多路径</td></tr><tr><td>来源与过程记录</td><td>数据属性</td><td>digest</td><td>内容摘要</td><td>Source</td><td>string</td><td>1</td><td><a href="#ref-35">35</a> <a href="#ref-45">45</a></td><td>SHA-256</td></tr><tr><td>来源与过程记录</td><td>数据属性</td><td>version</td><td>文号或版本</td><td>Source</td><td>string</td><td>?</td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a> <a href="#ref-45">45</a></td><td>正文优先于文件名</td></tr><tr><td>来源与过程记录</td><td>数据属性</td><td>validity</td><td>适用期限说明</td><td>Source</td><td>string</td><td>?</td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>缺失不推为长期有效</td></tr><tr><td>来源与过程记录</td><td>数据属性</td><td>locator</td><td>定位</td><td>Evidence</td><td>string</td><td>1</td><td><a href="#ref-02">02</a> <a href="#ref-08">08</a> <a href="#ref-09">09</a> <a href="#ref-32">32</a></td><td>章节、页、行、主键或SVG元素ID</td></tr><tr><td>来源与过程记录</td><td>数据属性</td><td>excerpt</td><td>证据摘记</td><td>Evidence</td><td>string</td><td>?</td><td><a href="#ref-08">08</a> <a href="#ref-32">32</a></td><td>简记或原文</td></tr><tr><td>来源与过程记录</td><td>数据属性</td><td>logType</td><td>记载类型</td><td>Log</td><td>string</td><td>1</td><td><a href="#ref-09">09</a> <a href="#ref-10">10</a> <a href="#ref-42">42</a></td><td>报告、建议、通知、操作日志分开</td></tr><tr><td>来源与过程记录</td><td>数据属性</td><td>stamp</td><td>原始时间表达</td><td>Log</td><td>string</td><td>1</td><td><a href="#ref-09">09</a> <a href="#ref-10">10</a></td><td>不强行补全日期或分钟</td></tr><tr><td>来源与过程记录</td><td>数据属性</td><td>message</td><td>记载内容</td><td>Log</td><td>string</td><td>1</td><td><a href="#ref-09">09</a> <a href="#ref-10">10</a></td><td>保留动作、对象、流量和开高原义</td></tr></tbody></table></div></article><article id="mapping"><h1>历史三表逐列映射</h1><p>02 工况表，03 案例表，04 关联表。派生项保留计算口径。　<a href="%E9%99%84%E8%A1%A8/%E5%8E%86%E5%8F%B2%E4%B8%89%E8%A1%A8%E5%AD%97%E6%AE%B5%E6%98%A0%E5%B0%84.csv">打开 CSV</a></p><div class="filter"><input type="search" placeholder="输入中文、英文标识或文件编号筛选" aria-label="筛选历史三表逐列映射"><output>116 条</output></div><div class="wrap"><table><thead><tr><th>文件编号</th><th>列次</th><th>原字段</th><th>处理</th><th>本体路径或计算口径</th><th>说明</th></tr></thead><tbody><tr><td><a href="#ref-02">02</a></td><td>1</td><td>condition_id</td><td>主键</td><td>Snapshot IRI</td><td>保留 C 前缀，同批唯一。</td></tr><tr><td><a href="#ref-02">02</a></td><td>2</td><td>segment_id</td><td>直接</td><td>Snapshot.segment</td><td>不跨段建边</td></tr><tr><td><a href="#ref-02">02</a></td><td>3</td><td>原表行号</td><td>直接</td><td>Snapshot.row</td><td>工作簿工况明细</td></tr><tr><td><a href="#ref-02">02</a></td><td>4</td><td>工况时间</td><td>直接</td><td>Snapshot.time</td><td>本地整点</td></tr><tr><td><a href="#ref-02">02</a></td><td>5</td><td>东山水位 (m)</td><td>直接</td><td>Snapshot.reading → Reading.value / metric → dsZ</td><td>指标见实例。开孔为整数孔数，水位差为闸上减闸下，单位见原列。</td></tr><tr><td><a href="#ref-02">02</a></td><td>6</td><td>3小时涨幅 (m)</td><td>直接</td><td>Snapshot.reading → Reading.value / metric → dsRise</td><td>指标见实例。开孔为整数孔数，水位差为闸上减闸下，单位见原列。</td></tr><tr><td><a href="#ref-02">02</a></td><td>7</td><td>武定门闸上 (m)</td><td>直接</td><td>Snapshot.reading → Reading.value / metric → WDUp</td><td>指标见实例。开孔为整数孔数，水位差为闸上减闸下，单位见原列。</td></tr><tr><td><a href="#ref-02">02</a></td><td>8</td><td>武定门闸下 (m)</td><td>直接</td><td>Snapshot.reading → Reading.value / metric → WDDown</td><td>指标见实例。开孔为整数孔数，水位差为闸上减闸下，单位见原列。</td></tr><tr><td><a href="#ref-02">02</a></td><td>9</td><td>武定门水位差 (m)</td><td>直接</td><td>Snapshot.reading → Reading.value / metric → WDHead</td><td>指标见实例。开孔为整数孔数，水位差为闸上减闸下，单位见原列。</td></tr><tr><td><a href="#ref-02">02</a></td><td>10</td><td>武定门开孔数</td><td>直接</td><td>Snapshot.reading → Reading.value / metric → WDCount</td><td>指标见实例。开孔为整数孔数，水位差为闸上减闸下，单位见原列。</td></tr><tr><td><a href="#ref-02">02</a></td><td>11</td><td>武定门总过闸流量 (m³/s)</td><td>直接</td><td>Snapshot.reading → Reading.value / metric → WDQ</td><td>指标见实例。开孔为整数孔数，水位差为闸上减闸下，单位见原列。</td></tr><tr><td><a href="#ref-02">02</a></td><td>12</td><td>新河闸上 (m)</td><td>直接</td><td>Snapshot.reading → Reading.value / metric → XHUp</td><td>指标见实例。开孔为整数孔数，水位差为闸上减闸下，单位见原列。</td></tr><tr><td><a href="#ref-02">02</a></td><td>13</td><td>新河闸下 (m)</td><td>直接</td><td>Snapshot.reading → Reading.value / metric → XHDown</td><td>指标见实例。开孔为整数孔数，水位差为闸上减闸下，单位见原列。</td></tr><tr><td><a href="#ref-02">02</a></td><td>14</td><td>新河水位差 (m)</td><td>直接</td><td>Snapshot.reading → Reading.value / metric → XHHead</td><td>指标见实例。开孔为整数孔数，水位差为闸上减闸下，单位见原列。</td></tr><tr><td><a href="#ref-02">02</a></td><td>15</td><td>新河开孔数</td><td>直接</td><td>Snapshot.reading → Reading.value / metric → XHCount</td><td>指标见实例。开孔为整数孔数，水位差为闸上减闸下，单位见原列。</td></tr><tr><td><a href="#ref-02">02</a></td><td>16</td><td>新河总过闸流量 (m³/s)</td><td>直接</td><td>Snapshot.reading → Reading.value / metric → XHQ</td><td>指标见实例。开孔为整数孔数，水位差为闸上减闸下，单位见原列。</td></tr><tr><td><a href="#ref-02">02</a></td><td>17</td><td>武定门闸流量来源</td><td>直接</td><td>WDQ 对应 Reading.method</td><td>原值、估算、规则补零、表载、派生、预报等</td></tr><tr><td><a href="#ref-02">02</a></td><td>18</td><td>武定门闸原来源标签</td><td>直接</td><td>WDQ 对应 Reading.rawTag</td><td>保留估算子类型</td></tr><tr><td><a href="#ref-02">02</a></td><td>19</td><td>武定门闸估值较来源记录更新</td><td>直接</td><td>WDQ 对应 Reading.revised</td><td>相对来源记录</td></tr><tr><td><a href="#ref-02">02</a></td><td>20</td><td>武定门闸流量提示</td><td>直接</td><td>WDQ 对应 Reading.warning</td><td>原样保留待核原因</td></tr><tr><td><a href="#ref-02">02</a></td><td>21</td><td>秦淮新河闸流量来源</td><td>直接</td><td>XHQ 对应 Reading.method</td><td>原值、估算、规则补零、表载、派生、预报等</td></tr><tr><td><a href="#ref-02">02</a></td><td>22</td><td>秦淮新河闸原来源标签</td><td>直接</td><td>XHQ 对应 Reading.rawTag</td><td>保留估算子类型</td></tr><tr><td><a href="#ref-02">02</a></td><td>23</td><td>秦淮新河闸估值较来源记录更新</td><td>直接</td><td>XHQ 对应 Reading.revised</td><td>相对来源记录</td></tr><tr><td><a href="#ref-02">02</a></td><td>24</td><td>秦淮新河闸流量提示</td><td>直接</td><td>XHQ 对应 Reading.warning</td><td>原样保留待核原因</td></tr><tr><td><a href="#ref-02">02</a></td><td>25</td><td>3小时涨幅可连续复算</td><td>直接</td><td>Snapshot.recomputable</td><td>否时不把原涨幅当连续序列复算值。</td></tr><tr><td><a href="#ref-02">02</a></td><td>26</td><td>event_id</td><td>外键</td><td>Snapshot.event → Event IRI</td><td>无变化或无前值留空。</td></tr><tr><td><a href="#ref-02">02</a></td><td>27</td><td>相邻小时武定门变化_孔</td><td>条件</td><td>Event.change → Change.delta / gate → WD</td><td>非零才建变化，零表示孔数未变，段首空表示无可比前值。</td></tr><tr><td><a href="#ref-02">02</a></td><td>28</td><td>相邻小时新河变化_孔</td><td>条件</td><td>Event.change → Change.delta / gate → XH</td><td>非零才建变化，零表示孔数未变，段首空表示无可比前值。</td></tr><tr><td><a href="#ref-02">02</a></td><td>29</td><td>下一工况ID</td><td>外键</td><td>Snapshot.next</td><td>只连接段内相邻整点。</td></tr><tr><td><a href="#ref-02">02</a></td><td>30</td><td>关联案例数</td><td>派生核验</td><td>入向 Step.at 数</td><td>全库计数，子图可能较小。</td></tr><tr><td><a href="#ref-03">03</a></td><td>1</td><td>case_id</td><td>主键</td><td>Case IRI</td><td>保留 CASE_ 前缀。</td></tr><tr><td><a href="#ref-03">03</a></td><td>2</td><td>案例类别</td><td>直接</td><td>Case.caseClass</td><td>典型、特殊补充</td></tr><tr><td><a href="#ref-03">03</a></td><td>3</td><td>调度类型</td><td>直接</td><td>Case.mode</td><td>主动调整、维持运行</td></tr><tr><td><a href="#ref-03">03</a></td><td>4</td><td>segment_id</td><td>派生核验</td><td>Case → reference.segment</td><td>全量图中由引用关系还原，维持案例无首次或末次调整。</td></tr><tr><td><a href="#ref-03">03</a></td><td>5</td><td>开始时间</td><td>派生核验</td><td>Case → 首 Step.at.time</td><td>全量图中由引用关系还原，维持案例无首次或末次调整。</td></tr><tr><td><a href="#ref-03">03</a></td><td>6</td><td>结束时间</td><td>派生核验</td><td>Case → 末 Step.at.time</td><td>全量图中由引用关系还原，维持案例无首次或末次调整。</td></tr><tr><td><a href="#ref-03">03</a></td><td>7</td><td>持续时间_h</td><td>派生核验</td><td>Case → 末时刻 − 首时刻（小时）</td><td>全量图中由引用关系还原，维持案例无首次或末次调整。</td></tr><tr><td><a href="#ref-03">03</a></td><td>8</td><td>工况数量</td><td>派生核验</td><td>Case → Step 数</td><td>全量图中由引用关系还原，维持案例无首次或末次调整。</td></tr><tr><td><a href="#ref-03">03</a></td><td>9</td><td>决策参考时间</td><td>派生核验</td><td>Case → reference.time</td><td>全量图中由引用关系还原，维持案例无首次或末次调整。</td></tr><tr><td><a href="#ref-03">03</a></td><td>10</td><td>参考工况ID</td><td>外键</td><td>Case.reference</td><td>两种时间锚点分开。</td></tr><tr><td><a href="#ref-03">03</a></td><td>11</td><td>参考东山水位_m</td><td>引用核验</td><td>Case.reference → Snapshot.reading → dsZ</td><td>参考时刻特征副本不产生第二条观测。</td></tr><tr><td><a href="#ref-03">03</a></td><td>12</td><td>参考3小时涨幅_m</td><td>引用核验</td><td>Case.reference → Snapshot.reading → dsRise</td><td>参考时刻特征副本不产生第二条观测。</td></tr><tr><td><a href="#ref-03">03</a></td><td>13</td><td>参考武定门闸上_m</td><td>引用核验</td><td>Case.reference → Snapshot.reading → WDUp</td><td>参考时刻特征副本不产生第二条观测。</td></tr><tr><td><a href="#ref-03">03</a></td><td>14</td><td>参考武定门闸下_m</td><td>引用核验</td><td>Case.reference → Snapshot.reading → WDDown</td><td>参考时刻特征副本不产生第二条观测。</td></tr><tr><td><a href="#ref-03">03</a></td><td>15</td><td>参考武定门水位差_m</td><td>引用核验</td><td>Case.reference → Snapshot.reading → WDHead</td><td>参考时刻特征副本不产生第二条观测。</td></tr><tr><td><a href="#ref-03">03</a></td><td>16</td><td>参考新河闸上_m</td><td>引用核验</td><td>Case.reference → Snapshot.reading → XHUp</td><td>参考时刻特征副本不产生第二条观测。</td></tr><tr><td><a href="#ref-03">03</a></td><td>17</td><td>参考新河闸下_m</td><td>引用核验</td><td>Case.reference → Snapshot.reading → XHDown</td><td>参考时刻特征副本不产生第二条观测。</td></tr><tr><td><a href="#ref-03">03</a></td><td>18</td><td>参考新河水位差_m</td><td>引用核验</td><td>Case.reference → Snapshot.reading → XHHead</td><td>参考时刻特征副本不产生第二条观测。</td></tr><tr><td><a href="#ref-03">03</a></td><td>19</td><td>初始武定门开孔数</td><td>引用核验</td><td>Case.reference → Snapshot.reading → WDCount</td><td>参考时刻特征副本不产生第二条观测。</td></tr><tr><td><a href="#ref-03">03</a></td><td>20</td><td>初始新河开孔数</td><td>引用核验</td><td>Case.reference → Snapshot.reading → XHCount</td><td>参考时刻特征副本不产生第二条观测。</td></tr><tr><td><a href="#ref-03">03</a></td><td>21</td><td>调度对象</td><td>派生核验</td><td>Case → 两闸净变化的非零对象，双零为无</td><td>全量图中由引用关系还原，维持案例无首次或末次调整。</td></tr><tr><td><a href="#ref-03">03</a></td><td>22</td><td>调度方向</td><td>直接</td><td>Case.direction</td><td>增开、减开、维持、一增一减</td></tr><tr><td><a href="#ref-03">03</a></td><td>23</td><td>武定门净变化_孔</td><td>派生核验</td><td>Case → baseline.WDCount − reference.WDCount</td><td>全量图中由引用关系还原，维持案例无首次或末次调整。</td></tr><tr><td><a href="#ref-03">03</a></td><td>24</td><td>新河净变化_孔</td><td>派生核验</td><td>Case → baseline.XHCount − reference.XHCount</td><td>全量图中由引用关系还原，维持案例无首次或末次调整。</td></tr><tr><td><a href="#ref-03">03</a></td><td>25</td><td>最终武定门开孔数</td><td>派生核验</td><td>Case → baseline.WDCount</td><td>全量图中由引用关系还原，维持案例无首次或末次调整。</td></tr><tr><td><a href="#ref-03">03</a></td><td>26</td><td>最终新河开孔数</td><td>派生核验</td><td>Case → baseline.XHCount</td><td>全量图中由引用关系还原，维持案例无首次或末次调整。</td></tr><tr><td><a href="#ref-03">03</a></td><td>27</td><td>调整次数</td><td>派生核验</td><td>Case → 归属本次的 Step 数</td><td>全量图中由引用关系还原，维持案例无首次或末次调整。</td></tr><tr><td><a href="#ref-03">03</a></td><td>28</td><td>首次调整时间</td><td>派生核验</td><td>Case → 首个本次 Step.at.time</td><td>全量图中由引用关系还原，维持案例无首次或末次调整。</td></tr><tr><td><a href="#ref-03">03</a></td><td>29</td><td>末次调整时间</td><td>派生核验</td><td>Case → 末个本次 Step.at.time</td><td>全量图中由引用关系还原，维持案例无首次或末次调整。</td></tr><tr><td><a href="#ref-03">03</a></td><td>30</td><td>调整跨度_h</td><td>派生核验</td><td>Case → 末次 − 首次（小时）</td><td>全量图中由引用关系还原，维持案例无首次或末次调整。</td></tr><tr><td><a href="#ref-03">03</a></td><td>31</td><td>调整顺序</td><td>派生核验</td><td>Case → 按 rank 排列各次对象与方向</td><td>全量图中由引用关系还原，维持案例无首次或末次调整。</td></tr><tr><td><a href="#ref-03">03</a></td><td>32</td><td>开孔序列_武定门_新河</td><td>派生核验</td><td>Case → 参考和各次本次调整后的 WDCount、XHCount</td><td>全量图中由引用关系还原，维持案例无首次或末次调整。</td></tr><tr><td><a href="#ref-03">03</a></td><td>33</td><td>观察基准时间</td><td>派生核验</td><td>Case → baseline.time</td><td>全量图中由引用关系还原，维持案例无首次或末次调整。</td></tr><tr><td><a href="#ref-03">03</a></td><td>34</td><td>观察基准工况ID</td><td>外键</td><td>Case.baseline</td><td>两种时间锚点分开。</td></tr><tr><td><a href="#ref-03">03</a></td><td>35</td><td>后1h观测状态</td><td>直接</td><td>Case.follow → FollowUp[horizon=1].availability</td><td>基准为观察基准，非参考。后6h另有调整时只保留时距、状态。</td></tr><tr><td><a href="#ref-03">03</a></td><td>36</td><td>后1h工况ID</td><td>外键</td><td>Case.follow → FollowUp[horizon=1].end</td><td>基准为观察基准，非参考。后6h另有调整时只保留时距、状态。</td></tr><tr><td><a href="#ref-03">03</a></td><td>37</td><td>后1h东山水位变化_m</td><td>直接</td><td>Case.follow → FollowUp[horizon=1].dz</td><td>基准为观察基准，非参考。后6h另有调整时只保留时距、状态。</td></tr><tr><td><a href="#ref-03">03</a></td><td>38</td><td>后1h武定门水位差变化_m</td><td>直接</td><td>Case.follow → FollowUp[horizon=1].wdHead</td><td>基准为观察基准，非参考。后6h另有调整时只保留时距、状态。</td></tr><tr><td><a href="#ref-03">03</a></td><td>39</td><td>后1h新河水位差变化_m</td><td>直接</td><td>Case.follow → FollowUp[horizon=1].xhHead</td><td>基准为观察基准，非参考。后6h另有调整时只保留时距、状态。</td></tr><tr><td><a href="#ref-03">03</a></td><td>40</td><td>后1h武定门流量变化_m3s</td><td>直接</td><td>Case.follow → FollowUp[horizon=1].wdFlow</td><td>基准为观察基准，非参考。后6h另有调整时只保留时距、状态。</td></tr><tr><td><a href="#ref-03">03</a></td><td>41</td><td>后1h新河流量变化_m3s</td><td>直接</td><td>Case.follow → FollowUp[horizon=1].xhFlow</td><td>基准为观察基准，非参考。后6h另有调整时只保留时距、状态。</td></tr><tr><td><a href="#ref-03">03</a></td><td>42</td><td>后3h观测状态</td><td>直接</td><td>Case.follow → FollowUp[horizon=3].availability</td><td>基准为观察基准，非参考。后6h另有调整时只保留时距、状态。</td></tr><tr><td><a href="#ref-03">03</a></td><td>43</td><td>后3h工况ID</td><td>外键</td><td>Case.follow → FollowUp[horizon=3].end</td><td>基准为观察基准，非参考。后6h另有调整时只保留时距、状态。</td></tr><tr><td><a href="#ref-03">03</a></td><td>44</td><td>后3h东山水位变化_m</td><td>直接</td><td>Case.follow → FollowUp[horizon=3].dz</td><td>基准为观察基准，非参考。后6h另有调整时只保留时距、状态。</td></tr><tr><td><a href="#ref-03">03</a></td><td>45</td><td>后3h武定门水位差变化_m</td><td>直接</td><td>Case.follow → FollowUp[horizon=3].wdHead</td><td>基准为观察基准，非参考。后6h另有调整时只保留时距、状态。</td></tr><tr><td><a href="#ref-03">03</a></td><td>46</td><td>后3h新河水位差变化_m</td><td>直接</td><td>Case.follow → FollowUp[horizon=3].xhHead</td><td>基准为观察基准，非参考。后6h另有调整时只保留时距、状态。</td></tr><tr><td><a href="#ref-03">03</a></td><td>47</td><td>后3h武定门流量变化_m3s</td><td>直接</td><td>Case.follow → FollowUp[horizon=3].wdFlow</td><td>基准为观察基准，非参考。后6h另有调整时只保留时距、状态。</td></tr><tr><td><a href="#ref-03">03</a></td><td>48</td><td>后3h新河流量变化_m3s</td><td>直接</td><td>Case.follow → FollowUp[horizon=3].xhFlow</td><td>基准为观察基准，非参考。后6h另有调整时只保留时距、状态。</td></tr><tr><td><a href="#ref-03">03</a></td><td>49</td><td>后6h观测状态</td><td>直接</td><td>Case.follow → FollowUp[horizon=6].availability</td><td>基准为观察基准，非参考。后6h另有调整时只保留时距、状态。</td></tr><tr><td><a href="#ref-03">03</a></td><td>50</td><td>后6h工况ID</td><td>外键</td><td>Case.follow → FollowUp[horizon=6].end</td><td>基准为观察基准，非参考。后6h另有调整时只保留时距、状态。</td></tr><tr><td><a href="#ref-03">03</a></td><td>51</td><td>后6h东山水位变化_m</td><td>直接</td><td>Case.follow → FollowUp[horizon=6].dz</td><td>基准为观察基准，非参考。后6h另有调整时只保留时距、状态。</td></tr><tr><td><a href="#ref-03">03</a></td><td>52</td><td>后6h武定门水位差变化_m</td><td>直接</td><td>Case.follow → FollowUp[horizon=6].wdHead</td><td>基准为观察基准，非参考。后6h另有调整时只保留时距、状态。</td></tr><tr><td><a href="#ref-03">03</a></td><td>53</td><td>后6h新河水位差变化_m</td><td>直接</td><td>Case.follow → FollowUp[horizon=6].xhHead</td><td>基准为观察基准，非参考。后6h另有调整时只保留时距、状态。</td></tr><tr><td><a href="#ref-03">03</a></td><td>54</td><td>后6h武定门流量变化_m3s</td><td>直接</td><td>Case.follow → FollowUp[horizon=6].wdFlow</td><td>基准为观察基准，非参考。后6h另有调整时只保留时距、状态。</td></tr><tr><td><a href="#ref-03">03</a></td><td>55</td><td>后6h新河流量变化_m3s</td><td>直接</td><td>Case.follow → FollowUp[horizon=6].xhFlow</td><td>基准为观察基准，非参考。后6h另有调整时只保留时距、状态。</td></tr><tr><td><a href="#ref-03">03</a></td><td>56</td><td>补充入选原因</td><td>直接</td><td>Case.reason</td><td>过程筛选说明</td></tr><tr><td><a href="#ref-03">03</a></td><td>57</td><td>主窗口时间连续</td><td>派生核验</td><td>Case → 主窗口全部相邻工况由 next 连接</td><td>全量图中由引用关系还原，维持案例无首次或末次调整。</td></tr><tr><td><a href="#ref-03">03</a></td><td>58</td><td>调整期间反转指标</td><td>直接</td><td>Case.reversal</td><td>原文指标名称</td></tr><tr><td><a href="#ref-03">03</a></td><td>59</td><td>维持期复合水情</td><td>直接</td><td>Case.mixed</td><td>维持案例适用</td></tr><tr><td><a href="#ref-03">03</a></td><td>60</td><td>调度前3h有其他调整</td><td>直接</td><td>Case.preOther</td><td>参考前3小时</td></tr><tr><td><a href="#ref-03">03</a></td><td>61</td><td>调度后3h有其他调整</td><td>直接</td><td>Case.postOther</td><td>基准后3小时</td></tr><tr><td><a href="#ref-03">03</a></td><td>62</td><td>与其他案例重叠</td><td>派生核验</td><td>Case → 是否共享 Step.at</td><td>全量图中由引用关系还原，维持案例无首次或末次调整。</td></tr><tr><td><a href="#ref-03">03</a></td><td>63</td><td>重叠案例ID</td><td>派生核验</td><td>Case → 按共享 Step.at 收集其他案ID，去重，分隔符 |</td><td>全量图中由引用关系还原，维持案例无首次或末次调整。</td></tr><tr><td><a href="#ref-03">03</a></td><td>64</td><td>主窗口流量待核</td><td>直接</td><td>Case.warningFlow</td><td>主窗口内有提示</td></tr><tr><td><a href="#ref-03">03</a></td><td>65</td><td>参考武定门闸流量来源</td><td>引用核验</td><td>Case.reference → WDQ.method</td><td>与工况的流量来源一致。</td></tr><tr><td><a href="#ref-03">03</a></td><td>66</td><td>武定门闸主窗口流量原值数</td><td>派生核验</td><td>Case.step.at → WDQ.method = 原值</td><td>按本案主窗口计数，排除窗口外后续读数。</td></tr><tr><td><a href="#ref-03">03</a></td><td>67</td><td>武定门闸主窗口流量估算数</td><td>派生核验</td><td>Case.step.at → WDQ.method = 估算</td><td>按本案主窗口计数，排除窗口外后续读数。</td></tr><tr><td><a href="#ref-03">03</a></td><td>68</td><td>武定门闸主窗口流量规则补零数</td><td>派生核验</td><td>Case.step.at → WDQ.method = 规则补零</td><td>按本案主窗口计数，排除窗口外后续读数。</td></tr><tr><td><a href="#ref-03">03</a></td><td>69</td><td>参考秦淮新河闸流量来源</td><td>引用核验</td><td>Case.reference → XHQ.method</td><td>与工况的流量来源一致。</td></tr><tr><td><a href="#ref-03">03</a></td><td>70</td><td>秦淮新河闸主窗口流量原值数</td><td>派生核验</td><td>Case.step.at → XHQ.method = 原值</td><td>按本案主窗口计数，排除窗口外后续读数。</td></tr><tr><td><a href="#ref-03">03</a></td><td>71</td><td>秦淮新河闸主窗口流量估算数</td><td>派生核验</td><td>Case.step.at → XHQ.method = 估算</td><td>按本案主窗口计数，排除窗口外后续读数。</td></tr><tr><td><a href="#ref-03">03</a></td><td>72</td><td>秦淮新河闸主窗口流量规则补零数</td><td>派生核验</td><td>Case.step.at → XHQ.method = 规则补零</td><td>按本案主窗口计数，排除窗口外后续读数。</td></tr><tr><td><a href="#ref-04">04</a></td><td>1</td><td>case_id</td><td>外键</td><td>Case.step</td><td>Step 主键由案、时刻组成，同一工况可反复引用。</td></tr><tr><td><a href="#ref-04">04</a></td><td>2</td><td>condition_id</td><td>外键</td><td>Step.at</td><td>Step 主键由案、时刻组成，同一工况可反复引用。</td></tr><tr><td><a href="#ref-04">04</a></td><td>3</td><td>时序编号</td><td>直接</td><td>Step.ordinal</td><td>Step 主键由案、时刻组成，同一工况可反复引用。</td></tr><tr><td><a href="#ref-04">04</a></td><td>4</td><td>工况时间</td><td>引用核验</td><td>Step.at.time</td><td>Step 主键由案、时刻组成，同一工况可反复引用。</td></tr><tr><td><a href="#ref-04">04</a></td><td>5</td><td>关系类型</td><td>直接</td><td>Step.role</td><td>Step 主键由案、时刻组成，同一工况可反复引用。</td></tr><tr><td><a href="#ref-04">04</a></td><td>6</td><td>相对参考时刻_h</td><td>直接</td><td>Step.dr</td><td>Step 主键由案、时刻组成，同一工况可反复引用。</td></tr><tr><td><a href="#ref-04">04</a></td><td>7</td><td>相对观察基准_h</td><td>直接</td><td>Step.db</td><td>Step 主键由案、时刻组成，同一工况可反复引用。</td></tr><tr><td><a href="#ref-04">04</a></td><td>8</td><td>event_id</td><td>外键</td><td>Step.involves</td><td>Step 主键由案、时刻组成，同一工况可反复引用。</td></tr><tr><td><a href="#ref-04">04</a></td><td>9</td><td>事件归属</td><td>直接</td><td>Step.membership</td><td>Step 主键由案、时刻组成，同一工况可反复引用。</td></tr><tr><td><a href="#ref-04">04</a></td><td>10</td><td>本次调整序号</td><td>直接</td><td>Step.rank</td><td>仅本次调整填写。无变化的闸还原为0。</td></tr><tr><td><a href="#ref-04">04</a></td><td>11</td><td>本次调整对象</td><td>派生核验</td><td>Event.change.gate</td><td>仅本次调整填写。无变化的闸还原为0。</td></tr><tr><td><a href="#ref-04">04</a></td><td>12</td><td>本次调整方向</td><td>派生核验</td><td>Event.change.delta 的符号组合</td><td>仅本次调整填写。无变化的闸还原为0。</td></tr><tr><td><a href="#ref-04">04</a></td><td>13</td><td>本次武定门变化_孔</td><td>派生核验</td><td>Change[WD].delta</td><td>仅本次调整填写。无变化的闸还原为0。</td></tr><tr><td><a href="#ref-04">04</a></td><td>14</td><td>本次新河变化_孔</td><td>派生核验</td><td>Change[XH].delta</td><td>仅本次调整填写。无变化的闸还原为0。</td></tr></tbody></table></div></article><article id="files"><h1>文件索引</h1><p>点击文件名查看本地原件。01–47 来自 information，M 表示加工溯源，L 表示方法参考。　<a href="%E9%99%84%E8%A1%A8/%E6%96%87%E4%BB%B6%E7%B4%A2%E5%BC%95.csv">打开 CSV</a></p><div class="filter"><input type="search" placeholder="输入中文、英文标识或文件编号筛选" aria-label="筛选文件索引"><output>53 条</output></div><div class="wrap"><table><thead><tr><th>编号</th><th>文件及相对路径</th><th>用途</th><th>可核查位置</th><th>同件归并</th></tr></thead><tbody><tr id="ref-01"><td>01</td><td><a href="../../information/%E5%8D%97%E4%BA%AC%E6%B0%B4%E7%B3%BB.jpg">南京水系.jpg</a><small>information</small></td><td>空间辅助</td><td>南京城区两口位置，不据图定流向</td><td>—</td></tr><tr id="ref-02"><td>02</td><td><a href="../../information/%E5%8E%86%E5%8F%B2%E5%B7%A5%E5%86%B5%E8%A1%A8.csv">历史工况表.csv</a><small>information</small></td><td>主数据</td><td>condition_id，全部时刻、原表行号、流量质量、相邻变化</td><td>—</td></tr><tr id="ref-03"><td>03</td><td><a href="../../information/%E5%8E%86%E5%8F%B2%E8%B0%83%E5%BA%A6%E6%A1%88%E4%BE%8B%E8%A1%A8.csv">历史调度案例表.csv</a><small>information</small></td><td>主数据</td><td>case_id，参考与基准、案例摘要、后续读数</td><td>—</td></tr><tr id="ref-04"><td>04</td><td><a href="../../information/%E6%A1%88%E4%BE%8B%E5%B7%A5%E5%86%B5%E5%85%B3%E8%81%94%E8%A1%A8.csv">案例工况关联表.csv</a><small>information</small></td><td>主数据</td><td>case_id + condition_id，阶段与事件归属</td><td>—</td></tr><tr id="ref-05"><td>05</td><td><a href="../../information/%E6%AD%A6%E5%AE%9A%E9%97%A8%E9%97%B8.pdf">武定门闸.pdf</a><small>information</small></td><td>工程文献</td><td>刊59页引言、60页图1、61页§3.4。按版面核6孔</td><td>—</td></tr><tr id="ref-06"><td>06</td><td><a href="../../information/%E6%B0%B4%E9%97%B8%E8%BF%90%E8%A1%8C%E7%AE%A1%E7%90%86%E5%8A%9E%E6%B3%95.docx">水闸运行管理办法.docx</a><small>information</small></td><td>内容复本</td><td>与42同一规章，转载日期不作为新版本</td><td>—</td></tr><tr id="ref-07"><td>07</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E6%B5%81%E5%9F%9F%E5%9B%BE.jpg">秦淮河流域图.jpg</a><small>information</small></td><td>空间辅助</td><td>左上东山与两出口，地图不证明传播时间</td><td>—</td></tr><tr id="ref-08"><td>08</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E7%9B%B8%E5%85%B3%E6%95%B0%E6%8D%AE/02-2022%E5%B9%B4%E5%BA%A6%E6%B1%9F%E8%8B%8F%E7%9C%81%E7%A7%A6%E6%B7%AE%E6%B2%B3%E8%B6%85%E6%A0%87%E5%87%86%E6%B4%AA%E6%B0%B4%E9%98%B2%E5%BE%A1%E9%A2%84%E6%A1%880831.pdf">02-2022年度江苏省秦淮河超标准洪水防御预案0831.pdf</a><small>information\秦淮河相关数据</small></td><td>年度预案</td><td>正文1–2页范围与启用、5页预警、6页常规调度、17页权限、19页高程</td><td>—</td></tr><tr id="ref-09"><td>09</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E7%9B%B8%E5%85%B3%E6%95%B0%E6%8D%AE/2-2023%E5%B9%B4%E8%B0%83%E5%BA%A6%E8%BF%87%E7%A8%8B/20230617-%E4%B8%80%E9%98%B6%E6%AE%B5-%E7%A7%A6%E6%B7%AE%E6%B2%B3%E6%B5%81%E5%9F%9F%E8%B0%83%E5%BA%A6%E8%BF%87%E7%A8%8B.svg">20230617-一阶段-秦淮河流域调度过程.svg</a><small>information\秦淮河相关数据\2-2023年调度过程</small></td><td>过程参考</td><td>SvgjsText1046、1074，孔数相同开高不同</td><td>—</td></tr><tr id="ref-10"><td>10</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E7%9B%B8%E5%85%B3%E6%95%B0%E6%8D%AE/2-2023%E5%B9%B4%E8%B0%83%E5%BA%A6%E8%BF%87%E7%A8%8B/20230715-%E4%BA%8C%E9%98%B6%E6%AE%B5-%E7%A7%A6%E6%B7%AE%E6%B2%B3%E6%B5%81%E5%9F%9F%E8%B0%83%E5%BA%A6%E8%BF%87%E7%A8%8B-.svg">20230715-二阶段-秦淮河流域调度过程-.svg</a><small>information\秦淮河相关数据\2-2023年调度过程</small></td><td>过程参考</td><td>SvgjsText1091、1169、1190，分报告、通知、建议</td><td>—</td></tr><tr id="ref-11"><td>11</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E7%9B%B8%E5%85%B3%E6%95%B0%E6%8D%AE/2-2023%E5%B9%B4%E8%B0%83%E5%BA%A6%E8%BF%87%E7%A8%8B/20230718-%E4%B8%89%E9%98%B6%E6%AE%B5-%E7%A7%A6%E6%B7%AE%E6%B2%B3%E6%B5%81%E5%9F%9F%C2%A0%E8%B0%83%E5%BA%A6%E8%BF%87%E7%A8%8B.svg">20230718-三阶段-秦淮河流域 调度过程.svg</a><small>information\秦淮河相关数据\2-2023年调度过程</small></td><td>过程参考</td><td>SvgjsText1042，约值与上下游平衡</td><td>—</td></tr><tr id="ref-12"><td>12</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E7%9B%B8%E5%85%B3%E6%95%B0%E6%8D%AE/2-2023%E5%B9%B4%E8%B0%83%E5%BA%A6%E8%BF%87%E7%A8%8B/20230822-%E5%9B%9B%E9%98%B6%E6%AE%B5-%E7%A7%A6%E6%B7%AE%E6%B2%B3%E6%B5%81%E5%9F%9F%C2%A0%E8%B0%83%E5%BA%A6%E8%BF%87%E7%A8%8B.svg">20230822-四阶段-秦淮河流域 调度过程.svg</a><small>information\秦淮河相关数据\2-2023年调度过程</small></td><td>待核</td><td>标题与正文日期不一致，禁止自动对齐</td><td>—</td></tr><tr id="ref-13"><td>13</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E7%9B%B8%E5%85%B3%E6%95%B0%E6%8D%AE/%E6%89%A7%E8%A1%8C%E7%9A%84%E8%B0%83%E5%BA%A6%E8%A7%84%E5%88%99.jpg">执行的调度规则.jpg</a><small>information\秦淮河相关数据</small></td><td>候选规则</td><td>上中下三个分支，未来三天最高水位，来源与边界待核</td><td>—</td></tr><tr id="ref-14"><td>14</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E7%9B%B8%E5%85%B3%E6%95%B0%E6%8D%AE/%E6%AD%A6%E5%AE%9A%E9%97%A8%E9%97%B8%E5%8E%86%E5%8F%B2%E5%B7%A5%E6%83%85.xlsx">武定门闸历史工情.xlsx</a><small>information\秦淮河相关数据</small></td><td>逐孔核验</td><td>同名表 A:H，站点编号为设备侧编码，开高单位待核</td><td>—</td></tr><tr id="ref-15"><td>15</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E7%9B%B8%E5%85%B3%E6%95%B0%E6%8D%AE/%E6%AD%A6%E5%AE%9A%E9%97%A8%E9%97%B8%E5%8E%86%E5%8F%B2%E6%B0%B4%E6%83%85.csv">武定门闸历史水情.csv</a><small>information\秦淮河相关数据</small></td><td>水情核验</td><td>STCD 62702451，按 TM 核 UPZ、DWZ、TGTQ，保留源行</td><td>—</td></tr><tr id="ref-16"><td>16</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E7%9B%B8%E5%85%B3%E6%95%B0%E6%8D%AE/%E7%A7%A6%E6%B7%AE%E6%96%B0%E6%B2%B3%E9%97%B8%E5%8E%86%E5%8F%B2%E5%B7%A5%E6%83%85.xlsx">秦淮新河闸历史工情.xlsx</a><small>information\秦淮河相关数据</small></td><td>逐孔核验</td><td>同名表 A:H，禁止直接汇总各孔流量列</td><td>—</td></tr><tr id="ref-17"><td>17</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E7%9B%B8%E5%85%B3%E6%95%B0%E6%8D%AE/%E7%A7%A6%E6%B7%AE%E6%96%B0%E6%B2%B3%E9%97%B8%E5%8E%86%E5%8F%B2%E6%B0%B4%E6%83%85.csv">秦淮新河闸历史水情.csv</a><small>information\秦淮河相关数据</small></td><td>水情核验</td><td>STCD 62702400，按 TM 保留同刻多记录</td><td>—</td></tr><tr id="ref-18"><td>18</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E7%9B%B8%E5%85%B3%E6%95%B0%E6%8D%AE/%E7%AB%99%E7%82%B9%2B%E6%B0%B4%E9%9B%A8%E6%83%85/%E5%A0%B0%E9%97%B8%E6%B0%B4%E6%83%85.csv">堰闸水情.csv</a><small>information\秦淮河相关数据\站点+水雨情</small></td><td>外部时段</td><td>STCD/TM/UPZ/DWZ/TGTQ，非本批两闸同年来源</td><td>—</td></tr><tr id="ref-19"><td>19</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E7%9B%B8%E5%85%B3%E6%95%B0%E6%8D%AE/%E7%AB%99%E7%82%B9%2B%E6%B0%B4%E9%9B%A8%E6%83%85/%E6%B0%B4%E5%BA%93%E6%B0%B4%E6%83%85.csv">水库水情.csv</a><small>information\秦淮河相关数据\站点+水雨情</small></td><td>范围外</td><td>本版不建水库调度对象</td><td>—</td></tr><tr id="ref-20"><td>20</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E7%9B%B8%E5%85%B3%E6%95%B0%E6%8D%AE/%E7%AB%99%E7%82%B9%2B%E6%B0%B4%E9%9B%A8%E6%83%85/%E6%B2%B3%E9%81%93%E6%B0%B4%E6%83%85.csv">河道水情.csv</a><small>information\秦淮河相关数据\站点+水雨情</small></td><td>外部时段</td><td>东山 STCD 62702350 的 TM、Z，不含案例年</td><td>—</td></tr><tr id="ref-21"><td>21</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E7%9B%B8%E5%85%B3%E6%95%B0%E6%8D%AE/%E7%AB%99%E7%82%B9%2B%E6%B0%B4%E9%9B%A8%E6%83%85/%E6%B3%B5%E7%AB%99%E6%B0%B4%E6%83%85.csv">泵站水情.csv</a><small>information\秦淮河相关数据\站点+水雨情</small></td><td>范围外</td><td>不把泵站流量当闸流量</td><td>—</td></tr><tr id="ref-22"><td>22</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E7%9B%B8%E5%85%B3%E6%95%B0%E6%8D%AE/%E7%AB%99%E7%82%B9%2B%E6%B0%B4%E9%9B%A8%E6%83%85/%E6%BD%AE%E4%BD%8D%E6%B0%B4%E6%83%85.csv">潮位水情.csv</a><small>information\秦淮河相关数据\站点+水雨情</small></td><td>外部时段</td><td>南京 60116200 的 TM、TDZ，无案例期同步潮位</td><td>—</td></tr><tr id="ref-23"><td>23</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E7%9B%B8%E5%85%B3%E6%95%B0%E6%8D%AE/%E7%AB%99%E7%82%B9%2B%E6%B0%B4%E9%9B%A8%E6%83%85/%E7%AB%99%E7%82%B9.csv">站点.csv</a><small>information\秦淮河相关数据\站点+水雨情</small></td><td>主数据</td><td>STCD、STNM、STTP、RVNM、DTMNM、LGTD、LTTD、alias</td><td>—</td></tr><tr id="ref-24"><td>24</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E7%9B%B8%E5%85%B3%E6%95%B0%E6%8D%AE/%E7%AB%99%E7%82%B9%2B%E6%B0%B4%E9%9B%A8%E6%83%85/%E9%9B%A8%E6%83%85.csv">雨情.csv</a><small>information\秦淮河相关数据\站点+水雨情</small></td><td>外部时段</td><td>TM、DRP、INTV，实测降雨不代替预报</td><td>—</td></tr><tr id="ref-25"><td>25</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/02_%E6%B0%B4%E9%97%B8%E6%8A%80%E6%9C%AF%E7%AE%A1%E7%90%86%E8%A7%84%E7%A8%8B_SLT75-2024.pdf">02_水闸技术管理规程_SLT75-2024.pdf</a><small>information\秦淮河补充资料</small></td><td>复本</td><td>同44</td><td>44</td></tr><tr id="ref-26"><td>26</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/03_%E6%B1%9F%E8%8B%8F%E6%B0%B4%E9%97%B8%E5%B7%A5%E7%A8%8B%E7%AE%A1%E7%90%86%E8%A7%84%E7%A8%8B_DB32T3259-2017_%E5%A4%87%E6%A1%88%E9%A1%B5.html">03_江苏水闸工程管理规程_DB32T3259-2017_备案页.html</a><small>information\秦淮河补充资料</small></td><td>线索</td><td>备案页不作为条文</td><td>—</td></tr><tr id="ref-27"><td>27</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/04_%E5%AE%9E%E6%97%B6%E5%B7%A5%E6%83%85%E6%95%B0%E6%8D%AE%E5%BA%93%E8%A1%A8%E7%BB%93%E6%9E%84%E5%8F%8A%E6%A0%87%E8%AF%86%E7%AC%A6_SL577-2013_%E5%A4%87%E6%A1%88%E9%A1%B5.html">04_实时工情数据库表结构及标识符_SL577-2013_备案页.html</a><small>information\秦淮河补充资料</small></td><td>线索</td><td>备案页不作为字段字典</td><td>—</td></tr><tr id="ref-28"><td>28</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/13_%E7%A7%A6%E6%B7%AE%E6%96%B0%E6%B2%B3%E6%B0%B4%E5%88%A9%E6%9E%A2%E7%BA%BD_%E7%AE%A1%E7%90%86%E5%A4%84%E5%B7%A5%E7%A8%8B%E7%AE%80%E4%BB%8B.html">13_秦淮新河水利枢纽_管理处工程简介.html</a><small>information\秦淮河补充资料</small></td><td>复本</td><td>同41</td><td>41</td></tr><tr id="ref-29"><td>29</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/14_%E6%AD%A6%E5%AE%9A%E9%97%A8%E8%8A%82%E5%88%B6%E9%97%B8_%E7%AE%A1%E7%90%86%E5%A4%84%E5%B7%A5%E7%A8%8B%E7%AE%80%E4%BB%8B.html">14_武定门节制闸_管理处工程简介.html</a><small>information\秦淮河补充资料</small></td><td>复本</td><td>同40</td><td>40</td></tr><tr id="ref-30"><td>30</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/15_%E6%B0%B4%E6%96%87%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99%E6%95%B0%E6%8D%AE%E5%BA%93%E8%A1%A8%E7%BB%93%E6%9E%84%E4%B8%8E%E6%A0%87%E8%AF%86%E7%AC%A6_DB32T5340-2026.pdf">15_水文原始资料数据库表结构与标识符_DB32T5340-2026.pdf</a><small>information\秦淮河补充资料</small></td><td>复本</td><td>同43</td><td>43</td></tr><tr id="ref-31"><td>31</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/18_%E6%B0%B4%E5%88%A9%E9%83%A8%E6%B0%B4%E9%97%B8%E8%BF%90%E8%A1%8C%E7%AE%A1%E7%90%86%E5%8A%9E%E6%B3%95_%E6%B0%B4%E8%BF%90%E7%AE%A12023-135.html">18_水利部水闸运行管理办法_水运管2023-135.html</a><small>information\秦淮河补充资料</small></td><td>复本</td><td>同42</td><td>42</td></tr><tr id="ref-32"><td>32</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/2023%E5%B8%82%E9%98%B2%E6%B1%9B%E5%BA%94%E6%80%A5%E9%A2%84%E6%A1%88%E7%AD%895%E4%B8%AA%E9%A2%84%E6%A1%88%E6%96%B9%E6%A1%88%E7%9A%84%E9%80%9A%E7%9F%A5.doc">2023市防汛应急预案等5个预案方案的通知.doc</a><small>information\秦淮河补充资料</small></td><td>市级方案</td><td>宁政办发〔2023〕20号，《南京市防御洪水方案》§3.3（6）、§5.1、§5.3</td><td>—</td></tr><tr id="ref-33"><td>33</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/2024%E5%B8%82%E9%98%B2%E6%B1%9B%E5%BA%94%E6%80%A5%E9%A2%84%E6%A1%88%E7%AD%895%E4%B8%AA%E9%A2%84%E6%A1%88%E6%96%B9%E6%A1%88%E7%9A%84%E9%80%9A%E7%9F%A5.doc">2024市防汛应急预案等5个预案方案的通知.doc</a><small>information\秦淮河补充资料</small></td><td>复本</td><td>同32，未取得独立2024版本</td><td>32</td></tr><tr id="ref-34"><td>34</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/20_%E6%B0%B4%E5%88%A9%E5%B7%A5%E7%A8%8B%E5%B7%A5%E6%83%85%E9%87%87%E9%9B%86%E8%A7%84%E8%8C%83_DB32T5342-2026_%E5%A4%87%E6%A1%88%E9%A1%B5.html">20_水利工程工情采集规范_DB32T5342-2026_备案页.html</a><small>information\秦淮河补充资料</small></td><td>线索</td><td>备案页不作为字段字典</td><td>—</td></tr><tr id="ref-35"><td>35</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/%E4%B8%8B%E8%BD%BD%E6%A0%B8%E9%AA%8C.json">下载核验.json</a><small>information\秦淮河补充资料</small></td><td>溯源</td><td>仅核验下载信息</td><td>—</td></tr><tr id="ref-36"><td>36</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/%E5%B8%82%E7%AA%81%E5%8F%91%E7%8E%AF%E5%A2%83%E4%BA%8B%E4%BB%B6%E7%AD%8924%E4%B8%AA%E5%BA%94%E6%80%A5%E9%A2%84%E6%A1%88%E7%9A%84%E9%80%9A%E7%9F%A5.doc">市突发环境事件等24个应急预案的通知.doc</a><small>information\秦淮河补充资料</small></td><td>复本</td><td>同47</td><td>47</td></tr><tr id="ref-37"><td>37</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/%E6%9D%A5%E6%BA%90%E5%8F%B0%E8%B4%A6.txt">来源台账.txt</a><small>information\秦淮河补充资料</small></td><td>溯源</td><td>数据字典、预报时点等缺项，台账日期早于部分补件</td><td>—</td></tr><tr id="ref-38"><td>38</td><td><a href="../../information/%E7%A7%A6%E6%B7%AE%E6%B2%B3%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/%E7%9C%81%E6%94%BF%E5%BA%9C%E5%8A%9E%E5%85%AC%E5%8E%85%E5%85%B3%E4%BA%8E%E5%8D%B0%E5%8F%91%E6%B1%9F%E8%8B%8F%E7%9C%81%E2%80%9C%E5%8D%81%E5%9B%9B%E4%BA%94%E2%80%9D%E6%B0%B4%E5%88%A9%E5%8F%91%E5%B1%95%E8%A7%84%E5%88%92%E7%9A%84%E9%80%9A%E7%9F%A5%EF%BC%88%E8%8B%8F%E6%94%BF%E5%8A%9E%E5%8F%91%E3%80%942021%E3%80%9553%E5%8F%B7%EF%BC%89.pdf">省政府办公厅关于印发江苏省“十四五”水利发展规划的通知（苏政办发〔2021〕53号）.pdf</a><small>information\秦淮河补充资料</small></td><td>复本</td><td>同46</td><td>46</td></tr><tr id="ref-39"><td>39</td><td><a href="../../information/%E7%BB%9F%E7%AD%B9%E9%98%B2%E6%B4%AA%E3%80%81%E4%BE%9B%E6%B0%B4%E3%80%81%E7%94%9F%E6%80%81%E7%9A%84%E6%B5%81%E5%9F%9F%E6%B0%B4%E8%B5%84%E6%BA%90%E7%B3%BB%E7%BB%9F%E4%BC%98%E5%8C%96%E8%B0%83%E5%BA%A6%E7%A0%94%E7%A9%B6_%E6%9D%A8%E5%AD%90%E6%A1%90.pdf">统筹防洪、供水、生态的流域水资源系统优化调度研究_杨子桐.pdf</a><small>information</small></td><td>研究方案</td><td>杨子桐等，刊77页§3.4及图7，只作研究性条件与方案</td><td>—</td></tr><tr id="ref-40"><td>40</td><td><a href="../../information/%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/%E5%B7%A5%E7%A8%8B%E8%B5%84%E6%96%99/%E6%AD%A6%E5%AE%9A%E9%97%A8%E8%8A%82%E5%88%B6%E9%97%B8_%E7%AE%A1%E7%90%86%E5%A4%84%E5%B7%A5%E7%A8%8B%E7%AE%80%E4%BB%8B.html">武定门节制闸_管理处工程简介.html</a><small>information\补充资料\工程资料</small></td><td>工程资料</td><td>2019-02-19 正文首段、图注，建设时间、任务、别称</td><td>—</td></tr><tr id="ref-41"><td>41</td><td><a href="../../information/%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/%E5%B7%A5%E7%A8%8B%E8%B5%84%E6%96%99/%E7%A7%A6%E6%B7%AE%E6%96%B0%E6%B2%B3%E6%B0%B4%E5%88%A9%E6%9E%A2%E7%BA%BD_%E7%AE%A1%E7%90%86%E5%A4%84%E5%B7%A5%E7%A8%8B%E7%AE%80%E4%BB%8B.html">秦淮新河水利枢纽_管理处工程简介.html</a><small>information\补充资料\工程资料</small></td><td>工程资料</td><td>2019-04-28 正文首段，枢纽组成及闸参数</td><td>—</td></tr><tr id="ref-42"><td>42</td><td><a href="../../information/%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/%E6%8A%80%E6%9C%AF%E4%BE%9D%E6%8D%AE/%E6%B0%B4%E5%88%A9%E9%83%A8%E6%B0%B4%E9%97%B8%E8%BF%90%E8%A1%8C%E7%AE%A1%E7%90%86%E5%8A%9E%E6%B3%95_%E6%B0%B4%E8%BF%90%E7%AE%A12023-135.html">水利部水闸运行管理办法_水运管2023-135.html</a><small>information\补充资料\技术依据</small></td><td>管理依据</td><td>下半《水闸运行管理办法》16–18、22条，区分批准方案、指令、操作记录</td><td>—</td></tr><tr id="ref-43"><td>43</td><td><a href="../../information/%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/%E6%8A%80%E6%9C%AF%E4%BE%9D%E6%8D%AE/%E6%B0%B4%E6%96%87%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99%E6%95%B0%E6%8D%AE%E5%BA%93%E8%A1%A8%E7%BB%93%E6%9E%84%E4%B8%8E%E6%A0%87%E8%AF%86%E7%AC%A6_DB32T5340-2026.pdf">水文原始资料数据库表结构与标识符_DB32T5340-2026.pdf</a><small>information\补充资料\技术依据</small></td><td>字段参照</td><td>DB32/T 5340—2026 §6.2.5 表24，正文31–32页</td><td>—</td></tr><tr id="ref-44"><td>44</td><td><a href="../../information/%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/%E6%8A%80%E6%9C%AF%E4%BE%9D%E6%8D%AE/%E6%B0%B4%E9%97%B8%E6%8A%80%E6%9C%AF%E7%AE%A1%E7%90%86%E8%A7%84%E7%A8%8B_SLT75-2024.pdf">水闸技术管理规程_SLT75-2024.pdf</a><small>information\补充资料\技术依据</small></td><td>管理参照</td><td>SL/T 75—2024 §2.1.2–2.1.5、§2.4.8、附录A</td><td>—</td></tr><tr id="ref-45"><td>45</td><td><a href="../../information/%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/%E6%9D%A5%E6%BA%90%E5%8F%B0%E8%B4%A6.txt">来源台账.txt</a><small>information\补充资料</small></td><td>溯源</td><td>第1–6项原始链接与校验摘要</td><td>—</td></tr><tr id="ref-46"><td>46</td><td><a href="../../information/%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/%E8%83%8C%E6%99%AF%E4%B8%8E%E7%BA%BF%E7%B4%A2/2021_%E6%B1%9F%E8%8B%8F%E7%9C%81%E5%8D%81%E5%9B%9B%E4%BA%94%E6%B0%B4%E5%88%A9%E5%8F%91%E5%B1%95%E8%A7%84%E5%88%92_%E8%8B%8F%E6%94%BF%E5%8A%9E%E5%8F%912021-53.pdf">2021_江苏省十四五水利发展规划_苏政办发2021-53.pdf</a><small>information\补充资料\背景与线索</small></td><td>背景</td><td>规划文本不生成运行规则</td><td>—</td></tr><tr id="ref-47"><td>47</td><td><a href="../../information/%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/%E8%B0%83%E5%BA%A6%E6%96%B9%E6%A1%88/2020-06-10_%E5%AE%81%E6%94%BF%E5%8A%9E%E5%8F%912020-22_%E5%90%AB%E5%8D%97%E4%BA%AC%E5%B8%82%E9%98%B2%E5%BE%A1%E6%B4%AA%E6%B0%B4%E6%96%B9%E6%A1%88.doc">2020-06-10_宁政办发2020-22_含南京市防御洪水方案.doc</a><small>information\补充资料\调度方案</small></td><td>对照版本</td><td>宁政办发〔2020〕22号，附件《南京市防御洪水方案》§3.3（6）</td><td>—</td></tr><tr id="ref-M1"><td>M1</td><td><a href="../../outputs/01a27985-2622-7141-8d53-663c14c014a6/build_cases.py">build_cases.py</a><small>outputs\01a27985-2622-7141-8d53-663c14c014a6</small></td><td>加工算法</td><td>source_fields、read_hours、role、relation_rows、outcome、case_rows、validate</td><td>—</td></tr><tr id="ref-M2"><td>M2</td><td><a href="../../data/%E4%B8%9C%E5%B1%B1%E6%B0%B4%E4%BD%8D%E4%B8%8E%E4%B8%A4%E9%97%B8%E5%B7%A5%E5%86%B5_%E5%AE%8C%E6%95%B4%E7%89%88_%E5%90%AB%E4%BC%B0%E7%AE%97.xlsx">东山水位与两闸工况_完整版_含估算.xlsx</a><small>data</small></td><td>上游输入</td><td>工况明细 A:M，原表行号</td><td>—</td></tr><tr id="ref-M3"><td>M3</td><td><a href="../../outputs/01a27328-4243-7802-a31c-55d6d76795ef/%E4%B8%80%E7%AB%99%E4%B8%A4%E9%97%B8_%E5%B7%A5%E5%86%B5%E4%B8%8E%E6%B5%81%E9%87%8F%E6%9D%A5%E6%BA%90_%E5%85%A8%E9%87%8F%E4%BC%B0%E7%AE%97%E7%89%88.jsonl">一站两闸_工况与流量来源_全量估算版.jsonl</a><small>outputs\01a27328-4243-7802-a31c-55d6d76795ef</small></td><td>上游输入</td><td>时间、流量来源，更新与复算以 M1 为准</td><td>—</td></tr><tr id="ref-L1"><td>L1</td><td><a href="../../%E7%9B%B8%E5%85%B3%E8%AE%BA%E6%96%87/%E5%9F%BA%E4%BA%8E%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E7%9A%84%E6%B0%B4%E5%B7%A5%E7%A8%8B%E8%B0%83%E5%BA%A6%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1%E7%9A%84%E6%9E%84%E5%BB%BA%E4%B8%8E%E5%BA%94%E7%94%A8_%E5%86%AF%E9%92%A7.pdf">基于大语言模型的水工程调度知识图谱的构建与应用_冯钧.pdf</a><small>相关论文</small></td><td>方法参考</td><td>§5.2 图9、10，条件与方案追溯</td><td>—</td></tr><tr id="ref-L2"><td>L2</td><td><a href="../../%E7%9B%B8%E5%85%B3%E8%AE%BA%E6%96%87/%E6%B0%B4%E5%B7%A5%E7%A8%8B%E8%81%94%E5%90%88%E8%B0%83%E5%BA%A6%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1%E6%9E%84%E5%BB%BA%E4%B8%8E%E5%BA%94%E7%94%A8%E7%A0%94%E7%A9%B6_%E9%BB%84%E8%89%B3.pdf">水工程联合调度知识图谱构建与应用研究_黄艳.pdf</a><small>相关论文</small></td><td>方法参考</td><td>§1.4 图5，目标与多工程方案</td><td>—</td></tr><tr id="ref-L3"><td>L3</td><td><a href="../../%E7%9B%B8%E5%85%B3%E8%AE%BA%E6%96%87/%E6%B7%A0%E6%B2%B3%E6%B5%81%E5%9F%9F%E6%B0%B4%E5%BA%93%E7%BE%A4%E9%98%B2%E6%B4%AA%E8%B0%83%E5%BA%A6%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1%E6%9E%84%E5%BB%BA%E7%A0%94%E7%A9%B6_%E5%BC%A0%E7%A6%8F%E4%BF%A1.pdf">淠河流域水库群防洪调度知识图谱构建研究_张福信.pdf</a><small>相关论文</small></td><td>方法参考</td><td>第五章表5-3，工程与站点关联</td><td>—</td></tr></tbody></table></div></article><article id="queries"><h1>实例查询与复核记录</h1>
+<p>以 05_实例.ttl 为数据集。每个代码块单独运行。下列结果来自本次实际执行，行数仅针对样例。第9条以东山水位与涨幅为输入，wd0、wd1 分别为武定门参考和基准时的孔数，xh0、xh1 为新河对应孔数。</p>
+<h2>1　已编码条款对应哪些规则、措施及出处</h2>
+<pre><code class="language-sparql">PREFIX qh: &lt;https://example.org/qhh/v1#&gt;
+PREFIX ex: &lt;https://example.org/qhh/data/&gt;
+SELECT ?r ?verb ?g ?where WHERE {
+  ?r a qh:Rule ; qh:yields/qh:action ?a ; qh:evidence/qh:locator ?where .
+  ?a qh:target ?g ; qh:verb ?verb
+} ORDER BY ?r ?g
+</code></pre>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>r</th>
+<th>verb</th>
+<th>g</th>
+<th>where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>开闸排水</td>
+<td>WD</td>
+<td>《南京市防御洪水方案》§3.3（6）②第一分句，梅雨期</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>开闸排水</td>
+<td>XH</td>
+<td>《南京市防御洪水方案》§3.3（6）②第一分句，梅雨期</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>开闸排水</td>
+<td>WD</td>
+<td>《南京市防御洪水方案》§3.3（6）②第一分句，汛期其他时段</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>开闸排水</td>
+<td>XH</td>
+<td>《南京市防御洪水方案》§3.3（6）②第一分句，汛期其他时段</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>开闸排水</td>
+<td>WD</td>
+<td>第6页 五（一）1（2）第一分句</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>开闸排水</td>
+<td>XH</td>
+<td>第6页 五（一）1（2）第一分句</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>关闸</td>
+<td>WD</td>
+<td>《南京市防御洪水方案》§3.3（6）③</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>关闸</td>
+<td>XH</td>
+<td>《南京市防御洪水方案》§3.3（6）③</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>开闸抢排</td>
+<td>WD</td>
+<td>《南京市防御洪水方案》§3.3（6）①第一分句</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>开闸抢排</td>
+<td>XH</td>
+<td>《南京市防御洪水方案》§3.3（6）①第一分句</td>
+</tr>
+</tbody>
+</table></div>
+<h2>2　防倒灌条件的右项分别是什么</h2>
+<pre><code class="language-sparql">PREFIX qh: &lt;https://example.org/qhh/v1#&gt;
+PREFIX ex: &lt;https://example.org/qhh/data/&gt;
+SELECT ?left ?op ?right WHERE {
+  ex:R4 qh:when/qh:term ?a .
+  ?a qh:lhs ?left ; qh:comparator ?op ; (qh:rhsMetric|qh:literal) ?right }
+</code></pre>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>left</th>
+<th>op</th>
+<th>right</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tide</td>
+<td>GT</td>
+<td>inner</td>
+</tr>
+<tr>
+<td>demand</td>
+<td>EQ</td>
+<td>无</td>
+</tr>
+</tbody>
+</table></div>
+<h2>3　同一工况在两案中各承担什么角色</h2>
+<pre><code class="language-sparql">PREFIX qh: &lt;https://example.org/qhh/v1#&gt;
+PREFIX ex: &lt;https://example.org/qhh/data/&gt;
+SELECT ?case ?role ?use WHERE {
+  ?case qh:step ?s .
+  ?s qh:at ex:C202408190800 ; qh:role ?role ; qh:membership ?use }
+</code></pre>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>case</th>
+<th>role</th>
+<th>use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CASE_202408190700</td>
+<td>调度执行工况</td>
+<td>本次调整</td>
+</tr>
+<tr>
+<td>CASE_202408190800</td>
+<td>决策参考工况</td>
+<td>其他调整</td>
+</tr>
+</tbody>
+</table></div>
+<h2>4　同一小时两闸各变几孔</h2>
+<pre><code class="language-sparql">PREFIX qh: &lt;https://example.org/qhh/v1#&gt;
+PREFIX ex: &lt;https://example.org/qhh/data/&gt;
+SELECT ?g ?n WHERE {
+  ex:C202408190800 qh:event/qh:change ?a .
+  ?a qh:gate ?g ; qh:delta ?n }
+</code></pre>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>g</th>
+<th>n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WD</td>
+<td>-6</td>
+</tr>
+<tr>
+<td>XH</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+<h2>5　同一案例两闸先后如何变化</h2>
+<pre><code class="language-sparql">PREFIX qh: &lt;https://example.org/qhh/v1#&gt;
+PREFIX ex: &lt;https://example.org/qhh/data/&gt;
+SELECT ?rank ?time ?g ?n WHERE {
+  ex:CASE_202406261300 qh:step ?s .
+  ?s qh:rank ?rank ; qh:at/qh:time ?time ; qh:involves/qh:change ?a .
+  ?a qh:gate ?g ; qh:delta ?n
+} ORDER BY ?rank
+</code></pre>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>rank</th>
+<th>time</th>
+<th>g</th>
+<th>n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2024-06-26T14:00:00</td>
+<td>WD</td>
+<td>6</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2024-06-26T17:00:00</td>
+<td>XH</td>
+<td>12</td>
+</tr>
+</tbody>
+</table></div>
+<h2>6　主窗口外的6小时读数能否查询</h2>
+<pre><code class="language-sparql">PREFIX qh: &lt;https://example.org/qhh/v1#&gt;
+PREFIX ex: &lt;https://example.org/qhh/data/&gt;
+SELECT ?t ?dz WHERE {
+  ex:CASE_202406261300 qh:follow ?f .
+  ?f qh:horizon 6 ; qh:end ?t ; qh:dz ?dz .
+  FILTER NOT EXISTS { ex:CASE_202406261300 qh:step/qh:at ?t } }
+</code></pre>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>t</th>
+<th>dz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C202406262300</td>
+<td>-0.17</td>
+</tr>
+</tbody>
+</table></div>
+<h2>7　另有调整时后6小时是否留空</h2>
+<pre><code class="language-sparql">PREFIX qh: &lt;https://example.org/qhh/v1#&gt;
+PREFIX ex: &lt;https://example.org/qhh/data/&gt;
+SELECT ?state ?dz WHERE {
+  ex:CASE_202405071200 qh:follow ?f .
+  ?f qh:horizon 6 ; qh:availability ?state .
+  OPTIONAL { ?f qh:dz ?dz } }
+</code></pre>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>state</th>
+<th>dz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>另有调整</td>
+<td>未绑定</td>
+</tr>
+</tbody>
+</table></div>
+<h2>8　同名闸测站是否全部映射</h2>
+<pre><code class="language-sparql">PREFIX qh: &lt;https://example.org/qhh/v1#&gt;
+PREFIX ex: &lt;https://example.org/qhh/data/&gt;
+SELECT ?code ?g WHERE {
+  ?s a qh:Station ; qh:name ?n ; qh:stcd ?code .
+  FILTER (STR(?n)=&quot;武定门闸&quot;) OPTIONAL { ?s qh:monitors ?g } }
+</code></pre>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>code</th>
+<th>g</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>62702451</td>
+<td>WD</td>
+</tr>
+<tr>
+<td>62702450</td>
+<td>未绑定</td>
+</tr>
+</tbody>
+</table></div>
+<h2>9　东山水位7.46 m、3小时涨幅0.02 m时，两闸历史动作是否相同</h2>
+<pre><code class="language-sparql">PREFIX qh: &lt;https://example.org/qhh/v1#&gt;
+PREFIX ex: &lt;https://example.org/qhh/data/&gt;
+SELECT ?case ?wd0 ?wd1 ?xh0 ?xh1 WHERE {
+ ?case qh:reference ?r ; qh:baseline ?b .
+ FILTER EXISTS { ?r qh:reading [ qh:metric ex:dsZ ; qh:value 7.46 ] }
+ FILTER EXISTS { ?r qh:reading [ qh:metric ex:dsRise ; qh:value 0.02 ] }
+ OPTIONAL { ?r qh:reading [ qh:metric ex:WDCount ; qh:value ?wd0 ] }
+ OPTIONAL { ?r qh:reading [ qh:metric ex:XHCount ; qh:value ?xh0 ] }
+ OPTIONAL { ?b qh:reading [ qh:metric ex:WDCount ; qh:value ?wd1 ] }
+ OPTIONAL { ?b qh:reading [ qh:metric ex:XHCount ; qh:value ?xh1 ] }
+} ORDER BY ?case
+</code></pre>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>case</th>
+<th>wd0</th>
+<th>wd1</th>
+<th>xh0</th>
+<th>xh1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CASE_202306171300</td>
+<td>1.0</td>
+<td>2.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>CASE_202404031100</td>
+<td>6.0</td>
+<td>4.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+</tbody>
+</table></div></article><footer>第三章 · 本体设计　 /　2026-12-17　 /　用于材料分析与历史回查，未核定现行调度指令。</footer></main>
+<script>
+const all=q=>Array.from(document.querySelectorAll(q));
+function filter(inp){let panel=inp.closest('article'),n=0;for(let row of panel.querySelectorAll('tbody tr')){row.hidden=!row.textContent.toLowerCase().includes(inp.value.trim().toLowerCase());if(!row.hidden)n++}panel.querySelector('output').textContent=n+' 条'}
+for(let inp of all('input')) inp.oninput=()=>filter(inp);
+function route(){let e=document.getElementById(location.hash.slice(1))||document.querySelector('#home'),tab=e.closest('article')||document.querySelector('#home');for(let a of all('article'))a.hidden=a!=tab;for(let b of all('nav a'))b.classList.toggle('sel',b.hash=='#'+tab.id);if(e.tagName=='TR'){let i=tab.querySelector('input');i.value='';filter(i)}if(e==tab)scrollTo(0,0);else e.scrollIntoView({block:'start'});}
+window.onhashchange=route;route()
+</script></body></html>

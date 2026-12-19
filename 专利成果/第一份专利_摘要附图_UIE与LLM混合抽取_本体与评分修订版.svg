@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="2180" viewBox="0 0 2000 2180">
+<rect width="2000" height="2180" fill="white"/>
+<rect x="350" y="80" width="1300" height="190" fill="#EAF2FC" stroke="#52759B" stroke-width="4"/>
+<text x="1000.0" y="146.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="54" font-weight="700" fill="#243746">S1  水工程调度知识图谱本体构建</text>
+<text x="1000.0" y="209.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="42" font-weight="400" fill="#243746">定义实体类型、关系类型、属性及约束</text>
+<polyline points="1000,270 1000,366" fill="none" stroke="#647D94" stroke-width="5"/>
+<polygon points="1000.0,366.0 990.8,346.0 1009.2,346.0" fill="#647D94"/>
+<rect x="350" y="370" width="1300" height="190" fill="#EAF2FC" stroke="#52759B" stroke-width="4"/>
+<text x="1000.0" y="436.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="54" font-weight="700" fill="#243746">S2  调度文本预处理</text>
+<text x="1000.0" y="499.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="42" font-weight="400" fill="#243746">文本清洗、语义分段及原文来源定位</text>
+<polyline points="1000,560 1000,656" fill="none" stroke="#647D94" stroke-width="5"/>
+<polygon points="1000.0,656.0 990.8,636.0 1009.2,636.0" fill="#647D94"/>
+<rect x="350" y="660" width="1300" height="240" fill="#EAF2FC" stroke="#52759B" stroke-width="4"/>
+<text x="1000.0" y="723.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="54" font-weight="700" fill="#243746">S3  UIE候选要素抽取</text>
+<text x="1000.0" y="786.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="42" font-weight="400" fill="#243746">提取实体、指标、数值及其他要素</text>
+<text x="1000.0" y="843.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="42" font-weight="400" fill="#243746">保留类型和原文位置</text>
+<polyline points="1000,900 1000,996" fill="none" stroke="#647D94" stroke-width="5"/>
+<polygon points="1000.0,996.0 990.8,976.0 1009.2,976.0" fill="#647D94"/>
+<rect x="350" y="1000" width="1300" height="240" fill="#F0EAF9" stroke="#8872A6" stroke-width="4"/>
+<text x="1000.0" y="1063.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="54" font-weight="700" fill="#243746">S4  LLM候选三元组抽取</text>
+<text x="1000.0" y="1126.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="42" font-weight="400" fill="#243746">结合原文、本体与UIE候选</text>
+<text x="1000.0" y="1183.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="42" font-weight="400" fill="#243746">允许识别UIE遗漏的要素和关系</text>
+<polyline points="1000,1240 1000,1336" fill="none" stroke="#647D94" stroke-width="5"/>
+<polygon points="1000.0,1336.0 990.8,1316.0 1009.2,1316.0" fill="#647D94"/>
+<rect x="350" y="1340" width="1300" height="240" fill="#FFF1DE" stroke="#B58A4C" stroke-width="4"/>
+<text x="1000.0" y="1403.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="54" font-weight="700" fill="#243746">S5  候选三元组评分与筛选</text>
+<text x="1000.0" y="1466.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="42" font-weight="400" fill="#243746">评价原文支持度及关系、数值、限定条件</text>
+<text x="1000.0" y="1523.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="42" font-weight="400" fill="#243746">依据得分与接受标准筛选</text>
+<polyline points="1000,1580 1000,1676" fill="none" stroke="#647D94" stroke-width="5"/>
+<polygon points="1000.0,1676.0 990.8,1656.0 1009.2,1656.0" fill="#647D94"/>
+<rect x="350" y="1680" width="1300" height="240" fill="#E8F3EC" stroke="#55836B" stroke-width="4"/>
+<text x="1000.0" y="1743.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="54" font-weight="700" fill="#243746">S6  知识规范化与图谱入库</text>
+<text x="1000.0" y="1806.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="42" font-weight="400" fill="#243746">实体对齐、关系规范化、单位处理及去重</text>
+<text x="1000.0" y="1863.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="42" font-weight="400" fill="#243746">保留条件、适用范围及原文来源</text>
+<polyline points="350,465 150,465 150,1460" fill="none" stroke="#647D94" stroke-width="4"/>
+<polyline points="150,1120 345,1120" fill="none" stroke="#647D94" stroke-width="4"/>
+<polygon points="345.0,1120.0 325.0,1129.2 325.0,1110.8" fill="#647D94"/>
+<text x="245" y="1078" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="38" font-weight="400" fill="#243746">原文</text>
+<polyline points="150,1460 345,1460" fill="none" stroke="#647D94" stroke-width="4"/>
+<polygon points="345.0,1460.0 325.0,1469.2 325.0,1450.8" fill="#647D94"/>
+<text x="245" y="1418" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="38" font-weight="400" fill="#243746">原文</text>
+<polyline points="1650,175 1850,175 1850,1120" fill="none" stroke="#647D94" stroke-width="4"/>
+<polyline points="1850,780 1655,780" fill="none" stroke="#647D94" stroke-width="4"/>
+<polygon points="1655.0,780.0 1675.0,770.8 1675.0,789.2" fill="#647D94"/>
+<text x="1750" y="738" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="36" font-weight="400" fill="#243746">本体约束</text>
+<polyline points="1850,1120 1655,1120" fill="none" stroke="#647D94" stroke-width="4"/>
+<polygon points="1655.0,1120.0 1675.0,1110.8 1675.0,1129.2" fill="#647D94"/>
+<text x="1750" y="1078" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="36" font-weight="400" fill="#243746">本体约束</text>
+<text x="1230" y="610" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="38" font-weight="400" fill="#243746">预处理文本</text>
+<text x="1230" y="950" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="38" font-weight="400" fill="#243746">候选要素</text>
+<text x="1230" y="1290" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="38" font-weight="400" fill="#243746">候选三元组</text>
+<text x="1230" y="1630" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="38" font-weight="400" fill="#243746">通过筛选</text>
+<text x="1000" y="2070" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="43" font-weight="400" fill="#243746">图1  UIE与LLM混合抽取的知识图谱构建流程</text>
+</svg>
